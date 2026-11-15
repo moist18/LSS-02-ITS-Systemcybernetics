@@ -51,6 +51,8 @@ const DEFAULT_TELEMETRY = {
     ph_level: 7.82,
     cooling_flow_lpm: 3.4,
     cooling_status: 'NORMAL',
+    cpu_usage_percent: 0.0,
+    gpu_usage_percent: 0.0,
   },
   sonar: {
     depth_meters: 4.85,
@@ -63,6 +65,13 @@ const DEFAULT_TELEMETRY = {
     confidence: 0.94,
     target_distance_m: 12.8,
     target_bearing_deg: -15.2,
+    vision_stream_active: false,
+    vision_fps: 0.0,
+    raw_yaw: 1500,
+    depth_distance_m: -1.0,
+    object_detected: false,
+    left_buoy_score: 0.0,
+    right_buoy_score: 0.0,
   },
   mission: {
     current_id: 'NONE',
@@ -93,6 +102,7 @@ export function TelemetryProvider({ children }) {
   const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
   const [topics, setTopics] = useState(DEFAULT_TOPICS);
   const [isConnected, setIsConnected] = useState(false);
+  const [rosConnected, setRosConnected] = useState(false);
   const [emergency, setEmergency] = useState(false);
   const [plannedWaypoints, setPlannedWaypoints] = useState(DEFAULT_PLANNED_WAYPOINTS);
   const [isMapPlanningMode, setIsMapPlanningMode] = useState(false);
@@ -143,6 +153,21 @@ export function TelemetryProvider({ children }) {
     }
   }, [getBackendBaseUrl]);
 
+  // Fetch initial backend/ROS2 bridge connection status
+  const fetchRosStatus = useCallback(async () => {
+    try {
+      const res = await fetch(`${getBackendBaseUrl()}/health`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.ros_connected !== undefined) {
+          setRosConnected(Boolean(data.ros_connected));
+        }
+      }
+    } catch {
+      // Health endpoint not reachable yet
+    }
+  }, [getBackendBaseUrl]);
+
   // Connect WebSocket
   const connectWebSocket = useCallback(() => {
     if (wsRef.current && (wsRef.current.readyState === WebSocket.OPEN || wsRef.current.readyState === WebSocket.CONNECTING)) {
@@ -189,6 +214,9 @@ export function TelemetryProvider({ children }) {
             if (payload.emergency !== undefined) {
               setEmergency(payload.emergency);
             }
+            if (payload.ros_connected !== undefined) {
+              setRosConnected(Boolean(payload.ros_connected));
+            }
           }
         } catch {
           // ignore malformed frame
@@ -201,6 +229,7 @@ export function TelemetryProvider({ children }) {
 
       ws.onclose = () => {
         setIsConnected(false);
+        setRosConnected(false);
         if (heartbeatIntervalRef.current) clearInterval(heartbeatIntervalRef.current);
         // Auto-reconnect after 2 seconds
         reconnectTimeoutRef.current = setTimeout(() => {
@@ -209,6 +238,7 @@ export function TelemetryProvider({ children }) {
       };
     } catch {
       setIsConnected(false);
+      setRosConnected(false);
       reconnectTimeoutRef.current = setTimeout(() => {
         connectWebSocket();
       }, 3000);
@@ -217,13 +247,14 @@ export function TelemetryProvider({ children }) {
 
   useEffect(() => {
     fetchInitialTelemetry();
+    fetchRosStatus();
     connectWebSocket();
     return () => {
       if (reconnectTimeoutRef.current) clearTimeout(reconnectTimeoutRef.current);
       if (heartbeatIntervalRef.current) clearInterval(heartbeatIntervalRef.current);
       if (wsRef.current) wsRef.current.close();
     };
-  }, [connectWebSocket, fetchInitialTelemetry]);
+  }, [connectWebSocket, fetchInitialTelemetry, fetchRosStatus]);
 
   // REST Control Actions
   const toggleEmergency = useCallback(async (disarm) => {
@@ -380,12 +411,24 @@ export function TelemetryProvider({ children }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (!res.ok) {
+        throw new Error(`Waypoint upload failed with HTTP ${res.status}`);
+      }
       const data = await res.json();
-      setRosSyncStatus('SYNCED');
+      const yamlSaved = Boolean(data?.yaml_sync?.success);
+      const rosSynced = Boolean(data?.ros_sync?.ros_synced);
+      if (rosSynced) {
+        setRosSyncStatus('SYNCED');
+      } else if (yamlSaved) {
+        setRosSyncStatus('YAML_SAVED');
+      } else {
+        setRosSyncStatus('ERROR');
+      }
       return data;
     } catch (e) {
       console.error('Failed to load waypoints:', e);
       setRosSyncStatus('ERROR');
+      return null;
     }
   }, [getBackendBaseUrl]);
 
@@ -397,6 +440,7 @@ export function TelemetryProvider({ children }) {
     telemetry,
     topics,
     isConnected,
+    rosConnected,
     emergency,
     toggleEmergency,
     sendCmdVel,

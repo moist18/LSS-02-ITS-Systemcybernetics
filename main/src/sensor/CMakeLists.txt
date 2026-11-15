@@ -85,13 +85,6 @@ if(NOT SERIAL_LIB)
 endif()
 target_link_libraries(remote ${SERIAL_LIB})
 
-add_executable(rplidar ${PROJECT_NAME}/rplidar.cpp)
-ament_target_dependencies(rplidar
-  rclcpp
-  std_msgs
-  sensor_msgs
-)
-
 add_executable(livox ${PROJECT_NAME}/livox.cpp)
 ament_target_dependencies(livox
   rclcpp
@@ -109,7 +102,6 @@ ament_target_dependencies(state
 # Install C++ executables
 install(TARGETS
   remote
-  rplidar
   livox
   state
   DESTINATION lib/${PROJECT_NAME}

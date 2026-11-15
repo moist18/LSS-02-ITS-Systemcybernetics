@@ -393,3 +393,17 @@ cd main/src/perception && python -m flake8 perception/ --exclude=__pycache__
 - **Performance Optimization**: NPU acceleration and parallel processing
 - **Hardware Flexibility**: Support for various compute platforms
 - **Documentation**: Comprehensive developer documentation
+
+
+
+
+
+
+  Jika tidak ingin membuat SSH key, ubah URL remote git dari SSH ke HTTPS:   
+  
+  1. Ubah remote URL:
+    git remote set-url origin
+    https://github.com/moist18/LSS-02-ITS-Systemcybernetics.git
+  
+  2. Coba pull kembali:
+    git pull origin main

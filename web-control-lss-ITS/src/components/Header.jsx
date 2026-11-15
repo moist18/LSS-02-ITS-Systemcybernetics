@@ -9,11 +9,12 @@ export default function Header({
   onAddTelemetry,
   notificationsCount = 3
 }) {
-  const { isConnected, telemetry } = useTelemetry();
+  const { isConnected, rosConnected, telemetry } = useTelemetry();
   const mode = telemetry?.mode || 'MANUAL';
+  const rosOnline = isConnected && rosConnected;
 
   return (
-    <header className="px-8 pt-6 pb-4 flex flex-wrap items-center justify-between gap-4">
+    <header className="px-4 pt-2 pb-2 flex flex-wrap items-center justify-between gap-4">
       {/* Left: Voice / ROS Command Pill & Sub-tabs */}
       <div className="flex items-center gap-5 flex-1 max-w-xl">
         <div className="flex-1 flex items-center gap-3 bg-white dark:bg-[#1a1f29] px-4 py-2.5 rounded-full shadow-cockpit border border-slate-200/60 dark:border-slate-800 transition-colors">
@@ -54,16 +55,21 @@ export default function Header({
       {/* Right: Backend Link Pill, Light/Dark Pill, Notification Bell, User Pill, Date Badge */}
       <div className="flex items-center gap-3">
         {/* Live Backend Connection Indicator */}
-        <div 
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono border shadow-cockpit transition-colors ${
-            isConnected 
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
-              : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300'
-          }`}
-          title={isConnected ? "Connected to FastAPI ROS 2 Gateway (ws://localhost:8000/ws/telemetry)" : "Waiting for backend on port 8000"}
+        <div
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-mono border shadow-cockpit transition-colors ${rosOnline
+            ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300'
+            : 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800/60 text-rose-700 dark:text-rose-300'
+            }`}
+          title={
+            rosOnline
+              ? "Backend connected to ROS 2 bridge (rosbridge active)"
+              : isConnected
+                ? "Backend online, but ROS 2 / rosbridge is not connected"
+                : "Waiting for backend on port 8000"
+          }
         >
-          <span className={`w-2 h-2 rounded-full ${isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></span>
-          <span className="font-bold">{isConnected ? 'ROS2 LIVE' : 'BACKEND OFFLINE'}</span>
+          <span className={`w-2 h-2 rounded-full ${rosOnline ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></span>
+          <span className="font-bold">{rosOnline ? 'ROS2 LIVE' : isConnected ? 'ROS2 OFFLINE' : 'BACKEND OFFLINE'}</span>
         </div>
 
         {/* Light / Dark Switch Pill */}

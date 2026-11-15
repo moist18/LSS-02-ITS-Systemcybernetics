@@ -1,0 +1,358 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-4fdafd9d3b014d50b637.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.5"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "mavlink",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15,
+						16,
+						17,
+						18,
+						19,
+						20,
+						21,
+						22,
+						23,
+						24,
+						25,
+						26,
+						27,
+						28,
+						29,
+						30,
+						31,
+						32,
+						33
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "ASLUAV.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ASLUAV.xml-v1.0-83df182410e9947a5aee.json",
+					"name" : "ASLUAV.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ASLUAV.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ASLUAV.xml-v2.0-f93551e2975c774e1cf7.json",
+					"name" : "ASLUAV.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "AVSSUAS.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-AVSSUAS.xml-v1.0-271301dfce79ce6ae4f6.json",
+					"name" : "AVSSUAS.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "AVSSUAS.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-AVSSUAS.xml-v2.0-af2e26d71760977fcde5.json",
+					"name" : "AVSSUAS.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all.xml-v1.0-5c0e2f3ff772745a044a.json",
+					"name" : "all.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all.xml-v2.0-4d9110a393980af7c55f.json",
+					"name" : "all.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ardupilotmega.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ardupilotmega.xml-v1.0-92826c354089e7eaa2c8.json",
+					"name" : "ardupilotmega.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ardupilotmega.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ardupilotmega.xml-v2.0-29c397d4f9b693f5be87.json",
+					"name" : "ardupilotmega.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "common.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-common.xml-v1.0-8b823c9650425fc40568.json",
+					"name" : "common.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "common.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-common.xml-v2.0-b6df258ef2f1099bb062.json",
+					"name" : "common.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "csAirLink.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-csAirLink.xml-v1.0-f2da05b21ceb3bc0569a.json",
+					"name" : "csAirLink.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "csAirLink.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-csAirLink.xml-v2.0-bed5cba9c9e290247990.json",
+					"name" : "csAirLink.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cubepilot.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cubepilot.xml-v1.0-643392c4bb09e7dc63ef.json",
+					"name" : "cubepilot.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "cubepilot.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-cubepilot.xml-v2.0-8194c7aaefed8c18bd16.json",
+					"name" : "cubepilot.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "development.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-development.xml-v1.0-2a155cafa6c53785e1f6.json",
+					"name" : "development.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "development.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-development.xml-v2.0-cfc8985d9f3f01864483.json",
+					"name" : "development.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "icarous.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-icarous.xml-v1.0-3c93194dc3e2cadd7ca1.json",
+					"name" : "icarous.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "icarous.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-icarous.xml-v2.0-3a589127b419dd55e552.json",
+					"name" : "icarous.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "loweheiser.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-loweheiser.xml-v1.0-a34d148819456e3cbe5d.json",
+					"name" : "loweheiser.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "loweheiser.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-loweheiser.xml-v2.0-3cc08fb3e0f093bf0dd8.json",
+					"name" : "loweheiser.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "marsh.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marsh.xml-v1.0-0baae6193bb9886ffd06.json",
+					"name" : "marsh.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "marsh.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-marsh.xml-v2.0-2a23e1dc475d668695a2.json",
+					"name" : "marsh.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "matrixpilot.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-matrixpilot.xml-v1.0-1687027ac296fec01b85.json",
+					"name" : "matrixpilot.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "matrixpilot.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-matrixpilot.xml-v2.0-d1e6d4f3aa1f7c1e7f84.json",
+					"name" : "matrixpilot.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paparazzi.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paparazzi.xml-v1.0-969c1d2d888b9c39407c.json",
+					"name" : "paparazzi.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "paparazzi.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-paparazzi.xml-v2.0-042d888044ba53963cb9.json",
+					"name" : "paparazzi.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "standard.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-standard.xml-v1.0-0ca3b157976417e58892.json",
+					"name" : "standard.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "standard.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-standard.xml-v2.0-358e27cd7d8899591dfe.json",
+					"name" : "standard.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "storm32.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-storm32.xml-v1.0-50edf67ef230162cc53a.json",
+					"name" : "storm32.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "storm32.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-storm32.xml-v2.0-8051fe4ec0960a6272bb.json",
+					"name" : "storm32.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uAvionix.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uAvionix.xml-v1.0-3f8c341e182438278035.json",
+					"name" : "uAvionix.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uAvionix.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uAvionix.xml-v2.0-4f2e652bcbb2c7108bfc.json",
+					"name" : "uAvionix.xml-v2.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ualberta.xml-v1.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ualberta.xml-v1.0-422d78f39d57a16ce12a.json",
+					"name" : "ualberta.xml-v1.0",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "ualberta.xml-v2.0::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-ualberta.xml-v2.0-c88f86f594d9bba8e10c.json",
+					"name" : "ualberta.xml-v2.0",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/orin/LSS_02/build/mavlink",
+		"source" : "/home/orin/LSS_02/libs/src/mavlink"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

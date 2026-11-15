@@ -1,0 +1,1118 @@
+[0.000000] (-) TimerEvent: {}
+[0.000536] (cv_bridge) JobQueued: {'identifier': 'cv_bridge', 'dependencies': OrderedDict()}
+[0.000911] (image_geometry) JobQueued: {'identifier': 'image_geometry', 'dependencies': OrderedDict()}
+[0.001757] (launcher) JobQueued: {'identifier': 'launcher', 'dependencies': OrderedDict()}
+[0.002042] (mavlink) JobQueued: {'identifier': 'mavlink', 'dependencies': OrderedDict()}
+[0.002360] (mavros_msgs) JobQueued: {'identifier': 'mavros_msgs', 'dependencies': OrderedDict()}
+[0.002475] (rplidar_ros) JobQueued: {'identifier': 'rplidar_ros', 'dependencies': OrderedDict()}
+[0.002566] (serial) JobQueued: {'identifier': 'serial', 'dependencies': OrderedDict()}
+[0.002655] (libmavconn) JobQueued: {'identifier': 'libmavconn', 'dependencies': OrderedDict([('mavlink', '/home/orin/LSS_02/install/mavlink')])}
+[0.002776] (mission) JobQueued: {'identifier': 'mission', 'dependencies': OrderedDict([('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs')])}
+[0.002869] (monitoring) JobQueued: {'identifier': 'monitoring', 'dependencies': OrderedDict([('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs')])}
+[0.002959] (navigation) JobQueued: {'identifier': 'navigation', 'dependencies': OrderedDict([('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs')])}
+[0.003069] (opencv_tests) JobQueued: {'identifier': 'opencv_tests', 'dependencies': OrderedDict([('cv_bridge', '/home/orin/LSS_02/install/cv_bridge')])}
+[0.003120] (perception) JobQueued: {'identifier': 'perception', 'dependencies': OrderedDict([('cv_bridge', '/home/orin/LSS_02/install/cv_bridge'), ('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs')])}
+[0.003171] (sensor) JobQueued: {'identifier': 'sensor', 'dependencies': OrderedDict([('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs'), ('serial', '/home/orin/LSS_02/install/serial')])}
+[0.003220] (vision_opencv) JobQueued: {'identifier': 'vision_opencv', 'dependencies': OrderedDict([('cv_bridge', '/home/orin/LSS_02/install/cv_bridge'), ('image_geometry', '/home/orin/LSS_02/install/image_geometry')])}
+[0.003269] (mavros) JobQueued: {'identifier': 'mavros', 'dependencies': OrderedDict([('mavlink', '/home/orin/LSS_02/install/mavlink'), ('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs'), ('libmavconn', '/home/orin/LSS_02/install/libmavconn')])}
+[0.003312] (mavros_extras) JobQueued: {'identifier': 'mavros_extras', 'dependencies': OrderedDict([('mavlink', '/home/orin/LSS_02/install/mavlink'), ('mavros_msgs', '/home/orin/LSS_02/install/mavros_msgs'), ('libmavconn', '/home/orin/LSS_02/install/libmavconn'), ('mavros', '/home/orin/LSS_02/install/mavros')])}
+[0.003410] (mavros_msgs) JobStarted: {'identifier': 'mavros_msgs'}
+[0.016395] (cv_bridge) JobStarted: {'identifier': 'cv_bridge'}
+[0.022563] (mavlink) JobStarted: {'identifier': 'mavlink'}
+[0.028431] (image_geometry) JobStarted: {'identifier': 'image_geometry'}
+[0.034580] (serial) JobStarted: {'identifier': 'serial'}
+[0.040488] (launcher) JobStarted: {'identifier': 'launcher'}
+[0.049986] (mavros_msgs) JobProgress: {'identifier': 'mavros_msgs', 'progress': 'cmake'}
+[0.050913] (mavros_msgs) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/mavros/mavros_msgs', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavros_msgs'], 'cwd': '/home/orin/LSS_02/build/mavros_msgs', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/mavros_msgs'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.056058] (cv_bridge) JobProgress: {'identifier': 'cv_bridge', 'progress': 'cmake'}
+[0.056956] (cv_bridge) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/vision_opencv/cv_bridge', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/cv_bridge'], 'cwd': '/home/orin/LSS_02/build/cv_bridge', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/cv_bridge'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.060025] (mavlink) JobProgress: {'identifier': 'mavlink', 'progress': 'cmake'}
+[0.060357] (mavlink) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/mavlink', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavlink'], 'cwd': '/home/orin/LSS_02/build/mavlink', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/mavlink'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.063038] (image_geometry) JobProgress: {'identifier': 'image_geometry', 'progress': 'cmake'}
+[0.063899] (image_geometry) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/vision_opencv/image_geometry', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/image_geometry'], 'cwd': '/home/orin/LSS_02/build/image_geometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/image_geometry'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.066935] (serial) JobProgress: {'identifier': 'serial', 'progress': 'cmake'}
+[0.067880] (serial) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/serial-ros2', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/serial'], 'cwd': '/home/orin/LSS_02/build/serial', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/serial'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.081253] (launcher) JobProgress: {'identifier': 'launcher', 'progress': 'cmake'}
+[0.082273] (launcher) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/main/src/launcher', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/launcher'], 'cwd': '/home/orin/LSS_02/build/launcher', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/launcher'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[0.099214] (-) TimerEvent: {}
+[0.115363] (mavlink) StderrLine: {'line': b'\x1b[33mCMake Warning (dev) at /usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake:239 (message):\n'}
+[0.116048] (mavlink) StderrLine: {'line': b'  Unable to determine default CMAKE_INSTALL_LIBDIR directory because no\n'}
+[0.116237] (mavlink) StderrLine: {'line': b'  target architecture is known.  Please enable at least one language before\n'}
+[0.116377] (mavlink) StderrLine: {'line': b'  including GNUInstallDirs.\n'}
+[0.116510] (mavlink) StderrLine: {'line': b'Call Stack (most recent call first):\n'}
+[0.116632] (mavlink) StderrLine: {'line': b'  CMakeLists.txt:15 (include)\n'}
+[0.116751] (mavlink) StderrLine: {'line': b'This warning is for project developers.  Use -Wno-dev to suppress it.\n'}
+[0.116869] (mavlink) StderrLine: {'line': b'\x1b[0m\n'}
+[0.199382] (-) TimerEvent: {}
+[0.270971] (serial) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.271667] (cv_bridge) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.286702] (mavros_msgs) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.294203] (image_geometry) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.299604] (-) TimerEvent: {}
+[0.400380] (-) TimerEvent: {}
+[0.444501] (mavros_msgs) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.445520] (cv_bridge) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.445889] (image_geometry) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.451019] (serial) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.463814] (image_geometry) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.465376] (cv_bridge) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.465906] (mavros_msgs) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.466156] (serial) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.500537] (-) TimerEvent: {}
+[0.601293] (-) TimerEvent: {}
+[0.621519] (serial) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.627914] (mavros_msgs) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.628302] (cv_bridge) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.628483] (image_geometry) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.632005] (mavros_msgs) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.632786] (mavros_msgs) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.633616] (serial) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.634238] (mavros_msgs) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.634716] (serial) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.636103] (serial) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.640608] (image_geometry) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.641172] (mavros_msgs) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.641639] (image_geometry) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.642297] (image_geometry) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.644882] (cv_bridge) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.646261] (cv_bridge) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.647314] (serial) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.648175] (image_geometry) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.649006] (cv_bridge) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.658791] (cv_bridge) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.701486] (-) TimerEvent: {}
+[0.802244] (-) TimerEvent: {}
+[0.810019] (mavros_msgs) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.810565] (image_geometry) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.816899] (cv_bridge) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.824145] (serial) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.826759] (image_geometry) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.827383] (mavros_msgs) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.827977] (image_geometry) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.828411] (mavros_msgs) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.828882] (image_geometry) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.829343] (mavros_msgs) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.834970] (mavros_msgs) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.835414] (image_geometry) StdoutLine: {'line': b'-- Found ament_cmake_python: 1.3.14 (/opt/ros/humble/share/ament_cmake_python/cmake)\n'}
+[0.838025] (cv_bridge) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.839010] (cv_bridge) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.839859] (image_geometry) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[0.841240] (cv_bridge) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.848073] (cv_bridge) StdoutLine: {'line': b'-- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)\n'}
+[0.851353] (serial) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.852514] (serial) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.854286] (serial) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.861733] (serial) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[0.902436] (-) TimerEvent: {}
+[1.003149] (-) TimerEvent: {}
+[1.104048] (-) TimerEvent: {}
+[1.163654] (mavlink) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter \n'}
+[1.164230] (mavlink) StdoutLine: {'line': b'-- Python 3 iterpretator: /usr/bin/python3.10\n'}
+[1.204197] (-) TimerEvent: {}
+[1.226961] (mavlink) StdoutLine: {'line': b'-- Package version: 2025.9.9\n'}
+[1.228066] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[1.228436] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[1.228827] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[1.228988] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[1.229124] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[1.229248] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[1.229369] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[1.229486] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[1.229600] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[1.229715] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[1.229828] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[1.229940] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[1.230050] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[1.230161] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[1.236112] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[1.236558] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[1.236725] (mavlink) StdoutLine: {'line': b'-- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[1.236867] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[1.237000] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[1.237126] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[1.237251] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[1.237412] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[1.237530] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[1.237645] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[1.237763] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[1.237882] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[1.237997] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[1.238112] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[1.238226] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[1.238343] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[1.238457] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[1.238572] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[1.238714] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[1.238839] (mavlink) StdoutLine: {'line': b'-- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[1.238957] (mavlink) StdoutLine: {'line': b'-- Configuring done\n'}
+[1.269628] (mavlink) StdoutLine: {'line': b'-- Generating done\n'}
+[1.284440] (mavlink) StdoutLine: {'line': b'-- Build files have been written to: /home/orin/LSS_02/build/mavlink\n'}
+[1.290580] (launcher) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[1.291077] (launcher) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[1.291252] (launcher) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[1.291393] (launcher) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[1.291526] (launcher) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[1.291656] (launcher) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[1.291841] (launcher) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[1.291967] (launcher) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[1.292087] (launcher) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[1.292204] (launcher) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[1.292326] (launcher) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[1.292446] (launcher) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[1.292563] (launcher) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[1.296255] (mavlink) CommandEnded: {'returncode': 0}
+[1.297143] (mavlink) JobProgress: {'identifier': 'mavlink', 'progress': 'build'}
+[1.297209] (mavlink) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/orin/LSS_02/build/mavlink', '--', '-j6', '-l6'], 'cwd': '/home/orin/LSS_02/build/mavlink', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/mavlink'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[1.304341] (-) TimerEvent: {}
+[1.405036] (-) TimerEvent: {}
+[1.505794] (-) TimerEvent: {}
+[1.606487] (-) TimerEvent: {}
+[1.707169] (-) TimerEvent: {}
+[1.807844] (-) TimerEvent: {}
+[1.908490] (-) TimerEvent: {}
+[2.009136] (-) TimerEvent: {}
+[2.109799] (-) TimerEvent: {}
+[2.129683] (mavros_msgs) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.130472] (cv_bridge) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.137473] (serial) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.150885] (launcher) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.185625] (image_geometry) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[2.209971] (-) TimerEvent: {}
+[2.310605] (-) TimerEvent: {}
+[2.411275] (-) TimerEvent: {}
+[2.511954] (-) TimerEvent: {}
+[2.612958] (-) TimerEvent: {}
+[2.713637] (-) TimerEvent: {}
+[2.814503] (-) TimerEvent: {}
+[2.832742] (mavros_msgs) StdoutLine: {'line': b'-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)\n'}
+[2.833359] (launcher) StdoutLine: {'line': b'-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)\n'}
+[2.842429] (mavros_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[2.875300] (mavros_msgs) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[2.914715] (-) TimerEvent: {}
+[3.015480] (-) TimerEvent: {}
+[3.071439] (mavros_msgs) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[3.114067] (serial) StdoutLine: {'line': b'-- Configuring done\n'}
+[3.115593] (-) TimerEvent: {}
+[3.129690] (serial) StdoutLine: {'line': b'-- Generating done\n'}
+[3.136004] (serial) StdoutLine: {'line': b'-- Build files have been written to: /home/orin/LSS_02/build/serial\n'}
+[3.148666] (mavlink) StdoutLine: {'line': b'[  2%] \x1b[34m\x1b[1mGenerating include/v1.0/ASLUAV/ASLUAV.h\x1b[0m\n'}
+[3.149084] (mavlink) StdoutLine: {'line': b'[  5%] \x1b[34m\x1b[1mGenerating include/v1.0/all/all.h\x1b[0m\n'}
+[3.149252] (mavlink) StdoutLine: {'line': b'[  8%] \x1b[34m\x1b[1mGenerating include/v1.0/common/common.h\x1b[0m\n'}
+[3.149401] (mavlink) StdoutLine: {'line': b'[ 11%] \x1b[34m\x1b[1mGenerating include/v1.0/ardupilotmega/ardupilotmega.h\x1b[0m\n'}
+[3.149766] (mavlink) StdoutLine: {'line': b'[ 14%] \x1b[34m\x1b[1mGenerating include/v1.0/AVSSUAS/AVSSUAS.h\x1b[0m\n'}
+[3.149929] (mavlink) StdoutLine: {'line': b'[ 17%] \x1b[34m\x1b[1mGenerating include/v1.0/csAirLink/csAirLink.h\x1b[0m\n'}
+[3.150068] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[3.150199] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[3.150321] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[3.150442] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[3.150586] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.150706] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.150825] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[3.150943] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[3.151060] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[3.151178] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.151294] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.151411] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[3.151527] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[3.151642] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[3.151798] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.151940] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.152152] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.162263] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.162442] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.162581] (mavlink) StdoutLine: {'line': b'Found 0 MAVLink message types in 1 XML files\n'}
+[3.162709] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/csAirLink\n'}
+[3.162836] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.162955] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[3.163074] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[3.163195] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.163313] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.163430] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.163546] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[3.163662] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[3.163833] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.163957] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.164073] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.164186] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[3.164330] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[3.164451] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.164567] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.164685] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.164801] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.164914] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.165027] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.165140] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.165254] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.165369] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.165483] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.165600] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.165721] (mavlink) StdoutLine: {'line': b'[ 17%] Built target csAirLink.xml-v1.0\n'}
+[3.165859] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.165984] (mavlink) StdoutLine: {'line': b'Found 190 MAVLink message types in 9 XML files\n'}
+[3.166109] (serial) CommandEnded: {'returncode': 0}
+[3.166908] (serial) JobProgress: {'identifier': 'serial', 'progress': 'build'}
+[3.166971] (serial) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/orin/LSS_02/build/serial', '--', '-j6', '-l6'], 'cwd': '/home/orin/LSS_02/build/serial', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/serial'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[3.167593] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/ardupilotmega\n'}
+[3.168120] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.168269] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.168401] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.168548] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.168669] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.168791] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.168912] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.169032] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.169152] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.169288] (mavlink) StdoutLine: {'line': b'Found 142 MAVLink message types in 4 XML files\n'}
+[3.169408] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/AVSSUAS\n'}
+[3.169530] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.169649] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.169768] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.169885] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.170000] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.170119] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.170236] (mavlink) StdoutLine: {'line': b'[ 20%] \x1b[34m\x1b[1mGenerating include/v1.0/cubepilot/cubepilot.h\x1b[0m\n'}
+[3.170370] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.170493] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.170612] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.170730] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.170846] (mavlink) StdoutLine: {'line': b'Found 144 MAVLink message types in 4 XML files\n'}
+[3.170963] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.171080] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/ASLUAV\n'}
+[3.171195] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.171312] (mavlink) StdoutLine: {'line': b'Found 142 MAVLink message types in 3 XML files\n'}
+[3.171427] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.171541] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.171657] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[3.177780] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[3.178053] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.178213] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.178355] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.178515] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.178646] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml\n'}
+[3.178791] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml\n'}
+[3.178921] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.179042] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.179164] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.179283] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml\n'}
+[3.179404] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml\n'}
+[3.179521] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[3.179635] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[3.179787] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[3.179906] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[3.180022] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[3.180134] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[3.180247] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[3.180362] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[3.180476] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.180591] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.180707] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.180821] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[3.180936] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[3.181050] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[3.181164] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[3.181279] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[3.181423] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.181539] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.181653] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.181766] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.181880] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.181994] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.182109] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.182222] (mavlink) StdoutLine: {'line': b'Found 195 MAVLink message types in 18 XML files\n'}
+[3.182339] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/all\n'}
+[3.182452] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.182566] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/ardupilotmega\n'}
+[3.182680] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.182833] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[3.182949] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.183063] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.183177] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.183293] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.183406] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.183518] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.183628] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.183815] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.183944] (mavlink) StdoutLine: {'line': b'Found 142 MAVLink message types in 4 XML files\n'}
+[3.189717] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/cubepilot\n'}
+[3.189924] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.190066] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/ASLUAV\n'}
+[3.190196] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.190323] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.190447] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.190565] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.190685] (mavlink) StdoutLine: {'line': b'[ 20%] Built target AVSSUAS.xml-v1.0\n'}
+[3.193238] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.193495] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.193642] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.193779] (mavlink) StdoutLine: {'line': b'[ 23%] \x1b[34m\x1b[1mGenerating include/v1.0/development/development.h\x1b[0m\n'}
+[3.193921] (mavlink) StdoutLine: {'line': b'[ 23%] Built target ASLUAV.xml-v1.0\n'}
+[3.194052] (mavlink) StdoutLine: {'line': b'[ 26%] \x1b[34m\x1b[1mGenerating include/v1.0/icarous/icarous.h\x1b[0m\n'}
+[3.194174] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[3.194297] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[3.194417] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.194534] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.194649] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.194763] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.194879] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.194994] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.195108] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.195220] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[3.195335] (mavlink) StdoutLine: {'line': b'Found 0 MAVLink message types in 1 XML files\n'}
+[3.195477] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/icarous\n'}
+[3.195593] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.198215] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/uAvionix\n'}
+[3.198516] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/icarous\n'}
+[3.198672] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/loweheiser\n'}
+[3.198808] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/cubepilot\n'}
+[3.198937] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/csAirLink\n'}
+[3.199060] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.199180] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.199296] (mavlink) StdoutLine: {'line': b'[ 26%] Built target icarous.xml-v1.0\n'}
+[3.199428] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.199550] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.199669] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.199825] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.199943] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.200059] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.200174] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.200287] (mavlink) StdoutLine: {'line': b'[ 26%] Built target common.xml-v1.0\n'}
+[3.200406] (mavlink) StdoutLine: {'line': b'Found 142 MAVLink message types in 4 XML files\n'}
+[3.200523] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/development\n'}
+[3.200637] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.200781] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.200898] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.203655] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.215854] (-) TimerEvent: {}
+[3.221482] (mavlink) StdoutLine: {'line': b'[ 26%] Built target ardupilotmega.xml-v1.0\n'}
+[3.243059] (mavros_msgs) StdoutLine: {'line': b'-- Found builtin_interfaces: 1.2.2 (/opt/ros/humble/share/builtin_interfaces/cmake)\n'}
+[3.253636] (mavlink) StdoutLine: {'line': b'[ 29%] Built target loweheiser.xml-v1.0\n'}
+[3.256027] (mavlink) StdoutLine: {'line': b'[ 32%] \x1b[34m\x1b[1mGenerating include/v1.0/marsh/marsh.h\x1b[0m\n'}
+[3.290785] (mavlink) StdoutLine: {'line': b'[ 32%] Built target cubepilot.xml-v1.0\n'}
+[3.316026] (-) TimerEvent: {}
+[3.317177] (mavros_msgs) StdoutLine: {'line': b'-- Found rcl_interfaces: 1.2.2 (/opt/ros/humble/share/rcl_interfaces/cmake)\n'}
+[3.353336] (launcher) StdoutLine: {'line': b"-- Added test 'copyright' to check source files copyright and LICENSE\n"}
+[3.360814] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/development\n'}
+[3.366969] (image_geometry) StdoutLine: {'line': b'-- Found OpenCV: /usr (found version "4.8.0") found components: calib3d core highgui imgproc \n'}
+[3.375565] (mavlink) StdoutLine: {'line': b'[ 35%] \x1b[34m\x1b[1mGenerating include/v1.0/matrixpilot/matrixpilot.h\x1b[0m\n'}
+[3.378007] (image_geometry) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[3.378508] (mavros_msgs) StdoutLine: {'line': b'-- Found geographic_msgs: 1.0.6 (/opt/ros/humble/share/geographic_msgs/cmake)\n'}
+[3.379314] (launcher) StdoutLine: {'line': b"-- Added test 'cppcheck' to perform static code analysis on C / C++ code\n"}
+[3.379777] (mavlink) StdoutLine: {'line': b'[ 38%] \x1b[34m\x1b[1mGenerating include/v1.0/paparazzi/paparazzi.h\x1b[0m\n'}
+[3.384319] (launcher) StdoutLine: {'line': b'-- Configured cppcheck include dirs: \n'}
+[3.384741] (launcher) StdoutLine: {'line': b'-- Configured cppcheck exclude dirs and/or files: \n'}
+[3.385712] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/icarous\n'}
+[3.388567] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[3.394838] (launcher) StdoutLine: {'line': b"-- Added test 'cpplint' to check C / C++ code against the Google style\n"}
+[3.398938] (launcher) StdoutLine: {'line': b'-- Configured cpplint exclude dirs and/or files: \n'}
+[3.403330] (launcher) StdoutLine: {'line': b"-- Added test 'flake8' to check Python code syntax and style conventions\n"}
+[3.409648] (launcher) StdoutLine: {'line': b"-- Added test 'lint_cmake' to check CMake code style\n"}
+[3.414999] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/python_array_test\n'}
+[3.416106] (-) TimerEvent: {}
+[3.418599] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[3.419196] (launcher) StdoutLine: {'line': b"-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257\n"}
+[3.431225] (launcher) StdoutLine: {'line': b"-- Added test 'uncrustify' to check C / C++ code style\n"}
+[3.436178] (launcher) StdoutLine: {'line': b'-- Configured uncrustify additional arguments: \n'}
+[3.437540] (mavlink) StdoutLine: {'line': b'[ 41%] Built target standard.xml-v1.0\n'}
+[3.440264] (launcher) StdoutLine: {'line': b"-- Added test 'xmllint' to check XML markup files\n"}
+[3.444933] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/test\n'}
+[3.446375] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/ualberta\n'}
+[3.452383] (launcher) StdoutLine: {'line': b'-- Configuring done\n'}
+[3.463240] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[3.467613] (launcher) StdoutLine: {'line': b'-- Generating done\n'}
+[3.474740] (launcher) StdoutLine: {'line': b'-- Build files have been written to: /home/orin/LSS_02/build/launcher\n'}
+[3.477314] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/uAvionix\n'}
+[3.479432] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[3.481003] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/storm32\n'}
+[3.482003] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.483128] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[3.489140] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[3.500633] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/AVSSUAS\n'}
+[3.501341] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.503164] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/cubepilot\n'}
+[3.505177] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/csAirLink\n'}
+[3.506782] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/marsh\n'}
+[3.512773] (serial) StdoutLine: {'line': b'[ 25%] \x1b[32mBuilding CXX object CMakeFiles/serial.dir/src/serial.cc.o\x1b[0m\n'}
+[3.513503] (serial) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CXX object CMakeFiles/serial.dir/src/impl/list_ports/list_ports_linux.cc.o\x1b[0m\n'}
+[3.513769] (serial) StdoutLine: {'line': b'[ 75%] \x1b[32mBuilding CXX object CMakeFiles/serial.dir/src/impl/unix.cc.o\x1b[0m\n'}
+[3.514480] (launcher) CommandEnded: {'returncode': 0}
+[3.516315] (launcher) JobProgress: {'identifier': 'launcher', 'progress': 'build'}
+[3.524566] (-) TimerEvent: {}
+[3.525576] (launcher) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/orin/LSS_02/build/launcher', '--', '-j6', '-l6'], 'cwd': '/home/orin/LSS_02/build/launcher', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/launcher'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[3.537926] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/loweheiser\n'}
+[3.546303] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[3.557351] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.558471] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.563286] (image_geometry) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[3.577826] (image_geometry) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[3.600525] (mavlink) StdoutLine: {'line': b'[ 44%] Built target storm32.xml-v1.0\n'}
+[3.611478] (image_geometry) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[3.617971] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[3.623165] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.624693] (-) TimerEvent: {}
+[3.633817] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.636769] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[3.638868] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.662895] (image_geometry) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[3.665650] (mavlink) StdoutLine: {'line': b'[ 44%] Built target all.xml-v1.0\n'}
+[3.718721] (image_geometry) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[3.724905] (-) TimerEvent: {}
+[3.732121] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[3.738948] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.740463] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.740808] (mavros_msgs) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[3.743143] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.744940] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.745390] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.746396] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.746760] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.747472] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.748401] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.750712] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.751928] (mavlink) StdoutLine: {'line': b'[ 47%] Built target uAvionix.xml-v1.0\n'}
+[3.758581] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[3.765193] (mavlink) StdoutLine: {'line': b'Found 169 MAVLink message types in 4 XML files\n'}
+[3.766292] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/matrixpilot\n'}
+[3.777720] (mavlink) StdoutLine: {'line': b'Found 142 MAVLink message types in 4 XML files\n'}
+[3.790883] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/marsh\n'}
+[3.791871] (mavlink) StdoutLine: {'line': b'[ 50%] Built target ualberta.xml-v1.0\n'}
+[3.793785] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.825059] (-) TimerEvent: {}
+[3.832687] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[3.898302] (mavlink) StdoutLine: {'line': b'[ 52%] \x1b[34m\x1b[1mGenerating ASLUAV-v2.0-cxx-stamp\x1b[0m\n'}
+[3.912384] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[3.923262] (image_geometry) StdoutLine: {'line': b"-- Found gtest sources under '/opt/ros/humble/src/gtest_vendor': C++ tests using 'Google Test' will be built\n"}
+[3.925186] (-) TimerEvent: {}
+[3.925959] (mavlink) StdoutLine: {'line': b'[ 55%] \x1b[34m\x1b[1mGenerating AVSSUAS-v2.0-cxx-stamp\x1b[0m\n'}
+[3.943110] (image_geometry) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[3.989318] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.990201] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[3.990653] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[3.992267] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[3.994537] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.009438] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[4.017134] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[4.025364] (-) TimerEvent: {}
+[4.026376] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[4.041408] (mavlink) StdoutLine: {'line': b'Found 147 MAVLink message types in 4 XML files\n'}
+[4.042385] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/paparazzi\n'}
+[4.066038] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/common\n'}
+[4.108640] (mavlink) StdoutLine: {'line': b'[ 55%] Built target development.xml-v1.0\n'}
+[4.125545] (-) TimerEvent: {}
+[4.148631] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[4.153318] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[4.169606] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[4.173510] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.173919] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[4.177610] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.221257] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.225707] (-) TimerEvent: {}
+[4.246079] (mavlink) StdoutLine: {'line': b'[ 58%] \x1b[34m\x1b[1mGenerating all-v2.0-cxx-stamp\x1b[0m\n'}
+[4.257246] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.296110] (image_geometry) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[4.296555] (image_geometry) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[4.316006] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[4.325896] (-) TimerEvent: {}
+[4.350905] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[4.426095] (-) TimerEvent: {}
+[4.429730] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.437302] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.438158] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[4.440496] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.454517] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.463938] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[4.466822] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[4.470113] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml\n'}
+[4.470768] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[4.483634] (mavlink) StdoutLine: {'line': b'Found 233 MAVLink message types in 4 XML files\n'}
+[4.491462] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[4.497339] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[4.499885] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/AVSSUAS\n'}
+[4.526263] (-) TimerEvent: {}
+[4.533565] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[4.560280] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[4.572513] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml\n'}
+[4.579888] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.580457] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.581252] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.581575] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[4.583258] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.598093] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.606698] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[4.626438] (-) TimerEvent: {}
+[4.628186] (mavlink) StdoutLine: {'line': b'Found 246 MAVLink message types in 4 XML files\n'}
+[4.644117] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[4.644814] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ASLUAV\n'}
+[4.652811] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[4.726606] (-) TimerEvent: {}
+[4.729292] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[4.747357] (image_geometry) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[4.747822] (image_geometry) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[4.797175] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[4.818859] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[4.819723] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[4.826755] (-) TimerEvent: {}
+[4.827606] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[4.840948] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[4.849174] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[4.859848] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[4.903383] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[4.917771] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[4.926941] (-) TimerEvent: {}
+[4.928259] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[4.929627] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[4.931394] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.934380] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[4.943236] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml\n'}
+[4.946329] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml\n'}
+[4.948875] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.957214] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[4.958098] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[4.960316] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml\n'}
+[4.961443] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml\n'}
+[4.962913] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[4.966931] (mavlink) StdoutLine: {'line': b'[ 58%] Built target matrixpilot.xml-v1.0\n'}
+[4.971805] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[4.975736] (mavlink) StdoutLine: {'line': b'[ 58%] Built target marsh.xml-v1.0\n'}
+[4.977848] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[4.979852] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[4.984718] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[4.986734] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml\n'}
+[4.994197] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[4.995206] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml\n'}
+[4.998206] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[4.998829] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[5.000545] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.000954] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.001717] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[5.002955] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[5.006939] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[5.007548] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[5.010789] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.011204] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.011392] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.011612] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.011889] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.012028] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.012156] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.024759] (mavlink) StdoutLine: {'line': b'Found 382 MAVLink message types in 18 XML files\n'}
+[5.027083] (-) TimerEvent: {}
+[5.028904] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[5.029460] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/all\n'}
+[5.045923] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ardupilotmega\n'}
+[5.114575] (mavlink) StdoutLine: {'line': b'[ 61%] \x1b[34m\x1b[1mGenerating ardupilotmega-v2.0-cxx-stamp\x1b[0m\n'}
+[5.127264] (-) TimerEvent: {}
+[5.137855] (mavlink) StdoutLine: {'line': b'[ 64%] \x1b[34m\x1b[1mGenerating ualberta-v2.0-cxx-stamp\x1b[0m\n'}
+[5.207045] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/standard\n'}
+[5.227441] (-) TimerEvent: {}
+[5.234069] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v1.0/minimal\n'}
+[5.242826] (image_geometry) StdoutLine: {'line': b'-- Configuring done\n'}
+[5.256101] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 1.0 to include/v1.0\n'}
+[5.318064] (image_geometry) StdoutLine: {'line': b'-- Generating done\n'}
+[5.327609] (-) TimerEvent: {}
+[5.346261] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[5.350356] (image_geometry) StdoutLine: {'line': b'-- Build files have been written to: /home/orin/LSS_02/build/image_geometry\n'}
+[5.359645] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml\n'}
+[5.371479] (mavlink) StdoutLine: {'line': b'[ 64%] Built target paparazzi.xml-v1.0\n'}
+[5.378292] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[5.387446] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml\n'}
+[5.390450] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[5.407176] (launcher) CommandEnded: {'returncode': 0}
+[5.408200] (launcher) JobProgress: {'identifier': 'launcher', 'progress': 'install'}
+[5.408268] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ASLUAV\n'}
+[5.428019] (launcher) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/orin/LSS_02/build/launcher'], 'cwd': '/home/orin/LSS_02/build/launcher', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/launcher'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[5.429056] (-) TimerEvent: {}
+[5.450342] (image_geometry) CommandEnded: {'returncode': 0}
+[5.451267] (image_geometry) JobProgress: {'identifier': 'image_geometry', 'progress': 'build'}
+[5.451337] (image_geometry) Command: {'cmd': ['/usr/bin/cmake', '--build', '/home/orin/LSS_02/build/image_geometry', '--', '-j6', '-l6'], 'cwd': '/home/orin/LSS_02/build/image_geometry', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/image_geometry'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[5.457246] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[5.462888] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[5.469077] (launcher) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[5.469482] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config\n'}
+[5.469640] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/perception.yaml\n'}
+[5.469780] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation\n'}
+[5.469912] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/gps_vision.yaml\n'}
+[5.470040] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/path_planning.yaml\n'}
+[5.470164] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission\n'}
+[5.470310] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_rtk.yaml\n'}
+[5.470429] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_vision.yaml\n'}
+[5.470547] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_compass.yaml\n'}
+[5.470663] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/sensor.yaml\n'}
+[5.470779] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/monitoring.yaml\n'}
+[5.470893] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch\n'}
+[5.471007] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone\n'}
+[5.471123] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/monitoring.launch.py\n'}
+[5.471257] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/remote.launch.py\n'}
+[5.471375] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/rplidar.launch.py\n'}
+[5.471487] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/vision.launch.py\n'}
+[5.471600] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/rosbridge.launch.py\n'}
+[5.471761] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission\n'}
+[5.471885] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_compass4.launch.py\n'}
+[5.472003] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_vision.launch.py\n'}
+[5.472117] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mavros.launch.py\n'}
+[5.472232] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/package_run_dependencies/launcher\n'}
+[5.472367] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/parent_prefix_path/launcher\n'}
+[5.472486] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.sh\n'}
+[5.472601] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.dsv\n'}
+[5.473501] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.sh\n'}
+[5.474219] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.dsv\n'}
+[5.481044] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.bash\n'}
+[5.482033] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.sh\n'}
+[5.482843] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.zsh\n'}
+[5.483629] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.dsv\n'}
+[5.484914] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.dsv\n'}
+[5.485755] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/packages/launcher\n'}
+[5.486500] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig.cmake\n'}
+[5.487121] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig-version.cmake\n'}
+[5.487931] (launcher) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.xml\n'}
+[5.493874] (launcher) CommandEnded: {'returncode': 0}
+[5.506871] (mavlink) StdoutLine: {'line': b'[ 67%] \x1b[34m\x1b[1mGenerating csAirLink-v2.0-cxx-stamp\x1b[0m\n'}
+[5.534280] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[5.534705] (-) TimerEvent: {}
+[5.561481] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[5.578030] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[5.592359] (launcher) JobEnded: {'identifier': 'launcher', 'rc': 0}
+[5.594062] (rplidar_ros) JobStarted: {'identifier': 'rplidar_ros'}
+[5.612600] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[5.634955] (-) TimerEvent: {}
+[5.635638] (rplidar_ros) JobProgress: {'identifier': 'rplidar_ros', 'progress': 'cmake'}
+[5.636622] (rplidar_ros) Command: {'cmd': ['/usr/bin/cmake', '/home/orin/LSS_02/libs/src/rplidar_ros', '-DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/rplidar_ros'], 'cwd': '/home/orin/LSS_02/build/rplidar_ros', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/rplidar_ros'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[5.666791] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.669928] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.671633] (mavlink) StdoutLine: {'line': b'Found 2 MAVLink message types in 1 XML files\n'}
+[5.674874] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[5.675354] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/csAirLink\n'}
+[5.680436] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[5.682747] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/csAirLink\n'}
+[5.686353] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[5.717796] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[5.721257] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[5.723381] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[5.725879] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[5.728815] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[5.729875] (serial) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX static library libserial.a\x1b[0m\n'}
+[5.735086] (-) TimerEvent: {}
+[5.762720] (image_geometry) StdoutLine: {'line': b'[ 11%] \x1b[32mBuilding CXX object CMakeFiles/image_geometry.dir/src/pinhole_camera_model.cpp.o\x1b[0m\n'}
+[5.763271] (mavlink) StdoutLine: {'line': b'Found 232 MAVLink message types in 4 XML files\n'}
+[5.766246] (mavlink) StdoutLine: {'line': b'[ 67%] Built target csAirLink.xml-v2.0\n'}
+[5.769859] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[5.770295] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ualberta\n'}
+[5.776766] (image_geometry) StdoutLine: {'line': b'[ 22%] \x1b[32mBuilding CXX object CMakeFiles/image_geometry.dir/src/stereo_camera_model.cpp.o\x1b[0m\n'}
+[5.784971] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[5.791046] (image_geometry) StdoutLine: {'line': b'[ 22%] Built target ament_cmake_python_copy_image_geometry\n'}
+[5.793653] (image_geometry) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CXX object gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o\x1b[0m\n'}
+[5.795613] (image_geometry) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CXX object gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o\x1b[0m\n'}
+[5.807363] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[5.813324] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml\n'}
+[5.824966] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[5.825554] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[5.826777] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[5.827320] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[5.835282] (-) TimerEvent: {}
+[5.841242] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[5.841816] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[5.843366] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.843744] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml\n'}
+[5.857145] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[5.858020] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[5.858322] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[5.860225] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[5.862526] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[5.887401] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.887947] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[5.921184] (mavlink) StdoutLine: {'line': b'[ 70%] \x1b[34m\x1b[1mGenerating cubepilot-v2.0-cxx-stamp\x1b[0m\n'}
+[5.926072] (mavlink) StdoutLine: {'line': b'Found 319 MAVLink message types in 9 XML files\n'}
+[5.935453] (-) TimerEvent: {}
+[5.945754] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[5.946252] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ardupilotmega\n'}
+[6.035587] (-) TimerEvent: {}
+[6.136292] (-) TimerEvent: {}
+[6.163005] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[6.180466] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml\n'}
+[6.186999] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[6.236462] (-) TimerEvent: {}
+[6.243615] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[6.250117] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[6.274735] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[6.304139] (serial) StdoutLine: {'line': b'[100%] Built target serial\n'}
+[6.311576] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[6.328023] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/AVSSUAS\n'}
+[6.336607] (-) TimerEvent: {}
+[6.343826] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[6.344625] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[6.393955] (rplidar_ros) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[6.394387] (rplidar_ros) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[6.394545] (rplidar_ros) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[6.410892] (serial) CommandEnded: {'returncode': 0}
+[6.411925] (serial) JobProgress: {'identifier': 'serial', 'progress': 'install'}
+[6.411999] (serial) Command: {'cmd': ['/usr/bin/cmake', '--install', '/home/orin/LSS_02/build/serial'], 'cwd': '/home/orin/LSS_02/build/serial', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('USER', 'orin'), ('SSH_CLIENT', '192.168.1.15 41466 22'), ('LC_TIME', 'id_ID.UTF-8'), ('XDG_SESSION_TYPE', 'tty'), ('USV_HMAC_SECRET', 'TKNF2026-X9fL3!zQ8mP2'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:/usr/local/cuda12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/orin'), ('OLDPWD', '/home/orin'), ('NVM_BIN', '/home/orin/.nvm/versions/node/v20.20.2/bin'), ('SSH_TTY', '/dev/pts/1'), ('NVM_INC', '/home/orin/.nvm/versions/node/v20.20.2/include/node'), ('ROS_PYTHON_VERSION', '3'), ('LC_MONETARY', 'id_ID.UTF-8'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('NVM_DIR', '/home/orin/.nvm'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'orin'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm-256color'), ('XDG_SESSION_ID', '5'), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/orin/.local/bin:/home/orin/.local/bin:/home/orin/.nvm/versions/node/v20.20.2/bin:/home/orin/.local/share/pnpm/bin:/home/orin/.local/bin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/cuda12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('LC_ADDRESS', 'id_ID.UTF-8'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('DISPLAY', 'localhost:11.0'), ('LANG', 'en_US.UTF-8'), ('LC_TELEPHONE', 'id_ID.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('AMENT_PREFIX_PATH', '/opt/ros/humble'), ('SHELL', '/bin/bash'), ('LC_NAME', 'id_ID.UTF-8'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('LC_MEASUREMENT', 'id_ID.UTF-8'), ('LC_IDENTIFICATION', 'id_ID.UTF-8'), ('PWD', '/home/orin/LSS_02/build/serial'), ('LC_ALL', 'en_US.UTF-8'), ('SSH_CONNECTION', '192.168.1.15 41466 192.168.1.50 22'), ('NVM_CD_FLAGS', ''), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('LC_NUMERIC', 'id_ID.UTF-8'), ('LC_PAPER', 'id_ID.UTF-8'), ('COLCON', '1'), ('PNPM_HOME', '/home/orin/.local/share/pnpm'), ('CMAKE_PREFIX_PATH', '/opt/ros/humble')]), 'shell': False}
+[6.436776] (-) TimerEvent: {}
+[6.454392] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[6.455269] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[6.455653] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[6.465119] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[6.474087] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[6.501526] (mavlink) StdoutLine: {'line': b'Found 234 MAVLink message types in 4 XML files\n'}
+[6.517655] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[6.518131] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/cubepilot\n'}
+[6.535843] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[6.536855] (-) TimerEvent: {}
+[6.637434] (-) TimerEvent: {}
+[6.644412] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[6.659985] (rplidar_ros) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[6.662668] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[6.672977] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[6.676974] (rplidar_ros) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[6.677497] (rplidar_ros) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[6.678265] (rplidar_ros) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[6.695242] (rplidar_ros) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[6.696529] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[6.698199] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ASLUAV\n'}
+[6.737587] (-) TimerEvent: {}
+[6.744122] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[6.837755] (-) TimerEvent: {}
+[6.875985] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[6.878659] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[6.900072] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[6.937944] (-) TimerEvent: {}
+[7.038648] (-) TimerEvent: {}
+[7.044699] (mavlink) StdoutLine: {'line': b'[ 70%] Built target AVSSUAS.xml-v2.0\n'}
+[7.132839] (rplidar_ros) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[7.138822] (-) TimerEvent: {}
+[7.150181] (rplidar_ros) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[7.150710] (rplidar_ros) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[7.151533] (rplidar_ros) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[7.173510] (rplidar_ros) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[7.211986] (mavlink) StdoutLine: {'line': b'[ 73%] \x1b[34m\x1b[1mGenerating development-v2.0-cxx-stamp\x1b[0m\n'}
+[7.239021] (-) TimerEvent: {}
+[7.261675] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[7.266084] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[7.286367] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[7.339192] (-) TimerEvent: {}
+[7.418222] (mavlink) StdoutLine: {'line': b'[ 73%] Built target ASLUAV.xml-v2.0\n'}
+[7.439372] (-) TimerEvent: {}
+[7.520868] (image_geometry) StdoutLine: {'line': b'running egg_info\n'}
+[7.539542] (-) TimerEvent: {}
+[7.582849] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[7.594325] (mavlink) StdoutLine: {'line': b'[ 76%] \x1b[34m\x1b[1mGenerating icarous-v2.0-cxx-stamp\x1b[0m\n'}
+[7.596236] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml\n'}
+[7.638787] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[7.639646] (-) TimerEvent: {}
+[7.649033] (image_geometry) StdoutLine: {'line': b'creating image_geometry.egg-info\n'}
+[7.656299] (image_geometry) StdoutLine: {'line': b'writing image_geometry.egg-info/PKG-INFO\n'}
+[7.660254] (image_geometry) StdoutLine: {'line': b'writing dependency_links to image_geometry.egg-info/dependency_links.txt\n'}
+[7.661635] (image_geometry) StdoutLine: {'line': b'writing top-level names to image_geometry.egg-info/top_level.txt\n'}
+[7.666089] (image_geometry) StdoutLine: {'line': b"writing manifest file 'image_geometry.egg-info/SOURCES.txt'\n"}
+[7.724667] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[7.739864] (-) TimerEvent: {}
+[7.831313] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[7.840017] (-) TimerEvent: {}
+[7.852165] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[7.867555] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml\n'}
+[7.869877] (mavlink) StdoutLine: {'line': b'Found 2 MAVLink message types in 1 XML files\n'}
+[7.873530] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[7.878269] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/icarous\n'}
+[7.887291] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[7.900923] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/icarous\n'}
+[7.903548] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[7.929380] (cv_bridge) StdoutLine: {'line': b'-- Found Python3: /usr/include/python3.10 (found version "3.10.12") found components: Development NumPy Interpreter Development.Module Development.Embed \n'}
+[7.940180] (-) TimerEvent: {}
+[7.979535] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[8.004879] (cv_bridge) StdoutLine: {'line': b'-- Found Boost: /usr/lib/aarch64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: python310 \n'}
+[8.005634] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[8.011090] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[8.012651] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[8.024610] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[8.025201] (cv_bridge) StdoutLine: {'line': b'-- Found rcpputils: 2.4.6 (/opt/ros/humble/share/rcpputils/cmake)\n'}
+[8.027940] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[8.030354] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[8.030915] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[8.032602] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ualberta\n'}
+[8.036258] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[8.040198] (mavlink) StdoutLine: {'line': b'[ 76%] Built target icarous.xml-v2.0\n'}
+[8.040520] (-) TimerEvent: {}
+[8.041878] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[8.042307] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/development\n'}
+[8.059960] (mavlink) StdoutLine: {'line': b'Found 242 MAVLink message types in 4 XML files\n'}
+[8.077870] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[8.079306] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/development\n'}
+[8.085100] (image_geometry) StdoutLine: {'line': b"reading manifest file 'image_geometry.egg-info/SOURCES.txt'\n"}
+[8.088999] (image_geometry) StdoutLine: {'line': b"writing manifest file 'image_geometry.egg-info/SOURCES.txt'\n"}
+[8.097393] (cv_bridge) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[8.137541] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/icarous\n'}
+[8.140704] (-) TimerEvent: {}
+[8.147402] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[8.173766] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/python_array_test\n'}
+[8.194031] (mavlink) StdoutLine: {'line': b'[ 79%] \x1b[34m\x1b[1mGenerating loweheiser-v2.0-cxx-stamp\x1b[0m\n'}
+[8.216517] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[8.228334] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[8.240873] (-) TimerEvent: {}
+[8.255715] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/test\n'}
+[8.261583] (cv_bridge) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[8.280658] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/ualberta\n'}
+[8.287912] (cv_bridge) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[8.307620] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/uAvionix\n'}
+[8.334429] (cv_bridge) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[8.341034] (-) TimerEvent: {}
+[8.350054] (image_geometry) StdoutLine: {'line': b'[ 44%] Built target ament_cmake_python_build_image_geometry_egg\n'}
+[8.384509] (cv_bridge) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[8.396743] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/storm32\n'}
+[8.411075] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[8.414790] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[8.418645] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml\n'}
+[8.427750] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[8.430166] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[8.440031] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[8.441109] (-) TimerEvent: {}
+[8.441992] (cv_bridge) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[8.452016] (mavlink) StdoutLine: {'line': b'Found 3 MAVLink message types in 2 XML files\n'}
+[8.457277] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[8.458290] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[8.460201] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/cubepilot\n'}
+[8.464079] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[8.471912] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/loweheiser\n'}
+[8.481895] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[8.493486] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/AVSSUAS\n'}
+[8.506774] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[8.508957] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/loweheiser\n'}
+[8.511599] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[8.530717] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[8.531948] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/cubepilot\n'}
+[8.541314] (-) TimerEvent: {}
+[8.548592] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/csAirLink\n'}
+[8.568820] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/marsh\n'}
+[8.582862] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[8.590875] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[8.603651] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/uAvionix\n'}
+[8.607589] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[8.633444] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/loweheiser\n'}
+[8.639337] (mavlink) StdoutLine: {'line': b'[ 79%] Built target loweheiser.xml-v2.0\n'}
+[8.641438] (-) TimerEvent: {}
+[8.646249] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/icarous\n'}
+[8.656520] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/loweheiser\n'}
+[8.665370] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/cubepilot\n'}
+[8.665953] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[8.667474] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/all\n'}
+[8.689495] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/csAirLink\n'}
+[8.693435] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/standard\n'}
+[8.704034] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/minimal\n'}
+[8.704616] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ardupilotmega\n'}
+[8.728440] (mavlink) StdoutLine: {'line': b'Copying fixed headers for protocol 2.0 to include/v2.0\n'}
+[8.729761] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ardupilotmega\n'}
+[8.738454] (mavlink) StdoutLine: {'line': b'[ 79%] Built target ualberta.xml-v2.0\n'}
+[8.741586] (-) TimerEvent: {}
+[8.771308] (mavlink) StdoutLine: {'line': b'[ 82%] \x1b[34m\x1b[1mGenerating marsh-v2.0-cxx-stamp\x1b[0m\n'}
+[8.841780] (-) TimerEvent: {}
+[8.843207] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[8.843852] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ASLUAV\n'}
+[8.856647] (mavlink) StdoutLine: {'line': b'[ 85%] \x1b[34m\x1b[1mGenerating matrixpilot-v2.0-cxx-stamp\x1b[0m\n'}
+[8.875906] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/common\n'}
+[8.876865] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[8.879887] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[8.894840] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[8.942019] (-) TimerEvent: {}
+[9.006137] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[9.010160] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml\n'}
+[9.015097] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.018207] (mavlink) StdoutLine: {'line': b'[ 85%] Built target cubepilot.xml-v2.0\n'}
+[9.035364] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[9.042169] (-) TimerEvent: {}
+[9.042773] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml\n'}
+[9.054693] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.098602] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.107952] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.142359] (-) TimerEvent: {}
+[9.146648] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[9.170061] (mavlink) StdoutLine: {'line': b'[ 88%] \x1b[34m\x1b[1mGenerating paparazzi-v2.0-cxx-stamp\x1b[0m\n'}
+[9.179262] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[9.242561] (-) TimerEvent: {}
+[9.252959] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/uAvionix\n'}
+[9.281341] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/icarous\n'}
+[9.283953] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/loweheiser\n'}
+[9.292168] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[9.293022] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[9.293353] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[9.295440] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[9.297067] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/cubepilot\n'}
+[9.301719] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/csAirLink\n'}
+[9.303767] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[9.306688] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[9.313995] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[9.326186] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[9.336184] (mavlink) StdoutLine: {'line': b'Merged enum MAV_CMD\n'}
+[9.342779] (-) TimerEvent: {}
+[9.343811] (mavlink) StdoutLine: {'line': b'Found 256 MAVLink message types in 4 XML files\n'}
+[9.356069] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[9.357028] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml\n'}
+[9.357426] (mavlink) StdoutLine: {'line': b'MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)\n'}
+[9.359158] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[9.359824] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[9.360275] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/matrixpilot\n'}
+[9.361337] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml\n'}
+[9.371411] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/development\n'}
+[9.376509] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[9.385249] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml\n'}
+[9.387657] (mavlink) StdoutLine: {'line': b'Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.393940] (mavlink) StdoutLine: {'line': b'Found 234 MAVLink message types in 4 XML files\n'}
+[9.403831] (mavlink) StdoutLine: {'line': b'Generating C headers\n'}
+[9.404422] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/marsh\n'}
+[9.408331] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/icarous\n'}
+[9.418236] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/minimal\n'}
+[9.440920] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/python_array_test\n'}
+[9.442887] (-) TimerEvent: {}
+[9.446433] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/standard\n'}
+[9.454757] (rplidar_ros) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[9.455184] (mavlink) StdoutLine: {'line': b'[ 88%] Built target ardupilotmega.xml-v2.0\n'}
+[9.461267] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[9.461723] (mavlink) StdoutLine: {'line': b'Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml\n'}
+[9.469125] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/test\n'}
+[9.471489] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/ualberta\n'}
+[9.475217] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/uAvionix\n'}
+[9.488406] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/storm32\n'}
+[9.491750] (cv_bridge) StdoutLine: {'line': b'-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY\n'}
+[9.512267] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/AVSSUAS\n'}
+[9.518446] (mavlink) StdoutLine: {'line': b'Generating C implementation in directory include/v2.0/common\n'}
+[9.532053] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/cubepilot\n'}
+[9.536819] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/csAirLink\n'}
+[9.538468] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/marsh\n'}
+[9.543039] (-) TimerEvent: {}
+[9.545737] (mavlink) StdoutLine: {'line': b'Generating C++ implementation in directory include/v2.0/loweheiser\n'}
+[9.546765] (mavlink) StdoutLine: {'line': b'CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)\n'}
+[9.558471] (mavlink) StdoutLine: {'line': b'Copying fixed C++ headers for protocol 2.0 to include/v2.0\n'}
+[9.602648] (mavlink) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[9.603122] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>\n'}
+[9.605217] (image_geometry) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/image_geometry.dir/build.make:76: CMakeFiles/image_geometry.dir/src/pinhole_camera_model.cpp.o] Interrupt\n'}
+[9.605630] (image_geometry) StderrLine: {'line': b'gmake[2]: *** wait: No child processes.  Stop.\n'}
+[9.605784] (image_geometry) StderrLine: {'line': b'gmake[2]: *** Waiting for unfinished jobs....\n'}
+[9.605914] (image_geometry) StderrLine: {'line': b'gmake[2]: *** wait: No child processes.  Stop.\n'}
+[9.606039] (image_geometry) StderrLine: {'line': b'gmake[2]: *** [gtest/CMakeFiles/gtest_main.dir/build.make:76: gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o] Interrupt\n'}
+[9.606185] (image_geometry) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:212: CMakeFiles/image_geometry.dir/all] Error 2\n'}
+[9.606323] (image_geometry) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:292: gtest/CMakeFiles/gtest_main.dir/all] Interrupt\n'}
+[9.606445] (image_geometry) StderrLine: {'line': b'gmake[2]: *** [gtest/CMakeFiles/gtest.dir/build.make:76: gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o] Interrupt\n'}
+[9.606579] (image_geometry) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:266: gtest/CMakeFiles/gtest.dir/all] Interrupt\n'}
+[9.606695] (image_geometry) StderrLine: {'line': b'gmake: *** [Makefile:146: all] Interrupt\n'}
+[9.606813] (mavlink) StderrLine: {'line': b'    ok = mavgen.mavgen(args, args.definitions)\n'}
+[9.606954] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen\n'}
+[9.607069] (mavlink) StderrLine: {'line': b'    mavgen_cpp11.generate(opts.output, xml)\n'}
+[9.607180] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate\n'}
+[9.607297] (mavlink) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[9.607414] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>\n'}
+[9.607528] (mavlink) StderrLine: {'line': b'    mavgen_c.generate(basename, xml_list)\n'}
+[9.607640] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate\n'}
+[9.607814] (mavlink) StderrLine: {'line': b'    ok = mavgen.mavgen(args, args.definitions)\n'}
+[9.607934] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 238, in mavgen\n'}
+[9.608049] (mavlink) StderrLine: {'line': b'    generate_one(basename, xml)\n'}
+[9.608166] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 752, in generate_one\n'}
+[9.608278] (mavlink) StderrLine: {'line': b'    if not expand_includes():\n'}
+[9.608388] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 111, in expand_includes\n'}
+[9.608502] (mavlink) StderrLine: {'line': b'    if not expand_oneiteration():\n'}
+[9.608614] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 105, in expand_oneiteration\n'}
+[9.608730] (mavlink) StderrLine: {'line': b'    generate_main_h(directory, xml)\n'}
+[9.608840] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 79, in generate_main_h\n'}
+[9.608954] (mavlink) StderrLine: {'line': b'    xml.append(mavparse.MAVXML(fname, opts.wire_protocol))\n'}
+[9.609065] (mavlink) StderrLine: {'line': b"    t.write(f, '''\n"}
+[9.609177] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 342, in __init__\n'}
+[9.609291] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write\n'}
+[9.609403] (mavlink) StderrLine: {'line': b'    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))\n'}
+[9.609518] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute\n'}
+[9.609628] (mavlink) StderrLine: {'line': b'    p.ParseFile(f)\n'}
+[9.609739] (mavlink) StderrLine: {'line': b'  File "../Modules/pyexpat.c", line 281, in CharacterData\n'}
+[9.609850] (mavlink) StderrLine: {'line': b'    t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)\n'}
+[9.609964] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 73, in substitute\n'}
+[9.610076] (mavlink) StderrLine: {'line': b'    subidx = text.find(self.start_rep_token)\n'}
+[9.610186] (mavlink) StderrLine: {'line': b'KeyboardInterrupt\n'}
+[9.610351] (mavlink) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[9.610502] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>\n'}
+[9.610663] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 319, in char_data\n'}
+[9.610786] (mavlink) StderrLine: {'line': b'    ok = mavgen.mavgen(args, args.definitions)\n'}
+[9.610905] (mavlink) StderrLine: {'line': b'    def char_data(data):\n'}
+[9.611017] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen\n'}
+[9.611134] (mavlink) StderrLine: {'line': b'KeyboardInterrupt\n'}
+[9.611246] (mavlink) StderrLine: {'line': b'    mavgen_cpp11.generate(opts.output, xml)\n'}
+[9.611356] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate\n'}
+[9.611467] (mavlink) StderrLine: {'line': b'    mavgen_c.generate(basename, xml_list)\n'}
+[9.611579] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate\n'}
+[9.611782] (mavlink) StderrLine: {'line': b'    generate_one(basename, xml)\n'}
+[9.612968] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one\n'}
+[9.613277] (mavlink) StderrLine: {'line': b'    generate_message_h(directory, m)\n'}
+[9.613593] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h\n'}
+[9.613731] (mavlink) StderrLine: {'line': b"    t.write(f, '''\n"}
+[9.613855] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write\n'}
+[9.613976] (mavlink) StderrLine: {'line': b'    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))\n'}
+[9.614096] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute\n'}
+[9.614211] (mavlink) StderrLine: {'line': b'    t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)\n'}
+[9.614323] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 127, in substitute\n'}
+[9.614472] (mavlink) StderrLine: {'line': b'    text = text.replace("%s%s%s" % (self.start_var_token, varname, self.end_var_token), str(value))\n'}
+[9.614618] (mavlink) StderrLine: {'line': b'KeyboardInterrupt\n'}
+[9.614734] (mavlink) StderrLine: {'line': b'Traceback (most recent call last):\n'}
+[9.614847] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>\n'}
+[9.614965] (mavlink) StderrLine: {'line': b'    ok = mavgen.mavgen(args, args.definitions)\n'}
+[9.615075] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen\n'}
+[9.615184] (mavlink) StderrLine: {'line': b'    mavgen_cpp11.generate(opts.output, xml)\n'}
+[9.615295] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate\n'}
+[9.615407] (mavlink) StderrLine: {'line': b'    mavgen_c.generate(basename, xml_list)\n'}
+[9.615517] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate\n'}
+[9.615625] (mavlink) StderrLine: {'line': b'    generate_one(basename, xml)\n'}
+[9.615805] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one\n'}
+[9.615931] (mavlink) StderrLine: {'line': b'    generate_message_h(directory, m)\n'}
+[9.616045] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h\n'}
+[9.616187] (mavlink) StderrLine: {'line': b"    t.write(f, '''\n"}
+[9.616298] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write\n'}
+[9.616412] (mavlink) StderrLine: {'line': b'    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))\n'}
+[9.616525] (mavlink) StderrLine: {'line': b'  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 104, in substitute\n'}
+[9.616635] (mavlink) StderrLine: {'line': b'    idx = text.find(self.start_var_token)\n'}
+[9.616745] (mavlink) StderrLine: {'line': b'KeyboardInterrupt\n'}
+[9.622992] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/standard.xml-v2.0.dir/build.make:74: standard-v2.0-cxx-stamp] Interrupt\n'}
+[9.626642] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:944: CMakeFiles/standard.xml-v2.0.dir/all] Interrupt\n'}
+[9.627738] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/all.xml-v2.0.dir/build.make:75: all-v2.0-cxx-stamp] Interrupt\n'}
+[9.628393] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:643: CMakeFiles/all.xml-v2.0.dir/all] Interrupt\n'}
+[9.628568] (cv_bridge) CommandEnded: {'returncode': -2}
+[9.632208] (serial) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[9.632475] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/library_path.sh\n'}
+[9.632627] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/library_path.dsv\n'}
+[9.632762] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/lib/libserial.a\n'}
+[9.632888] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/include/serial/serial.h\n'}
+[9.633008] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/include/serial/v8stdint.h\n'}
+[9.633125] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/package_run_dependencies/serial\n'}
+[9.633243] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/parent_prefix_path/serial\n'}
+[9.633361] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/ament_prefix_path.sh\n'}
+[9.633480] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/ament_prefix_path.dsv\n'}
+[9.633594] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/path.sh\n'}
+[9.633707] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/path.dsv\n'}
+[9.633820] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.bash\n'}
+[9.633938] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.sh\n'}
+[9.634054] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.zsh\n'}
+[9.634166] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.dsv\n'}
+[9.634280] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/package.dsv\n'}
+[9.634395] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/packages/serial\n'}
+[9.634509] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/ament_cmake_export_include_directories-extras.cmake\n'}
+[9.634627] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/ament_cmake_export_libraries-extras.cmake\n'}
+[9.634794] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/serialConfig.cmake\n'}
+[9.634916] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/serialConfig-version.cmake\n'}
+[9.635051] (serial) StdoutLine: {'line': b'-- Installing: /home/orin/LSS_02/install/serial/share/serial/package.xml\n'}
+[9.643865] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/matrixpilot.xml-v2.0.dir/build.make:75: matrixpilot-v2.0-cxx-stamp] Interrupt\n'}
+[9.644593] (-) TimerEvent: {}
+[9.645556] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:892: CMakeFiles/matrixpilot.xml-v2.0.dir/all] Interrupt\n'}
+[9.649558] (cv_bridge) JobEnded: {'identifier': 'cv_bridge', 'rc': 'SIGINT'}
+[9.653594] (image_geometry) JobEnded: {'identifier': 'image_geometry', 'rc': 'SIGINT'}
+[9.654390] (serial) JobEnded: {'identifier': 'serial', 'rc': 'SIGINT'}
+[9.654939] (mavros_msgs) JobEnded: {'identifier': 'mavros_msgs', 'rc': 'SIGINT'}
+[9.655463] (rplidar_ros) JobEnded: {'identifier': 'rplidar_ros', 'rc': 'SIGINT'}
+[9.656074] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/paparazzi.xml-v2.0.dir/build.make:75: paparazzi-v2.0-cxx-stamp] Interrupt\n'}
+[9.656323] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:918: CMakeFiles/paparazzi.xml-v2.0.dir/all] Interrupt\n'}
+[9.662205] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/development.xml-v2.0.dir/build.make:75: development-v2.0-cxx-stamp] Interrupt\n'}
+[9.662500] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:788: CMakeFiles/development.xml-v2.0.dir/all] Interrupt\n'}
+[9.662783] (mavlink) StderrLine: {'line': b'gmake[2]: *** [CMakeFiles/marsh.xml-v2.0.dir/build.make:75: marsh-v2.0-cxx-stamp] Interrupt\n'}
+[9.663060] (mavlink) StderrLine: {'line': b'gmake[1]: *** [CMakeFiles/Makefile2:866: CMakeFiles/marsh.xml-v2.0.dir/all] Interrupt\n'}
+[9.663937] (mavlink) StderrLine: {'line': b'gmake: *** [Makefile:124: all] Interrupt\n'}
+[9.668317] (mavlink) JobEnded: {'identifier': 'mavlink', 'rc': 'SIGINT'}
+[9.680034] (libmavconn) JobSkipped: {'identifier': 'libmavconn'}
+[9.680248] (mission) JobSkipped: {'identifier': 'mission'}
+[9.680393] (monitoring) JobSkipped: {'identifier': 'monitoring'}
+[9.680526] (navigation) JobSkipped: {'identifier': 'navigation'}
+[9.680647] (opencv_tests) JobSkipped: {'identifier': 'opencv_tests'}
+[9.680800] (perception) JobSkipped: {'identifier': 'perception'}
+[9.680978] (sensor) JobSkipped: {'identifier': 'sensor'}
+[9.681098] (vision_opencv) JobSkipped: {'identifier': 'vision_opencv'}
+[9.681165] (mavros) JobSkipped: {'identifier': 'mavros'}
+[9.681225] (mavros_extras) JobSkipped: {'identifier': 'mavros_extras'}
+[9.681284] (-) EventReactorShutdown: {}

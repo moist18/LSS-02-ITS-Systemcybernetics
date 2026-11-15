@@ -23,7 +23,11 @@ class Settings(BaseSettings):
     # ROS 2 Settings
     ROS_DOMAIN_ID: int = 0
     ROS_NODE_NAME: str = "usv_web_gateway"
-    ROSBRIDGE_WS_URL: str = "ws://localhost:9090"
+    ROSBRIDGE_WS_URL: str = "ws://192.168.1.50:9090"
+
+    # Optional comma-separated list of ROS 2 YAML files to update for path planning.
+    # When empty, the gateway auto-discovers launcher YAML files containing /gps_navigation.
+    ROS2_PATH_PLANNING_YAMLS: str = ""
     
     # Telemetry Stream Rate (Hz)
     TELEMETRY_STREAM_HZ: float = 10.0

@@ -1,0 +1,1 @@
+#define MAVLINK_VERSION "2025.9.9"

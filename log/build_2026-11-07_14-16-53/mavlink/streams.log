@@ -1,0 +1,720 @@
+[0.039s] Invoking command in '/home/orin/LSS_02/build/mavlink': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/mavlink -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavlink
+[0.093s] [33mCMake Warning (dev) at /usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake:239 (message):
+[0.093s]   Unable to determine default CMAKE_INSTALL_LIBDIR directory because no
+[0.094s]   target architecture is known.  Please enable at least one language before
+[0.094s]   including GNUInstallDirs.
+[0.094s] Call Stack (most recent call first):
+[0.094s]   CMakeLists.txt:15 (include)
+[0.094s] This warning is for project developers.  Use -Wno-dev to suppress it.
+[0.094s] [0m
+[1.141s] -- Found Python3: /usr/bin/python3.10 (found version "3.10.12") found components: Interpreter 
+[1.142s] -- Python 3 iterpretator: /usr/bin/python3.10
+[1.204s] -- Package version: 2025.9.9
+[1.206s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[1.206s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[1.206s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[1.206s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[1.206s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[1.207s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[1.214s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[1.214s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[1.214s] -- processing v1.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[1.214s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[1.214s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[1.214s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[1.215s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[1.216s] -- processing v2.0: /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[1.216s] -- Configuring done
+[1.247s] -- Generating done
+[1.262s] -- Build files have been written to: /home/orin/LSS_02/build/mavlink
+[1.274s] Invoked command in '/home/orin/LSS_02/build/mavlink' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/mavlink -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavlink
+[1.275s] Invoking command in '/home/orin/LSS_02/build/mavlink': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/mavlink -- -j6 -l6
+[3.126s] [  2%] [34m[1mGenerating include/v1.0/ASLUAV/ASLUAV.h[0m
+[3.126s] [  5%] [34m[1mGenerating include/v1.0/all/all.h[0m
+[3.127s] [  8%] [34m[1mGenerating include/v1.0/common/common.h[0m
+[3.127s] [ 11%] [34m[1mGenerating include/v1.0/ardupilotmega/ardupilotmega.h[0m
+[3.127s] [ 14%] [34m[1mGenerating include/v1.0/AVSSUAS/AVSSUAS.h[0m
+[3.127s] [ 17%] [34m[1mGenerating include/v1.0/csAirLink/csAirLink.h[0m
+[3.127s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[3.127s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[3.128s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[3.128s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[3.128s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.128s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.128s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[3.128s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[3.128s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[3.128s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.129s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.129s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[3.129s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[3.129s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[3.129s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.129s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.139s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.140s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.140s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.140s] Found 0 MAVLink message types in 1 XML files
+[3.140s] Generating C implementation in directory include/v1.0/csAirLink
+[3.140s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.140s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[3.140s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[3.140s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.141s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.141s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.141s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[3.141s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[3.141s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.141s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.141s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.141s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[3.142s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[3.142s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.142s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.142s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.142s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.142s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.142s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.142s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.143s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.143s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.143s] Merged enum MAV_CMD
+[3.143s] Merged enum MAV_CMD
+[3.143s] [ 17%] Built target csAirLink.xml-v1.0
+[3.143s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.143s] Found 190 MAVLink message types in 9 XML files
+[3.145s] Generating C implementation in directory include/v1.0/ardupilotmega
+[3.145s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.146s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.146s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.146s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.146s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.146s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.146s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.146s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.146s] Merged enum MAV_CMD
+[3.147s] Found 142 MAVLink message types in 4 XML files
+[3.147s] Generating C implementation in directory include/v1.0/AVSSUAS
+[3.147s] Generating C implementation in directory include/v1.0/common
+[3.147s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.147s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.147s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.147s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.147s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.148s] [ 20%] [34m[1mGenerating include/v1.0/cubepilot/cubepilot.h[0m
+[3.148s] Merged enum MAV_CMD
+[3.148s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.148s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.148s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.148s] Found 144 MAVLink message types in 4 XML files
+[3.148s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.148s] Generating C implementation in directory include/v1.0/ASLUAV
+[3.148s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.149s] Found 142 MAVLink message types in 3 XML files
+[3.149s] Generating C implementation in directory include/v1.0/common
+[3.149s] Generating C implementation in directory include/v1.0/common
+[3.155s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[3.155s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[3.155s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.156s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.156s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.156s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.156s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml
+[3.156s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml
+[3.156s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.156s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.156s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.157s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml
+[3.157s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml
+[3.157s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[3.157s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[3.157s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[3.157s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[3.157s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[3.157s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[3.158s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[3.158s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[3.158s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.158s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.158s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.158s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[3.158s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[3.158s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[3.158s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[3.159s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.159s] Merged enum MAV_CMD
+[3.160s] Found 195 MAVLink message types in 18 XML files
+[3.160s] Generating C implementation in directory include/v1.0/all
+[3.160s] Generating C implementation in directory include/v1.0/common
+[3.160s] Generating C implementation in directory include/v1.0/ardupilotmega
+[3.160s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.160s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[3.160s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.160s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.160s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.161s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.161s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.161s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.161s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.161s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.167s] Found 142 MAVLink message types in 4 XML files
+[3.167s] Generating C implementation in directory include/v1.0/cubepilot
+[3.167s] Generating C implementation in directory include/v1.0/common
+[3.167s] Generating C implementation in directory include/v1.0/ASLUAV
+[3.167s] Generating C implementation in directory include/v1.0/common
+[3.168s] Generating C implementation in directory include/v1.0/standard
+[3.168s] Generating C implementation in directory include/v1.0/minimal
+[3.168s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.170s] [ 20%] Built target AVSSUAS.xml-v1.0
+[3.171s] Generating C implementation in directory include/v1.0/standard
+[3.171s] Generating C implementation in directory include/v1.0/minimal
+[3.171s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.171s] [ 23%] [34m[1mGenerating include/v1.0/development/development.h[0m
+[3.171s] [ 23%] Built target ASLUAV.xml-v1.0
+[3.171s] [ 26%] [34m[1mGenerating include/v1.0/icarous/icarous.h[0m
+[3.171s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[3.172s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[3.172s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.172s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.172s] Generating C implementation in directory include/v1.0/standard
+[3.172s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.172s] Generating C implementation in directory include/v1.0/minimal
+[3.172s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.172s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.173s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[3.173s] Found 0 MAVLink message types in 1 XML files
+[3.173s] Generating C implementation in directory include/v1.0/icarous
+[3.173s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.176s] Generating C implementation in directory include/v1.0/uAvionix
+[3.176s] Generating C implementation in directory include/v1.0/icarous
+[3.176s] Generating C implementation in directory include/v1.0/loweheiser
+[3.176s] Generating C implementation in directory include/v1.0/cubepilot
+[3.176s] Generating C implementation in directory include/v1.0/csAirLink
+[3.176s] Generating C implementation in directory include/v1.0/standard
+[3.176s] Generating C implementation in directory include/v1.0/minimal
+[3.177s] [ 26%] Built target icarous.xml-v1.0
+[3.177s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.177s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.177s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.177s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.177s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.177s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.177s] Merged enum MAV_CMD
+[3.178s] [ 26%] Built target common.xml-v1.0
+[3.178s] Found 142 MAVLink message types in 4 XML files
+[3.178s] Generating C implementation in directory include/v1.0/development
+[3.178s] Generating C implementation in directory include/v1.0/common
+[3.178s] Generating C implementation in directory include/v1.0/standard
+[3.178s] Generating C implementation in directory include/v1.0/minimal
+[3.181s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.199s] [ 26%] Built target ardupilotmega.xml-v1.0
+[3.231s] [ 29%] Built target loweheiser.xml-v1.0
+[3.234s] [ 32%] [34m[1mGenerating include/v1.0/marsh/marsh.h[0m
+[3.268s] [ 32%] Built target cubepilot.xml-v1.0
+[3.338s] Generating C implementation in directory include/v1.0/development
+[3.353s] [ 35%] [34m[1mGenerating include/v1.0/matrixpilot/matrixpilot.h[0m
+[3.357s] [ 38%] [34m[1mGenerating include/v1.0/paparazzi/paparazzi.h[0m
+[3.363s] Generating C implementation in directory include/v1.0/icarous
+[3.366s] Generating C implementation in directory include/v1.0/minimal
+[3.393s] Generating C implementation in directory include/v1.0/python_array_test
+[3.396s] Generating C implementation in directory include/v1.0/standard
+[3.415s] [ 41%] Built target standard.xml-v1.0
+[3.422s] Generating C implementation in directory include/v1.0/test
+[3.424s] Generating C implementation in directory include/v1.0/ualberta
+[3.441s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[3.455s] Generating C implementation in directory include/v1.0/uAvionix
+[3.457s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[3.458s] Generating C implementation in directory include/v1.0/storm32
+[3.459s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.461s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[3.467s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[3.478s] Generating C implementation in directory include/v1.0/AVSSUAS
+[3.479s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.481s] Generating C implementation in directory include/v1.0/cubepilot
+[3.483s] Generating C implementation in directory include/v1.0/csAirLink
+[3.484s] Generating C implementation in directory include/v1.0/marsh
+[3.515s] Generating C implementation in directory include/v1.0/loweheiser
+[3.524s] Copying fixed headers for protocol 1.0 to include/v1.0
+[3.535s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.536s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.578s] [ 44%] Built target storm32.xml-v1.0
+[3.595s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[3.601s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.611s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.614s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[3.616s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.643s] [ 44%] Built target all.xml-v1.0
+[3.710s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[3.716s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.718s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.721s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.722s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.723s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.724s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.724s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.725s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.726s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.728s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.729s] [ 47%] Built target uAvionix.xml-v1.0
+[3.736s] Merged enum MAV_CMD
+[3.743s] Found 169 MAVLink message types in 4 XML files
+[3.744s] Generating C implementation in directory include/v1.0/matrixpilot
+[3.755s] Found 142 MAVLink message types in 4 XML files
+[3.768s] Generating C implementation in directory include/v1.0/marsh
+[3.769s] [ 50%] Built target ualberta.xml-v1.0
+[3.771s] Generating C implementation in directory include/v1.0/common
+[3.810s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[3.876s] [ 52%] [34m[1mGenerating ASLUAV-v2.0-cxx-stamp[0m
+[3.890s] Generating C implementation in directory include/v1.0/common
+[3.903s] [ 55%] [34m[1mGenerating AVSSUAS-v2.0-cxx-stamp[0m
+[3.967s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.968s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[3.968s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[3.970s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.972s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[3.987s] Generating C implementation in directory include/v1.0/standard
+[3.995s] Generating C implementation in directory include/v1.0/minimal
+[4.004s] Copying fixed headers for protocol 1.0 to include/v1.0
+[4.019s] Found 147 MAVLink message types in 4 XML files
+[4.020s] Generating C implementation in directory include/v1.0/paparazzi
+[4.044s] Generating C implementation in directory include/v1.0/common
+[4.086s] [ 55%] Built target development.xml-v1.0
+[4.126s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[4.131s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[4.147s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[4.151s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.151s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[4.155s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.199s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.224s] [ 58%] [34m[1mGenerating all-v2.0-cxx-stamp[0m
+[4.235s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.294s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[4.328s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[4.407s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.415s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.416s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[4.418s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.432s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.441s] Merged enum MAV_CMD
+[4.444s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[4.448s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/all.xml
+[4.448s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[4.461s] Found 233 MAVLink message types in 4 XML files
+[4.469s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[4.475s] Generating C headers
+[4.477s] Generating C implementation in directory include/v2.0/AVSSUAS
+[4.511s] Generating C implementation in directory include/v2.0/common
+[4.538s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[4.550s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ASLUAV.xml
+[4.557s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.558s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.559s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.559s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[4.561s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.576s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.584s] Merged enum MAV_CMD
+[4.606s] Found 246 MAVLink message types in 4 XML files
+[4.622s] Generating C headers
+[4.622s] Generating C implementation in directory include/v2.0/ASLUAV
+[4.630s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[4.707s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[4.775s] Generating C implementation in directory include/v2.0/common
+[4.796s] Generating C implementation in directory include/v1.0/standard
+[4.797s] Generating C implementation in directory include/v1.0/standard
+[4.805s] Generating C implementation in directory include/v1.0/minimal
+[4.818s] Generating C implementation in directory include/v1.0/minimal
+[4.827s] Copying fixed headers for protocol 1.0 to include/v1.0
+[4.837s] Copying fixed headers for protocol 1.0 to include/v1.0
+[4.881s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[4.895s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[4.906s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[4.907s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[4.909s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.912s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[4.921s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml
+[4.924s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/python_array_test.xml
+[4.926s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.935s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[4.935s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[4.938s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml
+[4.939s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/test.xml
+[4.940s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[4.944s] [ 58%] Built target matrixpilot.xml-v1.0
+[4.949s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[4.953s] [ 58%] Built target marsh.xml-v1.0
+[4.955s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[4.957s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[4.962s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[4.964s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/storm32.xml
+[4.972s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[4.973s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/AVSSUAS.xml
+[4.976s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[4.976s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[4.978s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[4.978s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[4.979s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[4.980s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[4.984s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[4.985s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[4.988s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[4.989s] Merged enum MAV_CMD
+[5.002s] Found 382 MAVLink message types in 18 XML files
+[5.006s] Generating C headers
+[5.007s] Generating C implementation in directory include/v2.0/all
+[5.023s] Generating C implementation in directory include/v2.0/ardupilotmega
+[5.092s] [ 61%] [34m[1mGenerating ardupilotmega-v2.0-cxx-stamp[0m
+[5.115s] [ 64%] [34m[1mGenerating ualberta-v2.0-cxx-stamp[0m
+[5.185s] Generating C implementation in directory include/v1.0/standard
+[5.212s] Generating C implementation in directory include/v1.0/minimal
+[5.234s] Copying fixed headers for protocol 1.0 to include/v1.0
+[5.324s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[5.337s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ardupilotmega.xml
+[5.349s] [ 64%] Built target paparazzi.xml-v1.0
+[5.356s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[5.365s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/ualberta.xml
+[5.368s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[5.386s] Generating C implementation in directory include/v2.0/ASLUAV
+[5.435s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[5.440s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[5.484s] [ 67%] [34m[1mGenerating csAirLink-v2.0-cxx-stamp[0m
+[5.512s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[5.539s] Generating C implementation in directory include/v2.0/common
+[5.556s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[5.590s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[5.644s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[5.647s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[5.649s] Found 2 MAVLink message types in 1 XML files
+[5.652s] Generating C headers
+[5.653s] Generating C implementation in directory include/v2.0/csAirLink
+[5.658s] Copying fixed headers for protocol 2.0 to include/v2.0
+[5.660s] Generating C++ implementation in directory include/v2.0/csAirLink
+[5.664s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[5.695s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[5.699s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[5.701s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[5.703s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[5.706s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[5.741s] Found 232 MAVLink message types in 4 XML files
+[5.744s] [ 67%] Built target csAirLink.xml-v2.0
+[5.747s] Generating C headers
+[5.748s] Generating C implementation in directory include/v2.0/ualberta
+[5.762s] Generating C implementation in directory include/v2.0/common
+[5.785s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[5.791s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/uAvionix.xml
+[5.802s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[5.803s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[5.804s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[5.805s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[5.819s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[5.819s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[5.821s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[5.821s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/csAirLink.xml
+[5.835s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[5.835s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[5.836s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[5.838s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[5.840s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[5.865s] Merged enum MAV_CMD
+[5.865s] Merged enum MAV_CMD
+[5.899s] [ 70%] [34m[1mGenerating cubepilot-v2.0-cxx-stamp[0m
+[5.904s] Found 319 MAVLink message types in 9 XML files
+[5.923s] Generating C headers
+[5.924s] Generating C implementation in directory include/v2.0/ardupilotmega
+[6.141s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[6.158s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/cubepilot.xml
+[6.165s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[6.221s] Generating C implementation in directory include/v2.0/standard
+[6.228s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[6.252s] Generating C implementation in directory include/v2.0/minimal
+[6.289s] Copying fixed headers for protocol 2.0 to include/v2.0
+[6.306s] Generating C++ implementation in directory include/v2.0/AVSSUAS
+[6.321s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[6.322s] Generating C++ implementation in directory include/v2.0/common
+[6.432s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[6.433s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[6.433s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[6.443s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[6.452s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[6.479s] Found 234 MAVLink message types in 4 XML files
+[6.495s] Generating C headers
+[6.495s] Generating C implementation in directory include/v2.0/cubepilot
+[6.513s] Generating C implementation in directory include/v2.0/common
+[6.622s] Generating C implementation in directory include/v2.0/standard
+[6.640s] Generating C implementation in directory include/v2.0/common
+[6.650s] Generating C implementation in directory include/v2.0/minimal
+[6.674s] Copying fixed headers for protocol 2.0 to include/v2.0
+[6.676s] Generating C++ implementation in directory include/v2.0/ASLUAV
+[6.722s] Generating C++ implementation in directory include/v2.0/common
+[6.854s] Generating C++ implementation in directory include/v2.0/standard
+[6.856s] Generating C++ implementation in directory include/v2.0/minimal
+[6.878s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[7.022s] [ 70%] Built target AVSSUAS.xml-v2.0
+[7.190s] [ 73%] [34m[1mGenerating development-v2.0-cxx-stamp[0m
+[7.239s] Generating C++ implementation in directory include/v2.0/standard
+[7.244s] Generating C++ implementation in directory include/v2.0/minimal
+[7.264s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[7.396s] [ 73%] Built target ASLUAV.xml-v2.0
+[7.560s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[7.572s] [ 76%] [34m[1mGenerating icarous-v2.0-cxx-stamp[0m
+[7.574s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/development.xml
+[7.616s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[7.702s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[7.809s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[7.830s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[7.845s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/icarous.xml
+[7.847s] Found 2 MAVLink message types in 1 XML files
+[7.851s] Generating C headers
+[7.856s] Generating C implementation in directory include/v2.0/icarous
+[7.865s] Copying fixed headers for protocol 2.0 to include/v2.0
+[7.878s] Generating C++ implementation in directory include/v2.0/icarous
+[7.881s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[7.957s] Generating C implementation in directory include/v2.0/standard
+[7.983s] Generating C implementation in directory include/v2.0/minimal
+[7.989s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[7.990s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[8.002s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[8.005s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[8.008s] Copying fixed headers for protocol 2.0 to include/v2.0
+[8.008s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[8.010s] Generating C++ implementation in directory include/v2.0/ualberta
+[8.014s] Generating C++ implementation in directory include/v2.0/common
+[8.018s] [ 76%] Built target icarous.xml-v2.0
+[8.019s] Merged enum MAV_CMD
+[8.020s] Generating C implementation in directory include/v2.0/development
+[8.038s] Found 242 MAVLink message types in 4 XML files
+[8.055s] Generating C headers
+[8.057s] Generating C implementation in directory include/v2.0/development
+[8.115s] Generating C implementation in directory include/v2.0/icarous
+[8.125s] Generating C implementation in directory include/v2.0/minimal
+[8.151s] Generating C implementation in directory include/v2.0/python_array_test
+[8.172s] [ 79%] [34m[1mGenerating loweheiser-v2.0-cxx-stamp[0m
+[8.194s] Generating C implementation in directory include/v2.0/common
+[8.206s] Generating C implementation in directory include/v2.0/standard
+[8.233s] Generating C implementation in directory include/v2.0/test
+[8.258s] Generating C implementation in directory include/v2.0/ualberta
+[8.285s] Generating C implementation in directory include/v2.0/uAvionix
+[8.374s] Generating C implementation in directory include/v2.0/storm32
+[8.389s] Generating C implementation in directory include/v2.0/standard
+[8.392s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[8.396s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/loweheiser.xml
+[8.405s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[8.408s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[8.418s] Generating C implementation in directory include/v2.0/minimal
+[8.430s] Found 3 MAVLink message types in 2 XML files
+[8.435s] Generating C headers
+[8.436s] Copying fixed headers for protocol 2.0 to include/v2.0
+[8.438s] Generating C++ implementation in directory include/v2.0/cubepilot
+[8.441s] Generating C++ implementation in directory include/v2.0/common
+[8.449s] Generating C implementation in directory include/v2.0/loweheiser
+[8.459s] Generating C implementation in directory include/v2.0/minimal
+[8.471s] Generating C implementation in directory include/v2.0/AVSSUAS
+[8.484s] Copying fixed headers for protocol 2.0 to include/v2.0
+[8.486s] Generating C++ implementation in directory include/v2.0/loweheiser
+[8.489s] Generating C++ implementation in directory include/v2.0/minimal
+[8.508s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[8.509s] Generating C implementation in directory include/v2.0/cubepilot
+[8.526s] Generating C implementation in directory include/v2.0/csAirLink
+[8.546s] Generating C implementation in directory include/v2.0/marsh
+[8.560s] Generating C++ implementation in directory include/v2.0/standard
+[8.568s] Generating C++ implementation in directory include/v2.0/minimal
+[8.581s] Generating C implementation in directory include/v2.0/uAvionix
+[8.585s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[8.611s] Generating C implementation in directory include/v2.0/loweheiser
+[8.617s] [ 79%] Built target loweheiser.xml-v2.0
+[8.624s] Generating C implementation in directory include/v2.0/icarous
+[8.634s] Generating C implementation in directory include/v2.0/loweheiser
+[8.643s] Generating C implementation in directory include/v2.0/cubepilot
+[8.643s] Copying fixed headers for protocol 2.0 to include/v2.0
+[8.645s] Generating C++ implementation in directory include/v2.0/all
+[8.667s] Generating C implementation in directory include/v2.0/csAirLink
+[8.671s] Generating C implementation in directory include/v2.0/standard
+[8.682s] Generating C implementation in directory include/v2.0/minimal
+[8.682s] Generating C++ implementation in directory include/v2.0/ardupilotmega
+[8.706s] Copying fixed headers for protocol 2.0 to include/v2.0
+[8.707s] Generating C++ implementation in directory include/v2.0/ardupilotmega
+[8.716s] [ 79%] Built target ualberta.xml-v2.0
+[8.749s] [ 82%] [34m[1mGenerating marsh-v2.0-cxx-stamp[0m
+[8.821s] Generating C++ implementation in directory include/v2.0/common
+[8.821s] Generating C++ implementation in directory include/v2.0/ASLUAV
+[8.834s] [ 85%] [34m[1mGenerating matrixpilot-v2.0-cxx-stamp[0m
+[8.853s] Generating C++ implementation in directory include/v2.0/common
+[8.854s] Generating C++ implementation in directory include/v2.0/standard
+[8.857s] Generating C++ implementation in directory include/v2.0/minimal
+[8.872s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[8.984s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[8.988s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/marsh.xml
+[8.993s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[8.996s] [ 85%] Built target cubepilot.xml-v2.0
+[9.013s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[9.020s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/matrixpilot.xml
+[9.032s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[9.076s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[9.085s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[9.124s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[9.148s] [ 88%] [34m[1mGenerating paparazzi-v2.0-cxx-stamp[0m
+[9.157s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[9.230s] Generating C++ implementation in directory include/v2.0/uAvionix
+[9.259s] Generating C++ implementation in directory include/v2.0/icarous
+[9.261s] Generating C++ implementation in directory include/v2.0/loweheiser
+[9.270s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[9.270s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[9.271s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[9.273s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[9.274s] Generating C++ implementation in directory include/v2.0/cubepilot
+[9.279s] Generating C++ implementation in directory include/v2.0/csAirLink
+[9.281s] Generating C++ implementation in directory include/v2.0/standard
+[9.284s] Generating C++ implementation in directory include/v2.0/minimal
+[9.292s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[9.304s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[9.314s] Merged enum MAV_CMD
+[9.321s] Found 256 MAVLink message types in 4 XML files
+[9.334s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[9.334s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/standard.xml
+[9.335s] MAV_BOOL_FALSE has invalid values (bitmask must have powers of 2)
+[9.337s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[9.337s] Generating C headers
+[9.338s] Generating C implementation in directory include/v2.0/matrixpilot
+[9.339s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/minimal.xml
+[9.349s] Generating C++ implementation in directory include/v2.0/development
+[9.354s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[9.363s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/paparazzi.xml
+[9.365s] Validating /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[9.372s] Found 234 MAVLink message types in 4 XML files
+[9.381s] Generating C headers
+[9.382s] Generating C implementation in directory include/v2.0/marsh
+[9.386s] Generating C++ implementation in directory include/v2.0/icarous
+[9.396s] Generating C++ implementation in directory include/v2.0/minimal
+[9.418s] Generating C++ implementation in directory include/v2.0/python_array_test
+[9.424s] Generating C++ implementation in directory include/v2.0/standard
+[9.433s] [ 88%] Built target ardupilotmega.xml-v2.0
+[9.439s] Generating C implementation in directory include/v2.0/common
+[9.439s] Parsing /home/orin/LSS_02/libs/src/mavlink/message_definitions/v1.0/common.xml
+[9.447s] Generating C++ implementation in directory include/v2.0/test
+[9.449s] Generating C++ implementation in directory include/v2.0/ualberta
+[9.453s] Generating C++ implementation in directory include/v2.0/uAvionix
+[9.466s] Generating C++ implementation in directory include/v2.0/storm32
+[9.490s] Generating C++ implementation in directory include/v2.0/AVSSUAS
+[9.496s] Generating C implementation in directory include/v2.0/common
+[9.510s] Generating C++ implementation in directory include/v2.0/cubepilot
+[9.514s] Generating C++ implementation in directory include/v2.0/csAirLink
+[9.516s] Generating C++ implementation in directory include/v2.0/marsh
+[9.523s] Generating C++ implementation in directory include/v2.0/loweheiser
+[9.524s] CAMERA_TRACKING_STATUS_FLAGS_IDLE has invalid values (bitmask must have powers of 2)
+[9.536s] Copying fixed C++ headers for protocol 2.0 to include/v2.0
+[9.580s] Traceback (most recent call last):
+[9.580s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+[9.584s]     ok = mavgen.mavgen(args, args.definitions)
+[9.584s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+[9.584s]     mavgen_cpp11.generate(opts.output, xml)
+[9.584s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+[9.585s] Traceback (most recent call last):
+[9.585s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+[9.585s]     mavgen_c.generate(basename, xml_list)
+[9.585s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+[9.585s]     ok = mavgen.mavgen(args, args.definitions)
+[9.585s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 238, in mavgen
+[9.585s]     generate_one(basename, xml)
+[9.585s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 752, in generate_one
+[9.586s]     if not expand_includes():
+[9.586s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 111, in expand_includes
+[9.586s]     if not expand_oneiteration():
+[9.586s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 105, in expand_oneiteration
+[9.586s]     generate_main_h(directory, xml)
+[9.586s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 79, in generate_main_h
+[9.586s]     xml.append(mavparse.MAVXML(fname, opts.wire_protocol))
+[9.586s]     t.write(f, '''
+[9.586s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 342, in __init__
+[9.587s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+[9.587s]     file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+[9.587s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute
+[9.587s]     p.ParseFile(f)
+[9.587s]   File "../Modules/pyexpat.c", line 281, in CharacterData
+[9.587s]     t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)
+[9.587s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 73, in substitute
+[9.587s]     subidx = text.find(self.start_rep_token)
+[9.588s] KeyboardInterrupt
+[9.588s] Traceback (most recent call last):
+[9.588s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+[9.588s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 319, in char_data
+[9.588s]     ok = mavgen.mavgen(args, args.definitions)
+[9.588s]     def char_data(data):
+[9.588s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+[9.588s] KeyboardInterrupt
+[9.589s]     mavgen_cpp11.generate(opts.output, xml)
+[9.589s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+[9.589s]     mavgen_c.generate(basename, xml_list)
+[9.589s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+[9.590s]     generate_one(basename, xml)
+[9.590s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one
+[9.591s]     generate_message_h(directory, m)
+[9.591s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h
+[9.591s]     t.write(f, '''
+[9.591s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+[9.591s]     file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+[9.591s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute
+[9.591s]     t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)
+[9.592s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 127, in substitute
+[9.592s]     text = text.replace("%s%s%s" % (self.start_var_token, varname, self.end_var_token), str(value))
+[9.592s] KeyboardInterrupt
+[9.592s] Traceback (most recent call last):
+[9.592s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+[9.592s]     ok = mavgen.mavgen(args, args.definitions)
+[9.592s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+[9.592s]     mavgen_cpp11.generate(opts.output, xml)
+[9.593s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+[9.593s]     mavgen_c.generate(basename, xml_list)
+[9.593s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+[9.593s]     generate_one(basename, xml)
+[9.593s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one
+[9.593s]     generate_message_h(directory, m)
+[9.593s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h
+[9.593s]     t.write(f, '''
+[9.594s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+[9.594s]     file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+[9.594s]   File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 104, in substitute
+[9.594s]     idx = text.find(self.start_var_token)
+[9.594s] KeyboardInterrupt
+[9.603s] gmake[2]: *** [CMakeFiles/standard.xml-v2.0.dir/build.make:74: standard-v2.0-cxx-stamp] Interrupt
+[9.605s] gmake[1]: *** [CMakeFiles/Makefile2:944: CMakeFiles/standard.xml-v2.0.dir/all] Interrupt
+[9.606s] gmake[2]: *** [CMakeFiles/all.xml-v2.0.dir/build.make:75: all-v2.0-cxx-stamp] Interrupt
+[9.606s] gmake[1]: *** [CMakeFiles/Makefile2:643: CMakeFiles/all.xml-v2.0.dir/all] Interrupt
+[9.622s] gmake[2]: *** [CMakeFiles/matrixpilot.xml-v2.0.dir/build.make:75: matrixpilot-v2.0-cxx-stamp] Interrupt
+[9.624s] gmake[1]: *** [CMakeFiles/Makefile2:892: CMakeFiles/matrixpilot.xml-v2.0.dir/all] Interrupt
+[9.633s] gmake[2]: *** [CMakeFiles/paparazzi.xml-v2.0.dir/build.make:75: paparazzi-v2.0-cxx-stamp] Interrupt
+[9.634s] gmake[1]: *** [CMakeFiles/Makefile2:918: CMakeFiles/paparazzi.xml-v2.0.dir/all] Interrupt
+[9.640s] gmake[2]: *** [CMakeFiles/development.xml-v2.0.dir/build.make:75: development-v2.0-cxx-stamp] Interrupt
+[9.640s] gmake[1]: *** [CMakeFiles/Makefile2:788: CMakeFiles/development.xml-v2.0.dir/all] Interrupt
+[9.640s] gmake[2]: *** [CMakeFiles/marsh.xml-v2.0.dir/build.make:75: marsh-v2.0-cxx-stamp] Interrupt
+[9.640s] gmake[1]: *** [CMakeFiles/Makefile2:866: CMakeFiles/marsh.xml-v2.0.dir/all] Interrupt
+[9.641s] gmake: *** [Makefile:124: all] Interrupt

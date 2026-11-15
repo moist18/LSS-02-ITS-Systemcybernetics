@@ -1,0 +1,3 @@
+Invoking command in '/home/orin/LSS_02/build/mavlink': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/mavlink -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavlink
+Invoked command in '/home/orin/LSS_02/build/mavlink' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/mavlink -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavlink
+Invoking command in '/home/orin/LSS_02/build/mavlink': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/mavlink -- -j6 -l6

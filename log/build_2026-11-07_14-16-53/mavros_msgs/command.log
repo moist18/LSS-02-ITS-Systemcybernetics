@@ -1,0 +1,1 @@
+Invoking command in '/home/orin/LSS_02/build/mavros_msgs': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/mavros/mavros_msgs -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/mavros_msgs

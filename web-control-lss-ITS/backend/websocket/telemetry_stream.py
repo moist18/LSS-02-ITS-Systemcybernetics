@@ -92,6 +92,8 @@ class ConnectionManager:
                         "data": telemetry,
                         "topics": topics,
                         "emergency": safety_service.emergency_active,
+                        "ros_connected": ros_connection.is_connected,
+                        "rosbridge_connected": ros_connection.rosbridge_connected,
                     }
                     await self.broadcast_json(payload)
 

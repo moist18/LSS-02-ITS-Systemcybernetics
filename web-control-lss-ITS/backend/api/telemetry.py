@@ -1,8 +1,12 @@
 """
 Telemetry API Endpoints for LSS-02 USV Cockpit.
 Provides real-time snapshots of vehicle sensors, navigation, power, and topic status.
+Includes an MJPEG stream endpoint that relays annotated CV frames from visionDepth.py
+via the /robot/vision/navigation ROS CompressedImage topic.
 """
-from fastapi import APIRouter
+import asyncio
+from fastapi import APIRouter, Response
+from fastapi.responses import StreamingResponse
 from typing import Any, Dict
 
 try:
@@ -59,3 +63,48 @@ async def get_vision_detections():
     """Returns current active vision detection targets (buoys, docking markers)."""
     telem = ros_subscriber.get_telemetry()
     return telem.get("detections", {})
+
+
+# ── MJPEG stream: relay annotated CV frames from visionDepth.py ──────────────
+
+_BOUNDARY = b"frame"
+
+
+async def _mjpeg_generator():
+    """
+    Async generator that yields MJPEG multipart frames pulled from the
+    latest JPEG buffer populated by /robot/vision/navigation ROS topic.
+    Falls back to a 1-second poll when no new frame has arrived yet.
+    """
+    _last_frame: bytes | None = None
+    while True:
+        jpeg = ros_subscriber.get_latest_vision_jpeg()
+        if jpeg and jpeg is not _last_frame:
+            _last_frame = jpeg
+            yield (
+                b"--" + _BOUNDARY + b"\r\n"
+                b"Content-Type: image/jpeg\r\n\r\n"
+                + jpeg
+                + b"\r\n"
+            )
+            await asyncio.sleep(0.033)   # ~30 fps cap (matches visionDepth FPS target)
+        else:
+            await asyncio.sleep(0.05)    # wait for next ROS frame
+
+
+@router.get(
+    "/vision/stream",
+    summary="MJPEG stream of annotated CV output from visionDepth.py",
+    responses={200: {"content": {"multipart/x-mixed-replace": {}}}},
+)
+async def vision_mjpeg_stream():
+    """
+    Streams the annotated YOLO/PGF vision feed from the robot's
+    /robot/vision/navigation ROS topic as a browser-compatible MJPEG stream.
+    Connect via <img src="/api/telemetry/vision/stream"> in the frontend.
+    """
+    return StreamingResponse(
+        _mjpeg_generator(),
+        media_type=f"multipart/x-mixed-replace; boundary={_BOUNDARY.decode()}",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )

@@ -1,0 +1,94 @@
+[33mCMake Warning (dev) at /usr/share/cmake-3.22/Modules/GNUInstallDirs.cmake:239 (message):
+  Unable to determine default CMAKE_INSTALL_LIBDIR directory because no
+  target architecture is known.  Please enable at least one language before
+  including GNUInstallDirs.
+Call Stack (most recent call first):
+  CMakeLists.txt:15 (include)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+[0m
+Traceback (most recent call last):
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+    ok = mavgen.mavgen(args, args.definitions)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+    mavgen_cpp11.generate(opts.output, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+Traceback (most recent call last):
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+    mavgen_c.generate(basename, xml_list)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+    ok = mavgen.mavgen(args, args.definitions)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 238, in mavgen
+    generate_one(basename, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 752, in generate_one
+    if not expand_includes():
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 111, in expand_includes
+    if not expand_oneiteration():
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 105, in expand_oneiteration
+    generate_main_h(directory, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 79, in generate_main_h
+    xml.append(mavparse.MAVXML(fname, opts.wire_protocol))
+    t.write(f, '''
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 342, in __init__
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute
+    p.ParseFile(f)
+  File "../Modules/pyexpat.c", line 281, in CharacterData
+    t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 73, in substitute
+    subidx = text.find(self.start_rep_token)
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavparse.py", line 319, in char_data
+    ok = mavgen.mavgen(args, args.definitions)
+    def char_data(data):
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+KeyboardInterrupt
+    mavgen_cpp11.generate(opts.output, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+    mavgen_c.generate(basename, xml_list)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+    generate_one(basename, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one
+    generate_message_h(directory, m)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h
+    t.write(f, '''
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 94, in substitute
+    t1 += self.substitute(rest, f, trim_leading_lf=False, checkmissing=False)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 127, in substitute
+    text = text.replace("%s%s%s" % (self.start_var_token, varname, self.end_var_token), str(value))
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/tools/mavgen.py", line 30, in <module>
+    ok = mavgen.mavgen(args, args.definitions)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen.py", line 282, in mavgen
+    mavgen_cpp11.generate(opts.output, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_cpp11.py", line 456, in generate
+    mavgen_c.generate(basename, xml_list)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 764, in generate
+    generate_one(basename, xml)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 754, in generate_one
+    generate_message_h(directory, m)
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavgen_c.py", line 166, in generate_message_h
+    t.write(f, '''
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 132, in write
+    file.write(self.substitute(text, subvars=subvars, trim_leading_lf=trim_leading_lf))
+  File "/home/orin/LSS_02/libs/src/mavlink/pymavlink/generator/mavtemplate.py", line 104, in substitute
+    idx = text.find(self.start_var_token)
+KeyboardInterrupt
+gmake[2]: *** [CMakeFiles/standard.xml-v2.0.dir/build.make:74: standard-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:944: CMakeFiles/standard.xml-v2.0.dir/all] Interrupt
+gmake[2]: *** [CMakeFiles/all.xml-v2.0.dir/build.make:75: all-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:643: CMakeFiles/all.xml-v2.0.dir/all] Interrupt
+gmake[2]: *** [CMakeFiles/matrixpilot.xml-v2.0.dir/build.make:75: matrixpilot-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:892: CMakeFiles/matrixpilot.xml-v2.0.dir/all] Interrupt
+gmake[2]: *** [CMakeFiles/paparazzi.xml-v2.0.dir/build.make:75: paparazzi-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:918: CMakeFiles/paparazzi.xml-v2.0.dir/all] Interrupt
+gmake[2]: *** [CMakeFiles/development.xml-v2.0.dir/build.make:75: development-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:788: CMakeFiles/development.xml-v2.0.dir/all] Interrupt
+gmake[2]: *** [CMakeFiles/marsh.xml-v2.0.dir/build.make:75: marsh-v2.0-cxx-stamp] Interrupt
+gmake[1]: *** [CMakeFiles/Makefile2:866: CMakeFiles/marsh.xml-v2.0.dir/all] Interrupt
+gmake: *** [Makefile:124: all] Interrupt

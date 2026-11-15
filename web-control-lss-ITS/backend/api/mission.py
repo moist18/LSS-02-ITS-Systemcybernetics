@@ -8,9 +8,11 @@ from typing import Any, Dict, List, Optional
 
 try:
     from services.mission_service import mission_service
+    from services.path_planning_yaml import path_planning_yaml_store
     from ros.ros_parameter_client import ros2_waypoint_param_client
 except ImportError:
     from ..services.mission_service import mission_service
+    from ..services.path_planning_yaml import path_planning_yaml_store
     from ..ros.ros_parameter_client import ros2_waypoint_param_client
 
 router = APIRouter(prefix="/api/mission", tags=["Mission"])
@@ -93,6 +95,7 @@ async def load_waypoints(payload: WaypointList):
         "success": True,
         "count": len(points),
         "trajectory": payload.trajectory or "A",
+        "yaml_sync": result.get("yaml_sync"),
         "ros_sync": result.get("ros_sync"),
         "waypoints": [wp.to_dict() for wp in mission_service.waypoints]
     }
@@ -114,10 +117,18 @@ async def get_ros_waypoints(trajectory: str = "A"):
 async def sync_waypoints_to_ros(trajectory: str = "A", radius: Optional[float] = None):
     """
     Manually triggers resynchronization of currently loaded mission waypoints
-    to ROS 2 node parameters.
+    to the ROS 2 YAML config and the live /gps_navigation parameters.
     """
     sync_result = mission_service.sync_waypoints_to_ros(trajectory=trajectory, radius=radius)
     return {
         "trajectory": trajectory.upper(),
-        "result": sync_result
+        "result": sync_result,
+        "yaml_sync": sync_result.get("yaml_sync"),
+        "ros_sync": sync_result.get("ros_sync"),
     }
+
+
+@router.get("/waypoints/yaml")
+async def get_path_planning_yaml():
+    """Returns the persisted path planning YAML and the ROS 2 files it targets."""
+    return path_planning_yaml_store.get_snapshot()

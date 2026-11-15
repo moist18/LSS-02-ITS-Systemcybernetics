@@ -1,0 +1,68 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Added test 'copyright' to check source files copyright and LICENSE
+-- Added test 'cppcheck' to perform static code analysis on C / C++ code
+-- Configured cppcheck include dirs: 
+-- Configured cppcheck exclude dirs and/or files: 
+-- Added test 'cpplint' to check C / C++ code against the Google style
+-- Configured cpplint exclude dirs and/or files: 
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'uncrustify' to check C / C++ code style
+-- Configured uncrustify additional arguments: 
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/orin/LSS_02/build/launcher
+-- Install configuration: ""
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/perception.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/gps_vision.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/path_planning.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_rtk.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_vision.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_compass.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/sensor.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/monitoring.yaml
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/monitoring.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/remote.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/rplidar.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/vision.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/rosbridge.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_compass4.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_vision.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mavros.launch.py
+-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/package_run_dependencies/launcher
+-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/parent_prefix_path/launcher
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.sh
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.dsv
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.sh
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.dsv
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.bash
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.sh
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.zsh
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.dsv
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.dsv
+-- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/packages/launcher
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig.cmake
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig-version.cmake
+-- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.xml

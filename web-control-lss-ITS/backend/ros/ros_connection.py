@@ -50,7 +50,20 @@ class ROSConnection:
         self.is_running: bool = False
         self.is_simulated: bool = not RCLPY_AVAILABLE
         self.connected_since: Optional[float] = None
+        self.rosbridge_connected: bool = False
+        self._rosbridge_thread: Optional[threading.Thread] = None
+        self._rosbridge_stop = threading.Event()
         self._lock = threading.Lock()
+
+    @property
+    def native_ros_connected(self) -> bool:
+        """True when a native rclpy node is running (not the simulation fallback)."""
+        return bool(self.is_running and not self.is_simulated)
+
+    @property
+    def is_connected(self) -> bool:
+        """True when the backend has an active WebSocket link to rosbridge."""
+        return bool(self.rosbridge_connected)
 
     def start(self):
         """Initializes ROS 2 node and starts executor in background thread."""
@@ -79,6 +92,7 @@ class ROSConnection:
                     )
                     self.thread.start()
                     logger.info(f"ROS 2 Node '{settings.ROS_NODE_NAME}' initialized successfully.")
+                    self._start_rosbridge_monitor()
                     return
                 except Exception as e:
                     logger.error(f"Failed to initialize rclpy node: {e}. Switching to simulation fallback.")
@@ -89,6 +103,64 @@ class ROSConnection:
             self.is_simulated = True
             self.connected_since = time.time()
             logger.info("ROSConnection initialized in SIMULATION / STANDALONE mode.")
+            self._start_rosbridge_monitor()
+
+    def _start_rosbridge_monitor(self):
+        """Starts a background monitor that keeps track of the rosbridge WebSocket link."""
+        self._rosbridge_stop.clear()
+        if self._rosbridge_thread and self._rosbridge_thread.is_alive():
+            return
+        self._rosbridge_thread = threading.Thread(
+            target=self._rosbridge_worker,
+            daemon=True,
+            name="ROSBridge_Status_Monitor",
+        )
+        self._rosbridge_thread.start()
+
+    def _rosbridge_worker(self):
+        """Runs the async rosbridge connection monitor in its own event loop."""
+        try:
+            import asyncio
+            asyncio.run(self._rosbridge_loop())
+        except Exception as e:
+            logger.warning(f"ROSBridge monitor stopped: {e}")
+
+    async def _rosbridge_loop(self):
+        """Maintains a WebSocket connection to rosbridge and tracks its status."""
+        import asyncio
+
+        try:
+            import websockets
+        except Exception as e:
+            logger.info(f"websockets package unavailable ({e}); rosbridge monitor disabled.")
+            return
+
+        url = settings.ROSBRIDGE_WS_URL
+        while not self._rosbridge_stop.is_set():
+            try:
+                async with websockets.connect(url, open_timeout=2, close_timeout=1) as ws:
+                    self.rosbridge_connected = True
+                    logger.info(f"Connected to ROSBridge at {url}.")
+                    while not self._rosbridge_stop.is_set():
+                        try:
+                            await asyncio.wait_for(ws.recv(), timeout=5)
+                        except asyncio.TimeoutError:
+                            # No traffic is normal; the socket is still open.
+                            continue
+                        except Exception:
+                            break
+            except Exception:
+                if self.rosbridge_connected:
+                    logger.warning(f"ROSBridge link to {url} lost.")
+                self.rosbridge_connected = False
+                await asyncio.sleep(3)
+            finally:
+                if self._rosbridge_stop.is_set():
+                    self.rosbridge_connected = False
+                else:
+                    await asyncio.sleep(1)
+
+        self.rosbridge_connected = False
 
     def _spin_worker(self):
         """Worker loop running the ROS 2 executor."""
@@ -103,6 +175,8 @@ class ROSConnection:
 
     def stop(self):
         """Gracefully halts executor and destroys node."""
+        self._rosbridge_stop.set()
+        self.rosbridge_connected = False
         with self._lock:
             if not self.is_running:
                 return
@@ -131,6 +205,10 @@ class ROSConnection:
         return {
             "is_running": self.is_running,
             "is_simulated": self.is_simulated,
+            "is_connected": self.is_connected,
+            "native_ros_connected": self.native_ros_connected,
+            "rosbridge_connected": self.rosbridge_connected,
+            "rosbridge_url": settings.ROSBRIDGE_WS_URL,
             "node_name": settings.ROS_NODE_NAME,
             "domain_id": settings.ROS_DOMAIN_ID,
             "uptime_seconds": uptime,

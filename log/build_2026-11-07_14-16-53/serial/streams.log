@@ -1,0 +1,50 @@
+[0.033s] Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/serial-ros2 -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/serial
+[0.236s] -- The C compiler identification is GNU 11.4.0
+[0.416s] -- The CXX compiler identification is GNU 11.4.0
+[0.431s] -- Detecting C compiler ABI info
+[0.587s] -- Detecting C compiler ABI info - done
+[0.599s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.600s] -- Detecting C compile features
+[0.601s] -- Detecting C compile features - done
+[0.612s] -- Detecting CXX compiler ABI info
+[0.789s] -- Detecting CXX compiler ABI info - done
+[0.816s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.817s] -- Detecting CXX compile features
+[0.819s] -- Detecting CXX compile features - done
+[0.827s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[2.103s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[3.079s] -- Configuring done
+[3.095s] -- Generating done
+[3.101s] -- Build files have been written to: /home/orin/LSS_02/build/serial
+[3.131s] Invoked command in '/home/orin/LSS_02/build/serial' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/serial-ros2 -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/serial
+[3.132s] Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/serial -- -j6 -l6
+[3.478s] [ 25%] [32mBuilding CXX object CMakeFiles/serial.dir/src/serial.cc.o[0m
+[3.478s] [ 50%] [32mBuilding CXX object CMakeFiles/serial.dir/src/impl/list_ports/list_ports_linux.cc.o[0m
+[3.479s] [ 75%] [32mBuilding CXX object CMakeFiles/serial.dir/src/impl/unix.cc.o[0m
+[5.695s] [100%] [32m[1mLinking CXX static library libserial.a[0m
+[6.269s] [100%] Built target serial
+[6.376s] Invoked command in '/home/orin/LSS_02/build/serial' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/serial -- -j6 -l6
+[6.377s] Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/serial
+[9.597s] -- Install configuration: ""
+[9.597s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/library_path.sh
+[9.597s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/library_path.dsv
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/lib/libserial.a
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/include/serial/serial.h
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/include/serial/v8stdint.h
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/package_run_dependencies/serial
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/parent_prefix_path/serial
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/ament_prefix_path.sh
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/ament_prefix_path.dsv
+[9.598s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/path.sh
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/environment/path.dsv
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.bash
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.sh
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.zsh
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/local_setup.dsv
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/package.dsv
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/ament_index/resource_index/packages/serial
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/ament_cmake_export_include_directories-extras.cmake
+[9.599s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/ament_cmake_export_libraries-extras.cmake
+[9.600s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/serialConfig.cmake
+[9.600s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/cmake/serialConfig-version.cmake
+[9.600s] -- Installing: /home/orin/LSS_02/install/serial/share/serial/package.xml

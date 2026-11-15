@@ -1,0 +1,74 @@
+[0.042s] Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/main/src/launcher -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/launcher
+[1.250s] -- The C compiler identification is GNU 11.4.0
+[1.250s] -- The CXX compiler identification is GNU 11.4.0
+[1.251s] -- Detecting C compiler ABI info
+[1.251s] -- Detecting C compiler ABI info - done
+[1.251s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.251s] -- Detecting C compile features
+[1.251s] -- Detecting C compile features - done
+[1.251s] -- Detecting CXX compiler ABI info
+[1.251s] -- Detecting CXX compiler ABI info - done
+[1.252s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.252s] -- Detecting CXX compile features
+[1.252s] -- Detecting CXX compile features - done
+[1.252s] -- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+[2.110s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[2.793s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[3.313s] -- Added test 'copyright' to check source files copyright and LICENSE
+[3.339s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[3.344s] -- Configured cppcheck include dirs: 
+[3.344s] -- Configured cppcheck exclude dirs and/or files: 
+[3.354s] -- Added test 'cpplint' to check C / C++ code against the Google style
+[3.358s] -- Configured cpplint exclude dirs and/or files: 
+[3.363s] -- Added test 'flake8' to check Python code syntax and style conventions
+[3.369s] -- Added test 'lint_cmake' to check CMake code style
+[3.379s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[3.391s] -- Added test 'uncrustify' to check C / C++ code style
+[3.396s] -- Configured uncrustify additional arguments: 
+[3.400s] -- Added test 'xmllint' to check XML markup files
+[3.412s] -- Configuring done
+[3.427s] -- Generating done
+[3.434s] -- Build files have been written to: /home/orin/LSS_02/build/launcher
+[3.474s] Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/main/src/launcher -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/launcher
+[3.485s] Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/launcher -- -j6 -l6
+[5.367s] Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/launcher -- -j6 -l6
+[5.388s] Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/launcher
+[5.429s] -- Install configuration: ""
+[5.429s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config
+[5.429s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/perception.yaml
+[5.429s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation
+[5.429s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/gps_vision.yaml
+[5.429s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/navigation/path_planning.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_rtk.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_vision.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/mission/gps_compass.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/sensor.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/config/monitoring.yaml
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone
+[5.430s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/monitoring.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/remote.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/rplidar.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/standalone/vision.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/rosbridge.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_compass4.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mission/gps_vision.launch.py
+[5.431s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/launch/mavros.launch.py
+[5.432s] -- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/package_run_dependencies/launcher
+[5.432s] -- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/parent_prefix_path/launcher
+[5.432s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.sh
+[5.432s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/ament_prefix_path.dsv
+[5.433s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.sh
+[5.434s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/environment/path.dsv
+[5.441s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.bash
+[5.441s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.sh
+[5.442s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.zsh
+[5.443s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/local_setup.dsv
+[5.444s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.dsv
+[5.445s] -- Installing: /home/orin/LSS_02/install/launcher/share/ament_index/resource_index/packages/launcher
+[5.446s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig.cmake
+[5.447s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/cmake/launcherConfig-version.cmake
+[5.447s] -- Installing: /home/orin/LSS_02/install/launcher/share/launcher/package.xml
+[5.454s] Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/launcher

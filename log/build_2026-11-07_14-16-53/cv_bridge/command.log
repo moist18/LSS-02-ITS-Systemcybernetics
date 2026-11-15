@@ -1,0 +1,2 @@
+Invoking command in '/home/orin/LSS_02/build/cv_bridge': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/vision_opencv/cv_bridge -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/cv_bridge
+Invoked command in '/home/orin/LSS_02/build/cv_bridge' returned '-2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/vision_opencv/cv_bridge -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/cv_bridge

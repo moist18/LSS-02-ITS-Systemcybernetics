@@ -1,0 +1,5 @@
+Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/serial-ros2 -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/serial
+Invoked command in '/home/orin/LSS_02/build/serial' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/libs/src/serial-ros2 -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/serial
+Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/serial -- -j6 -l6
+Invoked command in '/home/orin/LSS_02/build/serial' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/serial -- -j6 -l6
+Invoking command in '/home/orin/LSS_02/build/serial': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/serial

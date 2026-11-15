@@ -79,7 +79,6 @@ class VisionNode(Node):
         self.declare_parameter('vision.detection.class_names',
                                ['black_buoy', 'green_buoy', 'orange_buoy',
                                 'red_buoy', 'yellow_buoy'])
-        self.declare_parameter('vision.detection.use_bytetrack', True)
 
         # Active course selects Floating Ball steering logic in BBoxVisualization:
         # 1 = orange-buoy gate centerline, 2 = PGF gap-finder, 3 = Kamikaze single-color ram
@@ -175,12 +174,6 @@ class VisionNode(Node):
         self.running = True
         self.stats = {'processed': 0, 'dropped': 0}
 
-        #  ByteTrack velocity estimator state
-        self.track_history       = {}
-        self.track_history_lock  = threading.Lock()
-        self.TRACK_HISTORY_LEN   = 8   
-        self.VELOCITY_MIN_FRAMES = 2   
-
         # Variable Initialization
         self.bridge = CvBridge()
         self.vis = BBoxVisualization(self.cls_dict)
@@ -225,7 +218,7 @@ class VisionNode(Node):
 
         # Threading Setup
         self.setup_cuda_threading()
-        self.get_logger().info("S-VIZ → node started (Jetson Orin + RealSense D455 + ByteTrack MOT)")
+        self.get_logger().info("S-VIZ → node started (Jetson Orin + RealSense D455)")
 
         if self.DEBUG:
             cv2.namedWindow('D455 Vision', cv2.WINDOW_NORMAL)
@@ -335,43 +328,6 @@ class VisionNode(Node):
 
         self.get_logger().info("CUDA model warm-up completed!")
 
-    # ByteTrack: velocity estimator 
-
-    def _update_velocities(self, track_ids, boxes_xyxy):
-        """
-        Update centroid history per tracked object and compute average
-        velocity vectors (pixels/frame) for all active tracks.
-
-        Returns:
-            dict {track_id: (vx, vy)} — pixel displacement per frame.
-        """
-        velocities = {}
-        with self.track_history_lock:
-            active_ids = set()
-            for tid, bb in zip(track_ids, boxes_xyxy):
-                if tid is None:
-                    continue
-                tid = int(tid)
-                active_ids.add(tid)
-                x1, y1, x2, y2 = map(float, bb)
-                cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
-                if tid not in self.track_history:
-                    self.track_history[tid] = deque(maxlen=self.TRACK_HISTORY_LEN)
-                self.track_history[tid].append((cx, cy))
-
-            for tid in active_ids:
-                hist = self.track_history[tid]
-                if len(hist) >= self.VELOCITY_MIN_FRAMES:
-                    pts = list(hist)
-                    vx = np.mean([pts[i+1][0] - pts[i][0] for i in range(len(pts)-1)])
-                    vy = np.mean([pts[i+1][1] - pts[i][1] for i in range(len(pts)-1)])
-                    velocities[tid] = (float(vx), float(vy))
-
-            # Prune stale IDs no longer detected
-            for k in [k for k in self.track_history if k not in active_ids]:
-                del self.track_history[k]
-        return velocities
-
     def process_worker(self, worker_id):
         model = self.models[worker_id]
 
@@ -386,42 +342,16 @@ class VisionNode(Node):
                     # Resize ke 416x416 untuk inferensi (kunci 30 FPS)
                     frame_resized = cv2.resize(frame, (imgsz, imgsz))
 
-                    # ByteTrack: model.track() with persist=True. Disable it via config to fall
-                    # back to plain detection — tracking needs a few frames to confirm a new
-                    # track, so newly appeared buoys show up later than with predict alone.
-                    if self.use_bytetrack:
-                        try:
-                            result = model.track(
-                                frame_resized,
-                                imgsz=imgsz,
-                                conf=self.detection_conf,
-                                iou=self.detection_iou,
-                                agnostic_nms=self.agnostic_nms,
-                                half=self.detection_half,
-                                verbose=self.detection_verbose,
-                                tracker="bytetrack.yaml",
-                                persist=True
-                            )
-                        except Exception as e:
-                            # Don't swallow this silently — tracking dying unnoticed used to look
-                            # like a detection problem.
-                            self.get_logger().warn(
-                                f"ByteTrack failed, falling back to plain detection: {e}",
-                                throttle_duration_sec=5.0)
-                            result = None
-                    else:
-                        result = None
-
-                    if result is None:
-                        result = model(
-                            frame_resized,
-                            imgsz=imgsz,
-                            conf=self.detection_conf,
-                            iou=self.detection_iou,
-                            agnostic_nms=self.agnostic_nms,
-                            half=self.detection_half,
-                            verbose=self.detection_verbose
-                        )
+                    # Plain detection (no tracking/MOT)
+                    result = model(
+                        frame_resized,
+                        imgsz=imgsz,
+                        conf=self.detection_conf,
+                        iou=self.detection_iou,
+                        agnostic_nms=self.agnostic_nms,
+                        half=self.detection_half,
+                        verbose=self.detection_verbose
+                    )
 
                     # Simpan skala agar processor bisa memetakan bbox → resolusi asli
                     scale_x = orig_w / imgsz
@@ -498,7 +428,6 @@ class VisionNode(Node):
         self.detection_half = self.get_parameter('vision.detection.half').get_parameter_value().bool_value
         self.detection_verbose = self.get_parameter('vision.detection.verbose').get_parameter_value().bool_value
         self.min_buoy_area = self.get_parameter('vision.detection.min_buoy_area').get_parameter_value().integer_value
-        self.use_bytetrack = self.get_parameter('vision.detection.use_bytetrack').get_parameter_value().bool_value
         self.course = self.get_parameter('vision.course').get_parameter_value().integer_value
 
         # PGF gap-scoring tuning — pushed into BBoxVisualization so it can be
@@ -604,7 +533,7 @@ class VisionNode(Node):
             # Ambil skala pemetaan bbox (416→asli) yang disimpan oleh process_worker
             scale_x, scale_y = getattr(self, 'latest_result_scale', (1.0, 1.0))
 
-        # 4. Extract ByteTrack IDs and compute velocity vectors
+        # 4. Bounding boxes (plain detection — no tracking IDs/velocities)
         track_ids  = []
         velocities = {}
         scaled_boxes = []
@@ -622,18 +551,9 @@ class VisionNode(Node):
                     x2 * scale_x, y2 * scale_y
                 ])
 
-            # Extract ByteTrack tracking IDs
-            if result.boxes.id is not None:
-                track_ids = [int(tid) for tid in result.boxes.id.tolist()]
-                # Velocity only means anything with persistent IDs — index-based
-                # placeholders would difference two unrelated objects frame to frame.
-                velocities = self._update_velocities(track_ids, scaled_boxes)
-            else:
-                # Tracking off (or unavailable): sequential placeholder IDs, no velocity.
-                track_ids = list(range(len(scaled_boxes)))
-                velocities = {}
-                with self.track_history_lock:
-                    self.track_history.clear()
+            # Sequential placeholder IDs for the visualizer; no velocity data.
+            track_ids = list(range(len(scaled_boxes)))
+            velocities = {}
 
             # 5. Ukur jarak setiap objek dengan RealSense depth_frame.get_distance()
             with self.capture_lock:

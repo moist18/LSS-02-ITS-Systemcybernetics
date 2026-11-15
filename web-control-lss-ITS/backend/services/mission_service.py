@@ -22,6 +22,8 @@ except ImportError:
     from ..ros.ros_parameter_client import ros2_waypoint_param_client
     from ..config import settings
 
+from .path_planning_yaml import path_planning_yaml_store
+
 logger = logging.getLogger("mission_service")
 
 
@@ -31,6 +33,7 @@ class Waypoint:
         wp_id: int,
         lat: float,
         lon: float,
+        alt: float = 0.0,
         target_speed: float = 1.5,
         acceptance_radius: float = 3.5,
         action: str = "PASS"
@@ -38,6 +41,7 @@ class Waypoint:
         self.wp_id = wp_id
         self.lat = lat
         self.lon = lon
+        self.alt = alt
         self.target_speed = target_speed
         self.acceptance_radius = acceptance_radius
         self.action = action  # PASS, SURVEY_SURFACE, SURVEY_UNDERWATER, DOCK, LOITER
@@ -47,6 +51,7 @@ class Waypoint:
             "id": self.wp_id,
             "lat": self.lat,
             "lon": self.lon,
+            "alt": self.alt,
             "target_speed": self.target_speed,
             "acceptance_radius": self.acceptance_radius,
             "action": self.action,
@@ -112,6 +117,7 @@ class MissionService:
                 wp_id=pt.get("id", i + 1),
                 lat=float(pt["lat"]),
                 lon=float(pt["lon"]),
+                alt=float(pt.get("alt", 0.0) or 0.0),
                 target_speed=float(pt.get("target_speed", settings.DEFAULT_CRUISE_SPEED)),
                 acceptance_radius=float(pt.get("acceptance_radius", settings.DEFAULT_ACCEPTANCE_RADIUS)),
                 action=pt.get("action", "PASS")
@@ -122,25 +128,46 @@ class MissionService:
         self._sync_to_telemetry()
         logger.info(f"Loaded {len(self.waypoints)} waypoints for mission {self.mission_id}")
 
+        wp_dicts = [wp.to_dict() for wp in self.waypoints]
+        yaml_result = path_planning_yaml_store.update_waypoints(
+            waypoints=wp_dicts,
+            trajectory=trajectory,
+            radius=radius,
+        )
+
         ros_result = None
         if sync_to_ros:
-            ros_result = self.sync_waypoints_to_ros(trajectory=trajectory, radius=radius)
+            ros_result = ros2_waypoint_param_client.upload_waypoints_as_params(
+                waypoints=wp_dicts,
+                trajectory=trajectory,
+                radius=radius,
+            )
 
         return {
             "success": True,
             "count": len(self.waypoints),
             "trajectory": trajectory,
+            "yaml_sync": yaml_result,
             "ros_sync": ros_result
         }
 
     def sync_waypoints_to_ros(self, trajectory: str = "A", radius: Optional[float] = None) -> Dict[str, Any]:
-        """Uploads current mission waypoints as parameters to /gps_navigation."""
+        """Uploads current mission waypoints to the ROS 2 YAML files and /gps_navigation."""
         wp_dicts = [wp.to_dict() for wp in self.waypoints]
-        return ros2_waypoint_param_client.upload_waypoints_as_params(
+        yaml_result = path_planning_yaml_store.update_waypoints(
+            waypoints=wp_dicts,
+            trajectory=trajectory,
+            radius=radius,
+        )
+        ros_result = ros2_waypoint_param_client.upload_waypoints_as_params(
             waypoints=wp_dicts,
             trajectory=trajectory,
             radius=radius
         )
+        return {
+            "yaml_sync": yaml_result,
+            "ros_sync": ros_result,
+        }
 
     def start_mission(self) -> Dict[str, Any]:
         """Starts or resumes execution of loaded mission."""

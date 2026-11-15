@@ -1,0 +1,6 @@
+Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/main/src/launcher -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/launcher
+Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/orin/LSS_02/main/src/launcher -DCMAKE_INSTALL_PREFIX=/home/orin/LSS_02/install/launcher
+Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/launcher -- -j6 -l6
+Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/orin/LSS_02/build/launcher -- -j6 -l6
+Invoking command in '/home/orin/LSS_02/build/launcher': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/launcher
+Invoked command in '/home/orin/LSS_02/build/launcher' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/orin/LSS_02/build/launcher

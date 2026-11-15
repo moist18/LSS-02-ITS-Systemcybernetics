@@ -1,6 +1,13 @@
 """
 ROS 2 Subscriber and Telemetry State Store for LSS-02 USV Cockpit.
 Maintains live vehicle state, sensor telemetry, and topic health diagnostics.
+Includes vision data from visionDepth.py:
+  - /robot/vision/navigation  → CompressedImage JPEG frames (MJPEG stream buffer)
+  - /robot/vision/raw_yaw     → Int32  (RC yaw command)
+  - /robot/vision/depth_distance → Float32 (closest obstacle distance in meters)
+  - /detect/object/bool       → Bool   (any object detected)
+  - /detect/left_buoy/score   → Float32 (PGF score for left buoy candidate)
+  - /detect/right_buoy/score  → Float32 (PGF score for right buoy candidate)
 """
 import copy
 import logging
@@ -8,6 +15,7 @@ import math
 import random
 import threading
 import time
+from collections import deque
 from typing import Any, Dict, Optional
 
 from .ros_connection import ros_connection, RCLPY_AVAILABLE
@@ -35,6 +43,11 @@ class ROSSubscriber:
         
         # Subscriptions dict
         self._subscriptions = {}
+
+        # Vision: circular buffer of raw JPEG bytes from /robot/vision/navigation
+        # maxlen=1 keeps only the latest frame (no memory growth)
+        self._vision_frame_lock = threading.Lock()
+        self._latest_vision_jpeg: Optional[bytes] = None
         
         # Topic health tracking (message count, last timestamp, estimated Hz)
         self._topic_stats: Dict[str, Dict[str, Any]] = {
@@ -43,6 +56,14 @@ class ROSSubscriber:
             "/odom_filtered": {"count": 0, "last_time": 0.0, "hz": 50.0, "latency_ms": 8.0},
             "/sensors/battery_state": {"count": 0, "last_time": 0.0, "hz": 10.0, "latency_ms": 4.0},
             "/sonar/bathymetry_raw": {"count": 0, "last_time": 0.0, "hz": 20.0, "latency_ms": 15.0},
+            "/robot/cpu": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/robot/gpu": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/robot/vision/navigation": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/robot/vision/raw_yaw": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/robot/vision/depth_distance": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/detect/object/bool": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/detect/left_buoy/score": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/detect/right_buoy/score": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
         }
 
         # Cached telemetry state matching frontend cockpit widgets
@@ -95,6 +116,8 @@ class ROSSubscriber:
                 "ph_level": 7.82,
                 "cooling_flow_lpm": 3.4,
                 "cooling_status": "NORMAL",
+                "cpu_usage_percent": 0.0,
+                "gpu_usage_percent": 0.0,
             },
             "sonar": {
                 "depth_meters": 4.85,
@@ -107,6 +130,14 @@ class ROSSubscriber:
                 "confidence": 0.94,
                 "target_distance_m": 12.8,
                 "target_bearing_deg": -15.2,
+                # Live fields populated by visionDepth.py subscribers
+                "object_detected": False,
+                "raw_yaw": 1500,
+                "depth_distance_m": -1.0,
+                "left_buoy_score": 0.0,
+                "right_buoy_score": 0.0,
+                "vision_fps": 0.0,
+                "vision_stream_active": False,
             },
             "mission": {
                 "current_id": "NONE",
@@ -128,8 +159,8 @@ class ROSSubscriber:
         try:
             from geometry_msgs.msg import Twist
             from nav_msgs.msg import Odometry
-            from sensor_msgs.msg import BatteryState
-            from std_msgs.msg import Bool, String
+            from sensor_msgs.msg import BatteryState, CompressedImage
+            from std_msgs.msg import Bool, Float32, Int32, String
 
             # Odometry subscription
             self._subscriptions["odom"] = node.create_subscription(
@@ -168,6 +199,69 @@ class ROSSubscriber:
                 String,
                 "/robot/mission",
                 self._mission_callback,
+                10
+            )
+
+            # ── Vision: visionDepth.py publishers ────────────────────────────
+            # Compressed JPEG annotated frame (MJPEG stream source)
+            self._subscriptions["vision_nav"] = node.create_subscription(
+                CompressedImage,
+                "/robot/vision/navigation",
+                self._vision_navigation_callback,
+                10
+            )
+
+            # RC yaw command (1000-2000 µs range, mid=1500 = straight)
+            self._subscriptions["vision_raw_yaw"] = node.create_subscription(
+                Int32,
+                "/robot/vision/raw_yaw",
+                self._vision_raw_yaw_callback,
+                10
+            )
+
+            # Closest detected object distance from RealSense depth (meters, -1=invalid)
+            self._subscriptions["vision_depth"] = node.create_subscription(
+                Float32,
+                "/robot/vision/depth_distance",
+                self._vision_depth_callback,
+                10
+            )
+
+            # Boolean: any YOLO object detected this frame
+            self._subscriptions["obj_bool"] = node.create_subscription(
+                Bool,
+                "/detect/object/bool",
+                self._obj_detection_callback,
+                10
+            )
+
+            # PGF scoring: how well each side is covered by a buoy candidate
+            self._subscriptions["left_score"] = node.create_subscription(
+                Float32,
+                "/detect/left_buoy/score",
+                self._left_score_callback,
+                10
+            )
+            self._subscriptions["right_score"] = node.create_subscription(
+                Float32,
+                "/detect/right_buoy/score",
+                self._right_score_callback,
+                10
+            )
+            # ─────────────────────────────────────────────────────────────────
+
+            # Jetson compute utilization
+            self._subscriptions["cpu"] = node.create_subscription(
+                Float32,
+                "/robot/cpu",
+                self._cpu_callback,
+                10
+            )
+
+            self._subscriptions["gpu"] = node.create_subscription(
+                Float32,
+                "/robot/gpu",
+                self._gpu_callback,
                 10
             )
 
@@ -227,6 +321,85 @@ class ROSSubscriber:
             self._telemetry["mission"]["status"] = str(msg.data)
             self._telemetry["timestamp"] = time.time()
 
+    # ── Vision callbacks (visionDepth.py) ────────────────────────────────────
+
+    def _vision_navigation_callback(self, msg):
+        """Buffer latest annotated JPEG frame from /robot/vision/navigation."""
+        self._update_stats("/robot/vision/navigation")
+        # msg.data is bytes of a JPEG-encoded image (CompressedImage, format='jpeg')
+        raw = bytes(msg.data)
+        with self._vision_frame_lock:
+            self._latest_vision_jpeg = raw
+        # Mark stream as active and track FPS
+        with self._lock:
+            det = self._telemetry["detections"]
+            det["vision_stream_active"] = True
+            stat = self._topic_stats.get("/robot/vision/navigation", {})
+            det["vision_fps"] = round(stat.get("hz", 0.0), 1)
+            self._telemetry["timestamp"] = time.time()
+
+    def _vision_raw_yaw_callback(self, msg):
+        """RC yaw command (1000-2000 µs, 1500 = centre/straight)."""
+        self._update_stats("/robot/vision/raw_yaw")
+        with self._lock:
+            self._telemetry["detections"]["raw_yaw"] = int(msg.data)
+            self._telemetry["timestamp"] = time.time()
+
+    def _vision_depth_callback(self, msg):
+        """Closest detected object depth in metres (-1 = no valid reading)."""
+        self._update_stats("/robot/vision/depth_distance")
+        with self._lock:
+            dist = round(float(msg.data), 2)
+            self._telemetry["detections"]["depth_distance_m"] = dist
+            # Also mirror into legacy target_distance_m so existing widgets work
+            if dist > 0:
+                self._telemetry["detections"]["target_distance_m"] = dist
+            self._telemetry["timestamp"] = time.time()
+
+    def _obj_detection_callback(self, msg):
+        """True when at least one YOLO object is detected in the current frame."""
+        with self._lock:
+            self._telemetry["detections"]["object_detected"] = bool(msg.data)
+            self._telemetry["timestamp"] = time.time()
+
+    def _left_score_callback(self, msg):
+        """PGF gap score for the left buoy candidate."""
+        with self._lock:
+            self._telemetry["detections"]["left_buoy_score"] = round(float(msg.data), 3)
+            self._telemetry["timestamp"] = time.time()
+
+    def _right_score_callback(self, msg):
+        """PGF gap score for the right buoy candidate."""
+        with self._lock:
+            self._telemetry["detections"]["right_buoy_score"] = round(float(msg.data), 3)
+            self._telemetry["timestamp"] = time.time()
+
+    def _cpu_callback(self, msg):
+        self._update_stats("/robot/cpu")
+        with self._lock:
+            usage = max(0.0, min(100.0, float(msg.data)))
+            self._telemetry["environment"]["cpu_usage_percent"] = round(usage, 1)
+            self._telemetry["timestamp"] = time.time()
+
+    def _gpu_callback(self, msg):
+        self._update_stats("/robot/gpu")
+        with self._lock:
+            usage = max(0.0, min(100.0, float(msg.data)))
+            self._telemetry["environment"]["gpu_usage_percent"] = round(usage, 1)
+            self._telemetry["timestamp"] = time.time()
+
+    # ─────────────────────────────────────────────────────────────────────────
+
+    def get_latest_vision_jpeg(self) -> Optional[bytes]:
+        """Returns the most recent annotated JPEG frame, or None if expired/not received."""
+        stat = self._topic_stats.get("/robot/vision/navigation", {})
+        last_time = stat.get("last_time", 0.0)
+        # Expire frame if older than 2.5 seconds
+        if last_time <= 0 or (time.time() - last_time > 2.5):
+            return None
+        with self._vision_frame_lock:
+            return self._latest_vision_jpeg
+
     # --- Simulated Telemetry Updater ---
     def update_simulated_step(self, dt: float = 0.1):
         """Generates realistic slight sensor variations when running without hardware."""
@@ -245,6 +418,12 @@ class ROSSubscriber:
             env["pod_temp_c"] = round(36.0 + 0.5 * math.sin(now * 0.05), 1)
             env["humidity_percent"] = round(68.5 + 0.8 * math.sin(now * 0.02), 1)
             env["ph_level"] = round(7.82 + 0.02 * math.sin(now * 0.03), 2)
+            env["cpu_usage_percent"] = round(
+                max(0.0, min(100.0, 38.0 + 14.0 * math.sin(now * 0.3) + random.uniform(-2.0, 2.0))), 1
+            )
+            env["gpu_usage_percent"] = round(
+                max(0.0, min(100.0, 52.0 + 22.0 * math.sin(now * 0.2 + 1.0) + random.uniform(-3.0, 3.0))), 1
+            )
 
             sonar = self._telemetry["sonar"]
             sonar["depth_meters"] = round(4.85 + 0.05 * math.sin(now * 0.2), 2)
@@ -253,6 +432,14 @@ class ROSSubscriber:
     def get_telemetry(self) -> Dict[str, Any]:
         """Returns deep copy of current vehicle telemetry."""
         with self._lock:
+            # Check vision stream activity timeout (2.5 seconds threshold)
+            nav_stat = self._topic_stats.get("/robot/vision/navigation", {})
+            last_nav_time = nav_stat.get("last_time", 0.0)
+            now = time.time()
+            is_active = (now - last_nav_time < 2.5) if last_nav_time > 0 else False
+            self._telemetry["detections"]["vision_stream_active"] = is_active
+            if not is_active:
+                self._telemetry["detections"]["vision_fps"] = 0.0
             return copy.deepcopy(self._telemetry)
 
     def get_topic_stats(self) -> Dict[str, Dict[str, Any]]:

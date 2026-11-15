@@ -115,6 +115,8 @@ async def health_check():
     return {
         "status": "healthy",
         "ros_running": ros_connection.is_running,
+        "ros_connected": ros_connection.is_connected,
+        "rosbridge_connected": ros_connection.rosbridge_connected,
         "emergency_active": safety_service.emergency_active,
     }
 

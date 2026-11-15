@@ -18,7 +18,7 @@ const waypointPlans = [
       acceptanceRadius: '3.0',
       frameId: 'map',
       parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://localhost:9090',
+      rosbridgeUrl: 'ws://192.168.1.50:9090',
       loop: false,
     },
   },
@@ -38,7 +38,7 @@ const waypointPlans = [
       acceptanceRadius: '5.0',
       frameId: 'map',
       parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://localhost:9090',
+      rosbridgeUrl: 'ws://192.168.1.50:9090',
       loop: true,
     },
   },
@@ -59,7 +59,7 @@ const waypointPlans = [
       acceptanceRadius: '2.0',
       frameId: 'map',
       parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://localhost:9090',
+      rosbridgeUrl: 'ws://192.168.1.50:9090',
       loop: false,
     },
   },
@@ -112,7 +112,7 @@ export default function WeatherCard() {
     frameId: 'map',
     parameterNamespace: '/gps_navigation',
     trajectory: 'A',
-    rosbridgeUrl: 'ws://localhost:9090',
+    rosbridgeUrl: 'ws://192.168.1.50:9090',
     loop: false,
   });
   const [draftPlanId, setDraftPlanId] = useState('custom-map');
@@ -123,7 +123,7 @@ export default function WeatherCard() {
     frameId: 'map',
     parameterNamespace: '/gps_navigation',
     trajectory: 'A',
-    rosbridgeUrl: 'ws://localhost:9090',
+    rosbridgeUrl: 'ws://192.168.1.50:9090',
     loop: false,
   });
   const [isConfigOpen, setIsConfigOpen] = useState(false);
@@ -177,12 +177,18 @@ export default function WeatherCard() {
     setConfigStatus('SYNCING...');
     try {
       if (loadWaypoints && plannedWaypoints.length > 0) {
-        await loadWaypoints(
+        const result = await loadWaypoints(
           plannedWaypoints,
           draftParams.trajectory || 'A',
           Number(draftParams.acceptanceRadius) || 2.5
         );
-        setConfigStatus('SYNCED TO ROS2');
+        setConfigStatus(
+          result?.ros_sync?.ros_synced
+            ? 'SYNCED TO ROS2'
+            : result?.yaml_sync?.success
+              ? 'YAML SAVED'
+              : 'SYNC ERROR'
+        );
       } else {
         setConfigStatus('CONFIG STAGED');
       }
@@ -196,12 +202,18 @@ export default function WeatherCard() {
     if (!plannedWaypoints || plannedWaypoints.length === 0) return;
     setConfigStatus('SYNCING...');
     try {
-      await loadWaypoints(
+      const result = await loadWaypoints(
         plannedWaypoints,
         selectedParams.trajectory || 'A',
         Number(selectedParams.acceptanceRadius) || 2.5
       );
-      setConfigStatus('SYNCED TO ROS2');
+      setConfigStatus(
+        result?.ros_sync?.ros_synced
+          ? 'SYNCED TO ROS2'
+          : result?.yaml_sync?.success
+            ? 'YAML SAVED'
+            : 'SYNC ERROR'
+      );
     } catch {
       setConfigStatus('SYNC ERROR');
     }
