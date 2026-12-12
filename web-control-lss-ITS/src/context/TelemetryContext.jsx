@@ -91,6 +91,8 @@ const DEFAULT_TOPICS = {
   '/sonar/bathymetry_raw': { count: 0, hz: 20.0, latency_ms: 15.0 },
 };
 
+export const DEFAULT_MAX_WAYPOINTS = 4;
+
 export const DEFAULT_PLANNED_WAYPOINTS = [
   { id: 'WP-01', name: 'Launch Point', lat: -7.286340, lon: 112.795933, target_speed: 1.5, action: 'PASS' },
   { id: 'WP-02', name: 'North Transect', lat: -7.2792, lon: 112.8075, target_speed: 1.5, action: 'PASS' },
@@ -105,6 +107,7 @@ export function TelemetryProvider({ children }) {
   const [rosConnected, setRosConnected] = useState(false);
   const [emergency, setEmergency] = useState(false);
   const [plannedWaypoints, setPlannedWaypoints] = useState(DEFAULT_PLANNED_WAYPOINTS);
+  const [maxWaypoints, setMaxWaypoints] = useState(DEFAULT_MAX_WAYPOINTS);
   const [isMapPlanningMode, setIsMapPlanningMode] = useState(false);
   const [rosSyncStatus, setRosSyncStatus] = useState('SYNCED');
   const wsRef = useRef(null);
@@ -354,6 +357,7 @@ export function TelemetryProvider({ children }) {
 
   const addPlannedWaypoint = useCallback((wp) => {
     setPlannedWaypoints((prev) => {
+      if (maxWaypoints > 0 && prev.length >= maxWaypoints) return prev;
       const nextIdx = prev.length + 1;
       const newWp = {
         id: `WP-${String(nextIdx).padStart(2, '0')}`,
@@ -368,7 +372,7 @@ export function TelemetryProvider({ children }) {
       return [...prev, newWp];
     });
     setRosSyncStatus('PENDING');
-  }, []);
+  }, [maxWaypoints]);
 
   const removePlannedWaypoint = useCallback((id) => {
     setPlannedWaypoints((prev) => {
@@ -388,11 +392,11 @@ export function TelemetryProvider({ children }) {
     setRosSyncStatus('PENDING');
   }, []);
 
-  const loadWaypoints = useCallback(async (waypoints, trajectory = 'A', radius = 2.5) => {
+  const loadWaypoints = useCallback(async (waypoints, radius = 2.5) => {
     try {
       setRosSyncStatus('SYNCING');
       const payload = {
-        trajectory,
+        trajectory: 'CUSTOM',
         radius,
         sync_to_ros: true,
         waypoints: waypoints.map((w, idx) => ({
@@ -432,8 +436,8 @@ export function TelemetryProvider({ children }) {
     }
   }, [getBackendBaseUrl]);
 
-  const deployPlannedWaypoints = useCallback(async (trajectory = 'A', radius = 2.5) => {
-    return await loadWaypoints(plannedWaypoints, trajectory, radius);
+  const deployPlannedWaypoints = useCallback(async (radius = 2.5) => {
+    return await loadWaypoints(plannedWaypoints, radius);
   }, [loadWaypoints, plannedWaypoints]);
 
   const value = {
@@ -453,6 +457,8 @@ export function TelemetryProvider({ children }) {
     loadWaypoints,
     plannedWaypoints,
     setPlannedWaypoints,
+    maxWaypoints,
+    setMaxWaypoints,
     addPlannedWaypoint,
     removePlannedWaypoint,
     clearPlannedWaypoints,

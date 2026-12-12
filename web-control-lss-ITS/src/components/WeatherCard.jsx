@@ -1,91 +1,14 @@
 import React, { useState } from 'react';
-import { useTelemetry } from '../context/TelemetryContext';
+import { useTelemetry, DEFAULT_MAX_WAYPOINTS } from '../context/TelemetryContext';
 
-const waypointPlans = [
-  {
-    id: 'harbor-survey-alpha',
-    name: 'Harbor Survey Alpha',
-    description: 'Survey loop around the active mission area',
-    waypoints: [
-      { id: 'WP-01', name: 'Launch Point', lat: -7.286365, lon: 112.79596 },
-      { id: 'WP-02', name: 'North Transect', lat: -7.2792, lon: 112.8075 },
-      { id: 'WP-03', name: 'Sonar Transect', lat: -7.2928, lon: 112.8141 },
-      { id: 'WP-04', name: 'Return Dock', lat: -7.2868, lon: 112.7981 },
-    ],
-    params: {
-      planner: 'waypoint_follower',
-      cruiseSpeed: '1.20',
-      acceptanceRadius: '3.0',
-      frameId: 'map',
-      parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://192.168.1.50:9090',
-      loop: false,
-    },
-  },
-  {
-    id: 'coastal-perimeter',
-    name: 'Coastal Perimeter',
-    description: 'Perimeter route for shoreline inspection',
-    waypoints: [
-      { id: 'WP-01', name: 'Dock Exit', lat: -7.286365, lon: 112.79596 },
-      { id: 'WP-02', name: 'East Gate', lat: -7.2795, lon: 112.812 },
-      { id: 'WP-03', name: 'South Boundary', lat: -7.3001, lon: 112.806 },
-      { id: 'WP-04', name: 'Recovery Point', lat: -7.2868, lon: 112.7981 },
-    ],
-    params: {
-      planner: 'nav2_smac_hybrid',
-      cruiseSpeed: '0.85',
-      acceptanceRadius: '5.0',
-      frameId: 'map',
-      parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://192.168.1.50:9090',
-      loop: true,
-    },
-  },
-  {
-    id: 'bathymetry-grid',
-    name: 'Bathymetry Grid',
-    description: 'Parallel transects for seabed mapping',
-    waypoints: [
-      { id: 'WP-01', name: 'Grid Start', lat: -7.286365, lon: 112.79596 },
-      { id: 'WP-02', name: 'Grid Line A', lat: -7.281, lon: 112.805 },
-      { id: 'WP-03', name: 'Grid Line B', lat: -7.289, lon: 112.805 },
-      { id: 'WP-04', name: 'Grid Line C', lat: -7.297, lon: 112.805 },
-      { id: 'WP-05', name: 'Grid Exit', lat: -7.2868, lon: 112.7981 },
-    ],
-    params: {
-      planner: 'coverage_planner',
-      cruiseSpeed: '0.65',
-      acceptanceRadius: '2.0',
-      frameId: 'map',
-      parameterNamespace: '/path_planner',
-      rosbridgeUrl: 'ws://192.168.1.50:9090',
-      loop: false,
-    },
-  },
-];
-
-const rosParameter = (name, type, valueKey, value) => ({
-  name,
-  value: { type, [valueKey]: value },
-});
-
-const buildRosbridgePayload = (plan, params) => ({
-  op: 'call_service',
-  service: `${params.parameterNamespace}/set_parameters_atomically`,
-  type: 'rcl_interfaces/srv/SetParametersAtomically',
-  args: {
-    parameters: [
-      rosParameter('path_id', 4, 'string_value', plan.id),
-      rosParameter('planner_type', 4, 'string_value', params.planner),
-      rosParameter('cruise_speed_mps', 3, 'double_value', Number(params.cruiseSpeed)),
-      rosParameter('acceptance_radius_m', 3, 'double_value', Number(params.acceptanceRadius)),
-      rosParameter('frame_id', 4, 'string_value', params.frameId),
-      rosParameter('loop_path', 1, 'bool_value', params.loop),
-      rosParameter('waypoints_json', 4, 'string_value', JSON.stringify(plan.waypoints)),
-    ],
-  },
-});
+const PLANNER_INFO = {
+  waypoint_follower:
+    'Mengikuti daftar waypoint berurutan memakai posisi GPS + bearing pada /gps_navigation. Ini planner yang aktif untuk custom map plan.',
+  nav2_smac_hybrid:
+    'Global planner Nav2 Smac Hybrid: pencarian hybrid-A* yang sadar obstacle. Butuh costmap dan stack Nav2 berjalan.',
+  coverage_planner:
+    'Membuat transect paralel (pola lawnmower) untuk menyapu area, cocok untuk bathymetry / sonar mapping.',
+};
 
 export default function WeatherCard() {
   const {
@@ -95,75 +18,38 @@ export default function WeatherCard() {
     loadWaypoints,
     telemetry,
     plannedWaypoints,
-    setPlannedWaypoints,
     removePlannedWaypoint,
     clearPlannedWaypoints,
     isMapPlanningMode,
     setIsMapPlanningMode,
-    rosSyncStatus,
-    setRosSyncStatus,
+    maxWaypoints,
+    setMaxWaypoints,
   } = useTelemetry();
 
-  const [selectedPlanId, setSelectedPlanId] = useState('custom-map');
-  const [selectedParams, setSelectedParams] = useState({
+  const defaultParams = {
     planner: 'waypoint_follower',
     cruiseSpeed: '1.20',
     acceptanceRadius: '2.5',
     frameId: 'map',
     parameterNamespace: '/gps_navigation',
-    trajectory: 'A',
     rosbridgeUrl: 'ws://192.168.1.50:9090',
     loop: false,
-  });
-  const [draftPlanId, setDraftPlanId] = useState('custom-map');
-  const [draftParams, setDraftParams] = useState({
-    planner: 'waypoint_follower',
-    cruiseSpeed: '1.20',
-    acceptanceRadius: '2.5',
-    frameId: 'map',
-    parameterNamespace: '/gps_navigation',
-    trajectory: 'A',
-    rosbridgeUrl: 'ws://192.168.1.50:9090',
-    loop: false,
-  });
+  };
+
+  const [selectedParams, setSelectedParams] = useState(defaultParams);
+  const [draftParams, setDraftParams] = useState(defaultParams);
   const [isConfigOpen, setIsConfigOpen] = useState(false);
-  const [showPayload, setShowPayload] = useState(false);
   const [configStatus, setConfigStatus] = useState('SYNCED');
 
   const missionStatus = telemetry?.mission?.status || 'IDLE';
+  const waypointCount = plannedWaypoints?.length || 0;
+  const isUnlimited = maxWaypoints === 0;
+  const countLabel = isUnlimited ? `${waypointCount}` : `${waypointCount}/${maxWaypoints}`;
+  const isCustomPlanReady = waypointCount > 0 && (isUnlimited || waypointCount <= maxWaypoints);
 
   const openConfiguration = () => {
-    setDraftPlanId(selectedPlanId);
     setDraftParams({ ...selectedParams });
-    setShowPayload(false);
     setIsConfigOpen(true);
-  };
-
-  const handlePlanChange = (event) => {
-    const planId = event.target.value;
-    setDraftPlanId(planId);
-    if (planId === 'custom-map') {
-      // Keep current planned waypoints
-    } else {
-      const nextPlan = waypointPlans.find((plan) => plan.id === planId);
-      if (nextPlan) {
-        setDraftParams((prev) => ({
-          ...prev,
-          ...nextPlan.params,
-        }));
-        // Populate custom plannedWaypoints with this preset
-        setPlannedWaypoints(
-          nextPlan.waypoints.map((wp, i) => ({
-            id: wp.id || `WP-${String(i + 1).padStart(2, '0')}`,
-            name: wp.name,
-            lat: wp.lat,
-            lon: wp.lon,
-            target_speed: Number(nextPlan.params.cruiseSpeed) || 1.5,
-            action: 'PASS',
-          }))
-        );
-      }
-    }
   };
 
   const handleParamChange = (field, value) => {
@@ -172,14 +58,12 @@ export default function WeatherCard() {
 
   const handleSaveConfiguration = async (event) => {
     event.preventDefault();
-    setSelectedPlanId(draftPlanId);
     setSelectedParams({ ...draftParams });
     setConfigStatus('SYNCING...');
     try {
-      if (loadWaypoints && plannedWaypoints.length > 0) {
+      if (loadWaypoints && isCustomPlanReady) {
         const result = await loadWaypoints(
           plannedWaypoints,
-          draftParams.trajectory || 'A',
           Number(draftParams.acceptanceRadius) || 2.5
         );
         setConfigStatus(
@@ -199,12 +83,11 @@ export default function WeatherCard() {
   };
 
   const handleSyncToRos = async () => {
-    if (!plannedWaypoints || plannedWaypoints.length === 0) return;
+    if (!isCustomPlanReady) return;
     setConfigStatus('SYNCING...');
     try {
       const result = await loadWaypoints(
         plannedWaypoints,
-        selectedParams.trajectory || 'A',
         Number(selectedParams.acceptanceRadius) || 2.5
       );
       setConfigStatus(
@@ -230,7 +113,7 @@ export default function WeatherCard() {
             <div className="min-w-0">
               <h3 className="text-xs font-bold text-slate-900 dark:text-white truncate">Waypoint Plan</h3>
               <p className="text-[10px] text-slate-400 dark:text-slate-500 truncate">
-                {selectedPlanId === 'custom-map' ? 'Custom Path (Map Planning)' : (waypointPlans.find(p => p.id === selectedPlanId)?.name || 'Custom Plan')}
+                Custom Map Plan · {countLabel} WPs
               </p>
             </div>
           </div>
@@ -245,7 +128,7 @@ export default function WeatherCard() {
         </div>
 
         <div className="flex items-center justify-between text-[9px] font-mono text-slate-400 dark:text-slate-500">
-          <span>{plannedWaypoints?.length || 0} WPs · {missionStatus}</span>
+          <span>{countLabel} WPs · {missionStatus}</span>
           <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-semibold">
             <span className={`w-1.5 h-1.5 rounded-full ${missionStatus === 'RUNNING' ? 'bg-emerald-500 animate-ping' : 'bg-emerald-500'}`}></span>
             {configStatus}
@@ -326,10 +209,10 @@ export default function WeatherCard() {
           </button>
           <button
             onClick={handleSyncToRos}
-            disabled={!plannedWaypoints || plannedWaypoints.length === 0}
+            disabled={!isCustomPlanReady}
             type="button"
             className="flex-1 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-40 text-white px-2 py-1.5 text-[9.5px] font-bold flex items-center justify-center gap-1 shadow-xs transition-colors"
-            title="Upload waypoints as ROS 2 parameters to /gps_navigation"
+            title={`Upload ${countLabel} custom waypoints to /gps_navigation`}
           >
             <span className="material-symbols-outlined text-xs">cloud_upload</span>
             Upload ROS 2
@@ -419,27 +302,54 @@ export default function WeatherCard() {
 
             <form onSubmit={handleSaveConfiguration} className="space-y-4 pt-4 text-xs">
               <div>
-                <label htmlFor="waypoint-plan" className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Preset / Active Path Selection</label>
-                <select
-                  id="waypoint-plan"
-                  value={draftPlanId}
-                  onChange={handlePlanChange}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
-                >
-                  <option value="custom-map">📍 Custom Map Plan ({plannedWaypoints?.length || 0} Points)</option>
-                  {waypointPlans.map((plan) => (
-                    <option key={plan.id} value={plan.id}>{plan.name} · {plan.waypoints.length} WPs</option>
-                  ))}
-                </select>
+                <span className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Path Selection</span>
+                <div className="w-full px-3 py-2.5 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/20 text-slate-800 dark:text-white flex items-center justify-between">
+                  <span className="font-semibold">📍 Custom Map Plan</span>
+                  <span className="font-mono text-[10px] text-amber-700 dark:text-amber-400">{countLabel} WPs</span>
+                </div>
                 <p className="mt-1 text-[10px] text-slate-400 dark:text-slate-500">
-                  {draftPlanId === 'custom-map' ? 'Titik-titik rute aktif yang ditambahkan langsung melalui klik pada peta.' : (waypointPlans.find(p => p.id === draftPlanId)?.description || '')}
+                  Titik rute ditambahkan langsung dengan klik pada peta. Jumlah waypoint adaptive.
+                </p>
+              </div>
+
+              <div>
+                <span className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Batas Waypoint</span>
+                <div className="flex items-center gap-3">
+                  <input
+                    id="max-waypoints"
+                    type="number"
+                    min="1"
+                    max="50"
+                    step="1"
+                    disabled={isUnlimited}
+                    value={isUnlimited ? '' : maxWaypoints}
+                    onChange={(event) => {
+                      const v = parseInt(event.target.value, 10);
+                      if (!Number.isNaN(v)) setMaxWaypoints(Math.min(50, Math.max(1, v)));
+                    }}
+                    className="w-24 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white font-mono text-[10px] focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-40"
+                  />
+                  <label className="flex items-center gap-1.5 text-[10px] font-medium text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={isUnlimited}
+                      onChange={(event) => setMaxWaypoints(event.target.checked ? 0 : DEFAULT_MAX_WAYPOINTS)}
+                      className="w-3.5 h-3.5 accent-sky-600"
+                    />
+                    Tanpa batas (adaptive)
+                  </label>
+                </div>
+                <p className="mt-1 text-[10px] text-slate-400 dark:text-slate-500">
+                  {isUnlimited
+                    ? 'Jumlah waypoint bebas mengikuti klik peta.'
+                    : `Maks ${maxWaypoints} waypoint. Count di YAML menyesuaikan otomatis.`}
                 </p>
               </div>
 
               <div className="rounded-2xl bg-slate-50 dark:bg-slate-800/50 p-3 border border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-semibold text-slate-700 dark:text-slate-300">Route Waypoints (Lat / Lon)</span>
-                  <span className="font-mono text-[10px] text-slate-400">{plannedWaypoints?.length || 0} points</span>
+                  <span className="font-mono text-[10px] text-slate-400">{countLabel} points</span>
                 </div>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
                   {plannedWaypoints && plannedWaypoints.length > 0 ? (
@@ -456,32 +366,24 @@ export default function WeatherCard() {
                 </div>
               </div>
 
+              <div>
+                <label htmlFor="planner-type" className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Planner Type</label>
+                <select
+                  id="planner-type"
+                  value={draftParams.planner}
+                  onChange={(event) => handleParamChange('planner', event.target.value)}
+                  className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white font-mono text-[10px] focus:outline-none focus:ring-2 focus:ring-sky-500"
+                >
+                  <option value="waypoint_follower">Waypoint Follower (/gps_navigation)</option>
+                  <option value="nav2_smac_hybrid">Nav2 Smac Hybrid</option>
+                  <option value="coverage_planner">Coverage Planner</option>
+                </select>
+                <p className="mt-1 text-[10px] leading-snug text-slate-400 dark:text-slate-500">
+                  {PLANNER_INFO[draftParams.planner]}
+                </p>
+              </div>
+
               <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="trajectory-select" className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">ROS 2 Trajectory Slot</label>
-                  <select
-                    id="trajectory-select"
-                    value={draftParams.trajectory || 'A'}
-                    onChange={(event) => handleParamChange('trajectory', event.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white font-mono text-[10px] focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  >
-                    <option value="A">Trajectory A (navigation.waypoints_A)</option>
-                    <option value="B">Trajectory B (navigation.waypoints_B)</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="planner-type" className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Planner Type</label>
-                  <select
-                    id="planner-type"
-                    value={draftParams.planner}
-                    onChange={(event) => handleParamChange('planner', event.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-white font-mono text-[10px] focus:outline-none focus:ring-2 focus:ring-sky-500"
-                  >
-                    <option value="waypoint_follower">Waypoint Follower (/gps_navigation)</option>
-                    <option value="nav2_smac_hybrid">Nav2 Smac Hybrid</option>
-                    <option value="coverage_planner">Coverage Planner</option>
-                  </select>
-                </div>
                 <div>
                   <label htmlFor="cruise-speed" className="block mb-1 font-semibold text-slate-700 dark:text-slate-300">Cruise speed (m/s)</label>
                   <input
@@ -514,7 +416,7 @@ export default function WeatherCard() {
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <p className="text-[10px] font-bold text-sky-800 dark:text-sky-300">Target ROS 2 Node Parameter</p>
-                    <p className="text-[9px] font-mono text-sky-700/70 dark:text-sky-400/70">Node: /gps_navigation · Slot: {draftParams.trajectory || 'A'} · {plannedWaypoints?.length || 0} WPs</p>
+                    <p className="text-[9px] font-mono text-sky-700/70 dark:text-sky-400/70">Node: /gps_navigation · Slot: custom (waypoints_custom) · {waypointCount} WPs</p>
                   </div>
                   <span className="text-[9px] font-semibold text-emerald-600 dark:text-emerald-400">READY</span>
                 </div>

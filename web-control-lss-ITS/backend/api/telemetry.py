@@ -65,6 +65,13 @@ async def get_vision_detections():
     return telem.get("detections", {})
 
 
+@router.get("/lidar")
+async def get_lidar_telemetry():
+    """Returns LiDAR stream stats: point count, range, FPS, and detection flag."""
+    telem = ros_subscriber.get_telemetry()
+    return telem.get("lidar", {})
+
+
 # ── MJPEG stream: relay annotated CV frames from visionDepth.py ──────────────
 
 _BOUNDARY = b"frame"
@@ -105,6 +112,48 @@ async def vision_mjpeg_stream():
     """
     return StreamingResponse(
         _mjpeg_generator(),
+        media_type=f"multipart/x-mixed-replace; boundary={_BOUNDARY.decode()}",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+# ── MJPEG stream: relay rendered LiDAR BEV frames from /livox/lidar ──────────
+
+
+async def _lidar_mjpeg_generator():
+    """
+    Async generator that yields MJPEG multipart frames pulled from the latest
+    rendered bird's-eye-view buffer populated by /livox/lidar PointCloud2.
+    """
+    _last_frame: bytes | None = None
+    while True:
+        jpeg = ros_subscriber.get_latest_lidar_jpeg()
+        if jpeg and jpeg is not _last_frame:
+            _last_frame = jpeg
+            yield (
+                b"--" + _BOUNDARY + b"\r\n"
+                b"Content-Type: image/jpeg\r\n\r\n"
+                + jpeg
+                + b"\r\n"
+            )
+            await asyncio.sleep(0.05)    # ~20 fps cap (render is throttled upstream)
+        else:
+            await asyncio.sleep(0.05)    # wait for next rendered frame
+
+
+@router.get(
+    "/lidar/stream",
+    summary="MJPEG stream of rendered LiDAR bird's-eye-view from /livox/lidar",
+    responses={200: {"content": {"multipart/x-mixed-replace": {}}}},
+)
+async def lidar_mjpeg_stream():
+    """
+    Streams the rendered Livox MID-360 point cloud (bird's-eye-view) as a
+    browser-compatible MJPEG stream.
+    Connect via <img src="/api/telemetry/lidar/stream"> in the frontend.
+    """
+    return StreamingResponse(
+        _lidar_mjpeg_generator(),
         media_type=f"multipart/x-mixed-replace; boundary={_BOUNDARY.decode()}",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

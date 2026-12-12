@@ -1,0 +1,34 @@
+/gps_navigation:
+  ros__parameters:
+    navigation:
+      radius: 2.5
+      waypoints_custom:
+        count: 7
+        waypoint_0:
+          latitude: -7.287172
+          longitude: 112.796009
+          altitude: 0.0
+        waypoint_1:
+          latitude: -7.287168
+          longitude: 112.796237
+          altitude: 0.0
+        waypoint_2:
+          latitude: -7.28698
+          longitude: 112.796114
+          altitude: 0.0
+        waypoint_3:
+          latitude: -7.286707
+          longitude: 112.796019
+          altitude: 0.0
+        waypoint_4:
+          latitude: -7.286374
+          longitude: 112.795887
+          altitude: 0.0
+        waypoint_5:
+          latitude: -7.286318
+          longitude: 112.796105
+          altitude: 0.0
+        waypoint_6:
+          latitude: -7.286653
+          longitude: 112.796067
+          altitude: 0.0

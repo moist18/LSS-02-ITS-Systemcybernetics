@@ -65,7 +65,12 @@ export default function LocationLiveCard() {
     setIsMapPlanningMode,
     deployPlannedWaypoints,
     rosSyncStatus,
+    maxWaypoints,
   } = useTelemetry();
+
+  const wpCount = plannedWaypoints?.length || 0;
+  const isWpUnlimited = maxWaypoints === 0;
+  const isWpFull = !isWpUnlimited && wpCount >= maxWaypoints;
 
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
@@ -80,6 +85,7 @@ export default function LocationLiveCard() {
   plannedWaypointsRef.current = plannedWaypoints;
   const telemetryRef = useRef(telemetry);
   telemetryRef.current = telemetry;
+  const hasCenteredOnFixRef = useRef(false);
 
   // Single source of truth for the vessel position.
   // The marker, the route origin and the click projection must all use this.
@@ -87,10 +93,10 @@ export default function LocationLiveCard() {
     const nav = telemetryRef.current?.navigation || {};
     const lng = Number(nav.longitude);
     const lat = Number(nav.latitude);
-    return [
-      Number.isFinite(lng) ? lng : USV_LON,
-      Number.isFinite(lat) ? lat : USV_LAT,
-    ];
+    const hasFix = Number.isFinite(lng) && Number.isFinite(lat)
+      && !(lng === 0 && lat === 0)
+      && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    return hasFix ? [lng, lat] : [USV_LON, USV_LAT];
   }, []);
 
   // Live telemetry dynamic values
@@ -549,9 +555,24 @@ export default function LocationLiveCard() {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
 
+    const coord = getUsvCoord();
     if (usvMarkerRef.current) {
-      usvMarkerRef.current.setLngLat(getUsvCoord());
+      usvMarkerRef.current.setLngLat(coord);
     }
+
+    // The map starts at the mission baseline. On the first real GPS fix, move
+    // the viewport to the vessel so the icon is not left off-screen.
+    const nav = telemetry?.navigation || {};
+    const fixLat = Number(nav.latitude);
+    const fixLon = Number(nav.longitude);
+    const hasRealFix = Number.isFinite(fixLat) && Number.isFinite(fixLon)
+      && !(fixLat === 0 && fixLon === 0)
+      && fixLat >= -90 && fixLat <= 90 && fixLon >= -180 && fixLon <= 180;
+    if (hasRealFix && !hasCenteredOnFixRef.current) {
+      hasCenteredOnFixRef.current = true;
+      map.flyTo({ center: coord, duration: 800, essential: true });
+    }
+
     syncRouteToMap(map);
   }, [plannedWaypoints, mapLoaded, telemetry, syncRouteToMap, getUsvCoord]);
 
@@ -774,9 +795,17 @@ export default function LocationLiveCard() {
 
         {/* Active Planning Mode Top Instruction Banner */}
         {isMapPlanningMode && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 bg-amber-500/95 backdrop-blur-md text-slate-950 text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow-xl border border-amber-300 flex items-center gap-2 z-30 animate-pulse">
+          <div className={`absolute top-3 left-1/2 -translate-x-1/2 backdrop-blur-md text-slate-950 text-[10px] font-mono font-bold px-3 py-1 rounded-full shadow-xl border flex items-center gap-2 z-30 ${
+            isWpFull
+              ? 'bg-rose-500/95 border-rose-300'
+              : 'bg-amber-500/95 border-amber-300 animate-pulse'
+          }`}>
             <span className="w-2 h-2 rounded-full bg-slate-950 animate-ping"></span>
-            <span>KLIK PETA: Tambah Waypoint ({plannedWaypoints?.length || 0} WP)</span>
+            <span>
+              {isWpFull
+                ? `PENUH (${wpCount}/${maxWaypoints} WP) — hapus utk tambah`
+                : `KLIK PETA: Tambah Waypoint (${wpCount}${isWpUnlimited ? '' : `/${maxWaypoints}`})`}
+            </span>
             <button
               onClick={() => setIsMapPlanningMode(false)}
               type="button"

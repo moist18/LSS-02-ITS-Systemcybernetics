@@ -67,7 +67,7 @@ async def toggle_emergency_disarm(cmd: EmergencyCommand):
 @router.post("/mode")
 async def switch_mode(cmd: ModeCommand):
     """Switches vehicle operating mode."""
-    allowed = ["MANUAL", "AUTO_WAYPOINT", "DOCKING", "HOLD"]
+    allowed = ["MANUAL", "AUTO_WAYPOINT", "GUIDED", "DOCKING", "HOLD"]
     if cmd.mode.upper() not in allowed:
         raise HTTPException(
             status_code=400,

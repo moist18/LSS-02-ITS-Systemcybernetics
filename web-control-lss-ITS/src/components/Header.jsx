@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTelemetry } from '../context/TelemetryContext';
+import logoIts from '../assets/LOGO-ITS-1.webp';
 
 export default function Header({
   darkMode,
@@ -111,12 +112,8 @@ export default function Header({
         <div className="flex items-center gap-2.5 bg-white dark:bg-[#1a1f29] pl-1.5 pr-4 py-1.5 rounded-full shadow-cockpit border border-slate-200/60 dark:border-slate-800 transition-colors cursor-pointer hover:border-slate-300 dark:hover:border-slate-700">
           <img
             alt="LSS 02 ITS ELEKTRO"
-            className="w-7 h-7 rounded-full object-cover ring-1 ring-slate-200 dark:ring-slate-700"
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"
-            onError={(e) => {
-              // fallback if external image fails
-              e.currentTarget.src = "https://lh3.googleusercontent.com/aida-public/AB6AXuBS7EM9DnFRUhWiZmGiCKmxLDwFoJaR_A2R-rCFTtdCBcMRPI8Hqiz7ylvR2Zjn8iwIPKkg6JJMvz5h8Y2pafQ9BUVr9TfE8qwb_hfjssUKn6Ao-Vfjlk_-Y5FVavmgXgHZmqsqo9Juv9--U2CfwTzagMyCofHhVRGrTNz6SvSWQxJ9RiOZFCJNRXxL8Y87LgenIjkChIbH3cWO7xsEVLO8ickXRJpFFWdTEuLRXrSxwQ-nVl3pFCJH";
-            }}
+            className="h-7 w-auto object-contain"
+            src={logoIts}
           />
           <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">LSS 02 ITS ELEKTRO</span>
         </div>

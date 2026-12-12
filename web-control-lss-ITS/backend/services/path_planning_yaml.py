@@ -24,6 +24,9 @@ logger = logging.getLogger("path_planning_yaml")
 
 GPS_NAV_NODE = "/gps_navigation"
 NAVIGATION_KEY = "navigation"
+CUSTOM_TRAJECTORY = "CUSTOM"
+CUSTOM_SLOT = "custom"
+CUSTOM_FILENAME = "custom_path_planning.yaml"
 
 
 class PathPlanningYamlStore:
@@ -47,6 +50,7 @@ class PathPlanningYamlStore:
         repo_dir = project_dir.parent
 
         self.template_path = backend_dir / "datas" / "path_planning.yaml"
+        self.custom_template_path = backend_dir / "datas" / CUSTOM_FILENAME
         self.config_dirs = [
             repo_dir / "main/src/launcher/config/navigation",
             repo_dir / "main/install/launcher/share/launcher/config/navigation",
@@ -68,7 +72,7 @@ class PathPlanningYamlStore:
             if not directory.is_dir():
                 continue
             for path in sorted(directory.glob("*.yaml")):
-                if path in targets:
+                if path in targets or path.name == CUSTOM_FILENAME:
                     continue
                 try:
                     data = self._read_yaml(path)
@@ -82,6 +86,24 @@ class PathPlanningYamlStore:
             if path not in targets:
                 targets.append(path)
         return targets
+
+    def _custom_target_paths(self) -> List[Path]:
+        """Returns the dedicated custom-plan YAML paths (created on demand)."""
+        targets: List[Path] = []
+        for directory in self.config_dirs:
+            path = directory / CUSTOM_FILENAME
+            if path not in targets:
+                targets.append(path)
+        return targets
+
+    @staticmethod
+    def _normalize_trajectory(trajectory: Optional[str]) -> Optional[str]:
+        value = str(trajectory or CUSTOM_TRAJECTORY).upper().strip()
+        if value in ("A", "B"):
+            return value
+        if value in ("CUSTOM", "C"):
+            return CUSTOM_TRAJECTORY
+        return None
 
     @staticmethod
     def _read_yaml(path: Path) -> Dict[str, Any]:
@@ -126,7 +148,7 @@ class PathPlanningYamlStore:
     @staticmethod
     def _apply_plan(
         data: Dict[str, Any],
-        trajectory: str,
+        slot: str,
         waypoints: List[Dict[str, float]],
         radius: Optional[float],
     ) -> Dict[str, Any]:
@@ -148,7 +170,7 @@ class PathPlanningYamlStore:
         if radius is not None:
             navigation["radius"] = float(radius)
 
-        slot_key = f"waypoints_{trajectory}"
+        slot_key = f"waypoints_{slot}"
         slot = navigation.get(slot_key)
         if not isinstance(slot, dict):
             slot = {}
@@ -170,23 +192,30 @@ class PathPlanningYamlStore:
     def update_waypoints(
         self,
         waypoints: Iterable[Dict[str, Any]],
-        trajectory: str = "A",
+        trajectory: str = CUSTOM_TRAJECTORY,
         radius: Optional[float] = None,
     ) -> Dict[str, Any]:
         """
-        Writes a waypoint plan into the backend template and every ROS 2 launcher
-        YAML that exposes ``/gps_navigation`` parameters.
+        Writes a waypoint plan into the backend template and the matching ROS 2
+        launcher YAML. Trajectory ``CUSTOM`` is stored in a dedicated
+        ``custom_path_planning.yaml`` (``navigation.waypoints_custom``) so the
+        number of waypoints can vary without touching the fixed A/B slots.
 
         Returns a summary with the list of files written and any errors.
         """
-        trajectory = str(trajectory or "A").upper().strip()
-        if trajectory not in ("A", "B"):
+        normalized_trajectory = self._normalize_trajectory(trajectory)
+        if normalized_trajectory is None:
             return {
                 "success": False,
-                "message": f"Invalid trajectory '{trajectory}'. Use 'A' or 'B'.",
+                "message": f"Invalid trajectory '{trajectory}'. Use 'A', 'B' or 'CUSTOM'.",
                 "files": [],
                 "errors": [],
             }
+
+        is_custom = normalized_trajectory == CUSTOM_TRAJECTORY
+        slot = CUSTOM_SLOT if is_custom else normalized_trajectory
+        template_path = self.custom_template_path if is_custom else self.template_path
+        target_paths = self._custom_target_paths() if is_custom else self._target_paths()
 
         try:
             normalized = self._normalize_waypoints(waypoints)
@@ -195,36 +224,34 @@ class PathPlanningYamlStore:
 
         with self._lock:
             base_data: Dict[str, Any] = {}
-            if self.template_path.exists():
+            if template_path.exists():
                 try:
-                    base_data = self._read_yaml(self.template_path)
+                    base_data = self._read_yaml(template_path)
                 except Exception as exc:
-                    logger.warning(f"Failed to read template YAML '{self.template_path}': {exc}")
+                    logger.warning(f"Failed to read template YAML '{template_path}': {exc}")
             if not base_data:
                 base_data = {GPS_NAV_NODE: {"ros__parameters": {NAVIGATION_KEY: {}}}}
 
             local_data = self._apply_plan(
-                copy.deepcopy(base_data), trajectory, normalized, radius
+                copy.deepcopy(base_data), slot, normalized, radius
             )
             written: List[str] = []
             errors: List[Dict[str, str]] = []
 
             try:
-                self._atomic_write(self.template_path, local_data)
-                written.append(str(self.template_path))
+                self._atomic_write(template_path, local_data)
+                written.append(str(template_path))
             except Exception as exc:
-                errors.append({"path": str(self.template_path), "error": str(exc)})
+                errors.append({"path": str(template_path), "error": str(exc)})
                 logger.error(f"Failed to write backend template YAML: {exc}")
 
-            for target in self._target_paths():
+            for target in target_paths:
                 try:
                     if target.exists():
                         target_data = self._read_yaml(target)
-                    elif target in self._configured_paths():
-                        target_data = copy.deepcopy(base_data)
                     else:
-                        continue
-                    self._apply_plan(target_data, trajectory, normalized, radius)
+                        target_data = copy.deepcopy(base_data)
+                    self._apply_plan(target_data, slot, normalized, radius)
                     self._atomic_write(target, target_data)
                     written.append(str(target))
                 except Exception as exc:
@@ -233,7 +260,8 @@ class PathPlanningYamlStore:
 
             return {
                 "success": bool(written),
-                "trajectory": trajectory,
+                "trajectory": normalized_trajectory,
+                "slot": slot,
                 "count": len(normalized),
                 "radius": float(radius) if radius is not None else None,
                 "files": written,

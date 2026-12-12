@@ -17,7 +17,8 @@ logger = logging.getLogger("ros_parameter_client")
 class ROS2WaypointParamClient:
     """
     Client for managing autonomous waypoints via ROS 2 parameters on /gps_navigation.
-    Supports trajectory switching ('A' or 'B'), coordinate validation, and simulation fallback.
+    Supports trajectory slots 'A', 'B' and the dynamic 'CUSTOM' slot
+    (``navigation.waypoints_custom``), coordinate validation, and simulation fallback.
     """
     _instance: Optional["ROS2WaypointParamClient"] = None
 
@@ -48,6 +49,13 @@ class ROS2WaypointParamClient:
                 "waypoints": [],
                 "last_synced": None,
                 "ros_synced": False
+            },
+            "CUSTOM": {
+                "count": 0,
+                "radius": 2.0,
+                "waypoints": [],
+                "last_synced": None,
+                "ros_synced": False
             }
         }
 
@@ -62,7 +70,7 @@ class ROS2WaypointParamClient:
     def upload_waypoints_as_params(
         self,
         waypoints: List[Dict[str, Any]],
-        trajectory: str = "A",
+        trajectory: str = "CUSTOM",
         radius: Optional[float] = None,
         timeout_sec: float = 3.0
     ) -> Dict[str, Any]:
@@ -71,7 +79,7 @@ class ROS2WaypointParamClient:
         
         Args:
             waypoints: List of dicts containing 'lat', 'lon', and optional 'alt'.
-            trajectory: Trajectory identifier ('A' or 'B').
+            trajectory: Trajectory identifier ('A', 'B' or 'CUSTOM').
             radius: Optional acceptance radius parameter (navigation.radius).
             timeout_sec: Maximum wait time for ROS 2 service response.
             
@@ -79,8 +87,9 @@ class ROS2WaypointParamClient:
             Dict containing execution status, count, and sync details.
         """
         trajectory = trajectory.upper().strip()
-        if trajectory not in ["A", "B"]:
-            trajectory = "A"
+        if trajectory not in ["A", "B", "CUSTOM"]:
+            trajectory = "CUSTOM"
+        slot = "custom" if trajectory == "CUSTOM" else trajectory
 
         # 1. Validate all waypoint coordinates
         validated_waypoints = []
@@ -159,7 +168,7 @@ class ROS2WaypointParamClient:
                 }
 
             param_list: List[MsgParameter] = []
-            prefix = f"navigation.waypoints_{trajectory}"
+            prefix = f"navigation.waypoints_{slot}"
 
             # Set count parameter
             param_list.append(MsgParameter(
@@ -247,7 +256,7 @@ class ROS2WaypointParamClient:
                 "ros_synced": False
             }
 
-    def get_cached_waypoints_param(self, trajectory: str = "A") -> Dict[str, Any]:
+    def get_cached_waypoints_param(self, trajectory: str = "CUSTOM") -> Dict[str, Any]:
         """Returns the cached parameters for the specified trajectory."""
         trajectory = trajectory.upper().strip()
         with self._lock:

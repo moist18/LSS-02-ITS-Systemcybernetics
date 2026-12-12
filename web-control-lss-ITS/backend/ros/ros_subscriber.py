@@ -48,6 +48,11 @@ class ROSSubscriber:
         # maxlen=1 keeps only the latest frame (no memory growth)
         self._vision_frame_lock = threading.Lock()
         self._latest_vision_jpeg: Optional[bytes] = None
+
+        # LiDAR: rendered bird's-eye-view JPEG from /livox/lidar PointCloud2
+        self._lidar_frame_lock = threading.Lock()
+        self._latest_lidar_jpeg: Optional[bytes] = None
+        self._lidar_last_render = 0.0
         
         # Topic health tracking (message count, last timestamp, estimated Hz)
         self._topic_stats: Dict[str, Dict[str, Any]] = {
@@ -55,6 +60,7 @@ class ROSSubscriber:
             "/yolo_detector": {"count": 0, "last_time": 0.0, "hz": 30.0, "latency_ms": 18.0},
             "/odom_filtered": {"count": 0, "last_time": 0.0, "hz": 50.0, "latency_ms": 8.0},
             "/sensors/battery_state": {"count": 0, "last_time": 0.0, "hz": 10.0, "latency_ms": 4.0},
+            "/mavros/global_position/global": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
             "/sonar/bathymetry_raw": {"count": 0, "last_time": 0.0, "hz": 20.0, "latency_ms": 15.0},
             "/robot/cpu": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
             "/robot/gpu": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
@@ -64,6 +70,8 @@ class ROSSubscriber:
             "/detect/object/bool": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
             "/detect/left_buoy/score": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
             "/detect/right_buoy/score": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/livox/lidar": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
+            "/robot/lidar": {"count": 0, "last_time": 0.0, "hz": 0.0, "latency_ms": 0.0},
         }
 
         # Cached telemetry state matching frontend cockpit widgets
@@ -139,6 +147,16 @@ class ROSSubscriber:
                 "vision_fps": 0.0,
                 "vision_stream_active": False,
             },
+            # ── LiDAR: Livox MID-360 bird's-eye-view stream ──────────────────
+            "lidar": {
+                "stream_active": False,
+                "fps": 0.0,
+                "point_count": 0,
+                "min_range_m": 0.0,
+                "max_range_m": 0.0,
+                "detected_objects": 0,
+                "detection_bool": False,
+            },
             "mission": {
                 "current_id": "NONE",
                 "status": "IDLE",
@@ -159,7 +177,8 @@ class ROSSubscriber:
         try:
             from geometry_msgs.msg import Twist
             from nav_msgs.msg import Odometry
-            from sensor_msgs.msg import BatteryState, CompressedImage
+            from sensor_msgs.msg import BatteryState, CompressedImage, NavSatFix
+            from rclpy.qos import qos_profile_sensor_data
             from std_msgs.msg import Bool, Float32, Int32, String
 
             # Odometry subscription
@@ -178,10 +197,20 @@ class ROSSubscriber:
                 10
             )
 
-            # Robot mode subscription
+            # GPS fix (MAVROS) → live vessel position for the map
+            self._subscriptions["gps_fix"] = node.create_subscription(
+                NavSatFix,
+                "/mavros/global_position/global",
+                self._gps_callback,
+                qos_profile_sensor_data,
+            )
+
+            # Operator mode name (String: manual/neutral/auto) from remote_node.
+            # NOTE: /robot/mode itself is a Bool (RC auto flag) and must not be
+            # re-published here with a different type.
             self._subscriptions["mode"] = node.create_subscription(
                 String,
-                "/robot/mode",
+                "/robot/mode_name",
                 self._mode_callback,
                 10
             )
@@ -265,6 +294,31 @@ class ROSSubscriber:
                 10
             )
 
+            # ── LiDAR: Livox MID-360 ─────────────────────────────────────────
+            # Raw PointCloud2 from Livox driver — rendered to BEV JPEG
+            from sensor_msgs.msg import PointCloud2
+            import rclpy.qos as _qos
+            _lidar_qos = _qos.QoSProfile(
+                reliability=_qos.ReliabilityPolicy.BEST_EFFORT,
+                history=_qos.HistoryPolicy.KEEP_LAST,
+                depth=1,
+            )
+            self._subscriptions["lidar_cloud"] = node.create_subscription(
+                PointCloud2,
+                "/livox/lidar",
+                self._lidar_cloud_callback,
+                _lidar_qos,
+            )
+
+            # Detection bool from livox.cpp node
+            self._subscriptions["lidar_bool"] = node.create_subscription(
+                Bool,
+                "/robot/lidar",
+                self._lidar_bool_callback,
+                _lidar_qos,
+            )
+            # ─────────────────────────────────────────────────────────────────
+
             logger.info("ROS 2 subscribers attached successfully.")
         except Exception as e:
             logger.error(f"Failed to setup ROS 2 subscribers: {e}")
@@ -280,6 +334,20 @@ class ROSSubscriber:
                 inst_hz = 1.0 / dt
                 stat["hz"] = round(0.8 * stat["hz"] + 0.2 * inst_hz, 1)
             stat["last_time"] = now
+
+    def _gps_callback(self, msg):
+        self._update_stats("/mavros/global_position/global")
+        with self._lock:
+            lat = float(msg.latitude)
+            lon = float(msg.longitude)
+            nav = self._telemetry["navigation"]
+            if math.isfinite(lat) and math.isfinite(lon) and not (lat == 0.0 and lon == 0.0):
+                nav["latitude"] = round(lat, 7)
+                nav["longitude"] = round(lon, 7)
+            if math.isfinite(msg.altitude):
+                nav["altitude"] = round(float(msg.altitude), 2)
+            self._telemetry["subsystems"]["gps"] = msg.status.status >= 0
+            self._telemetry["timestamp"] = time.time()
 
     def _odom_callback(self, msg):
         self._update_stats("/odom_filtered")
@@ -310,7 +378,9 @@ class ROSSubscriber:
 
     def _mode_callback(self, msg):
         with self._lock:
-            self._telemetry["mode"] = str(msg.data)
+            raw = str(msg.data).strip()
+            mapping = {"manual": "MANUAL", "neutral": "NEUTRAL", "auto": "AUTO"}
+            self._telemetry["mode"] = mapping.get(raw.lower(), raw.upper() or "UNKNOWN")
             self._telemetry["timestamp"] = time.time()
 
     def _cmd_vel_callback(self, msg):
@@ -388,6 +458,131 @@ class ROSSubscriber:
             self._telemetry["environment"]["gpu_usage_percent"] = round(usage, 1)
             self._telemetry["timestamp"] = time.time()
 
+    # ── LiDAR callbacks (Livox MID-360) ──────────────────────────────────────
+
+    @staticmethod
+    def _pointcloud2_to_xyz(msg):
+        """Extract (x, y, z) as an (N, 3) float32 array from a PointCloud2 message."""
+        try:
+            import numpy as np
+        except Exception:
+            return None
+
+        n = int(msg.width) * int(msg.height)
+        if n <= 0:
+            return None
+
+        type_map = {1: "i1", 2: "u1", 3: "<i2", 4: "<u2", 5: "<i4", 6: "<u4", 7: "<f4", 8: "<f8"}
+        offsets, formats = {}, {}
+        for field in msg.fields:
+            if field.name in ("x", "y", "z"):
+                fmt = type_map.get(int(field.datatype))
+                if fmt is None:
+                    return None
+                offsets[field.name] = int(field.offset)
+                formats[field.name] = fmt
+
+        if len(offsets) != 3:
+            return None
+
+        dtype = np.dtype({
+            "names": ["x", "y", "z"],
+            "formats": [formats["x"], formats["y"], formats["z"]],
+            "offsets": [offsets["x"], offsets["y"], offsets["z"]],
+            "itemsize": int(msg.point_step),
+        })
+
+        try:
+            arr = np.frombuffer(bytes(msg.data), dtype=dtype, count=n)
+        except Exception:
+            return None
+
+        return np.column_stack((arr["x"], arr["y"], arr["z"])).astype(np.float32)
+
+    def _lidar_cloud_callback(self, msg):
+        """Render /livox/lidar PointCloud2 into a bird's-eye-view JPEG frame."""
+        self._update_stats("/livox/lidar")
+
+        now = time.time()
+        # Render at most ~12 fps regardless of the incoming cloud rate.
+        if now - self._lidar_last_render < 0.08:
+            return
+        self._lidar_last_render = now
+
+        try:
+            import numpy as np
+            import cv2
+        except Exception as e:
+            logger.warning(f"LiDAR render skipped (numpy/cv2 unavailable): {e}")
+            return
+
+        xyz = self._pointcloud2_to_xyz(msg)
+        if xyz is None or len(xyz) == 0:
+            return
+
+        x, y = xyz[:, 0], xyz[:, 1]
+        rng = np.sqrt(x * x + y * y)
+
+        max_range = 30.0
+        valid = np.isfinite(rng) & (rng > 0.15) & (rng <= max_range)
+        if not np.any(valid):
+            return
+
+        x, y, rng = x[valid], y[valid], rng[valid]
+
+        # Downsample large clouds for rendering performance.
+        if len(rng) > 40000:
+            step = len(rng) // 40000 + 1
+            x, y, rng = x[::step], y[::step], rng[::step]
+
+        size = 480
+        scale = (size / 2.0 - 20.0) / max_range
+        img = np.zeros((size, size, 3), np.uint8)
+
+        # x = forward (up on image), y = left (left on image)
+        px = np.clip((size / 2.0 - y * scale).astype(np.int32), 0, size - 1)
+        py = np.clip((size / 2.0 - x * scale).astype(np.int32), 0, size - 1)
+
+        norm = np.clip(rng / max_range, 0.0, 1.0)
+        colors = cv2.applyColorMap(
+            (norm * 255).astype(np.uint8).reshape(-1, 1), cv2.COLORMAP_JET
+        ).reshape(-1, 3)
+        img[py, px] = colors
+
+        # Range rings + ego marker + label
+        centre = (size // 2, size // 2)
+        for r_m in (5, 10, 20):
+            cv2.circle(img, centre, int(r_m * scale), (60, 60, 60), 1)
+        cv2.circle(img, centre, 6, (255, 255, 255), -1)
+        cv2.putText(img, f"{len(rng)} pts  max {max_range:.0f}m", (10, 20),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (200, 200, 200), 1, cv2.LINE_AA)
+
+        ok, buf = cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 70])
+        if not ok:
+            return
+
+        with self._lidar_frame_lock:
+            self._latest_lidar_jpeg = buf.tobytes()
+
+        with self._lock:
+            lidar = self._telemetry["lidar"]
+            lidar["point_count"] = int(len(rng))
+            lidar["min_range_m"] = round(float(rng.min()), 2)
+            lidar["max_range_m"] = round(float(rng.max()), 2)
+            lidar["stream_active"] = True
+            stat = self._topic_stats.get("/livox/lidar", {})
+            lidar["fps"] = round(stat.get("hz", 0.0), 1)
+            self._telemetry["timestamp"] = time.time()
+
+    def _lidar_bool_callback(self, msg):
+        """Detection flag from livox.cpp on /robot/lidar."""
+        self._update_stats("/robot/lidar")
+        with self._lock:
+            lidar = self._telemetry["lidar"]
+            lidar["detection_bool"] = bool(msg.data)
+            lidar["detected_objects"] = 1 if msg.data else 0
+            self._telemetry["timestamp"] = time.time()
+
     # ─────────────────────────────────────────────────────────────────────────
 
     def get_latest_vision_jpeg(self) -> Optional[bytes]:
@@ -399,6 +594,16 @@ class ROSSubscriber:
             return None
         with self._vision_frame_lock:
             return self._latest_vision_jpeg
+
+    def get_latest_lidar_jpeg(self) -> Optional[bytes]:
+        """Returns the most recent rendered LiDAR BEV frame, or None if expired/not received."""
+        stat = self._topic_stats.get("/livox/lidar", {})
+        last_time = stat.get("last_time", 0.0)
+        # Expire frame if older than 2.5 seconds
+        if last_time <= 0 or (time.time() - last_time > 2.5):
+            return None
+        with self._lidar_frame_lock:
+            return self._latest_lidar_jpeg
 
     # --- Simulated Telemetry Updater ---
     def update_simulated_step(self, dt: float = 0.1):
@@ -440,6 +645,16 @@ class ROSSubscriber:
             self._telemetry["detections"]["vision_stream_active"] = is_active
             if not is_active:
                 self._telemetry["detections"]["vision_fps"] = 0.0
+
+            # Check LiDAR stream activity timeout (2.5 seconds threshold)
+            lidar_stat = self._topic_stats.get("/livox/lidar", {})
+            last_lidar_time = lidar_stat.get("last_time", 0.0)
+            is_lidar_active = (now - last_lidar_time < 2.5) if last_lidar_time > 0 else False
+            self._telemetry["lidar"]["stream_active"] = is_lidar_active
+            if is_lidar_active:
+                self._telemetry["lidar"]["fps"] = round(lidar_stat.get("hz", 0.0), 1)
+            else:
+                self._telemetry["lidar"]["fps"] = 0.0
             return copy.deepcopy(self._telemetry)
 
     def get_topic_stats(self) -> Dict[str, Dict[str, Any]]:

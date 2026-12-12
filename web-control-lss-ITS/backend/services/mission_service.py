@@ -105,7 +105,7 @@ class MissionService:
         self,
         points: List[Dict[str, Any]],
         sync_to_ros: bool = True,
-        trajectory: str = "A",
+        trajectory: str = "CUSTOM",
         radius: Optional[float] = None
     ) -> Dict[str, Any]:
         """
@@ -142,6 +142,8 @@ class MissionService:
                 trajectory=trajectory,
                 radius=radius,
             )
+            if str(trajectory).upper().strip() == "CUSTOM":
+                ros_publisher.publish_trajectory("CUSTOM")
 
         return {
             "success": True,
@@ -151,7 +153,7 @@ class MissionService:
             "ros_sync": ros_result
         }
 
-    def sync_waypoints_to_ros(self, trajectory: str = "A", radius: Optional[float] = None) -> Dict[str, Any]:
+    def sync_waypoints_to_ros(self, trajectory: str = "CUSTOM", radius: Optional[float] = None) -> Dict[str, Any]:
         """Uploads current mission waypoints to the ROS 2 YAML files and /gps_navigation."""
         wp_dicts = [wp.to_dict() for wp in self.waypoints]
         yaml_result = path_planning_yaml_store.update_waypoints(
@@ -164,6 +166,8 @@ class MissionService:
             trajectory=trajectory,
             radius=radius
         )
+        if str(trajectory).upper().strip() == "CUSTOM":
+            ros_publisher.publish_trajectory("CUSTOM")
         return {
             "yaml_sync": yaml_result,
             "ros_sync": ros_result,

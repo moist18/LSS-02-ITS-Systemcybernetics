@@ -29,7 +29,7 @@ class WaypointItem(BaseModel):
 
 
 class WaypointList(BaseModel):
-    trajectory: Optional[str] = Field("A", description="Target trajectory ('A' or 'B') for ROS 2 navigation")
+    trajectory: Optional[str] = Field("CUSTOM", description="Target trajectory ('A', 'B' or 'CUSTOM') for ROS 2 navigation")
     radius: Optional[float] = Field(None, description="Global acceptance radius for gps_navigation")
     sync_to_ros: Optional[bool] = Field(True, description="Whether to automatically push parameters to /gps_navigation")
     waypoints: List[WaypointItem]
@@ -87,14 +87,14 @@ async def load_waypoints(payload: WaypointList):
     result = mission_service.set_waypoints(
         points=points,
         sync_to_ros=payload.sync_to_ros if payload.sync_to_ros is not None else True,
-        trajectory=payload.trajectory or "A",
+        trajectory=payload.trajectory or "CUSTOM",
         radius=payload.radius
     )
 
     return {
         "success": True,
         "count": len(points),
-        "trajectory": payload.trajectory or "A",
+        "trajectory": payload.trajectory or "CUSTOM",
         "yaml_sync": result.get("yaml_sync"),
         "ros_sync": result.get("ros_sync"),
         "waypoints": [wp.to_dict() for wp in mission_service.waypoints]
@@ -102,9 +102,9 @@ async def load_waypoints(payload: WaypointList):
 
 
 @router.get("/waypoints/ros")
-async def get_ros_waypoints(trajectory: str = "A"):
+async def get_ros_waypoints(trajectory: str = "CUSTOM"):
     """
-    Retrieves currently synchronized waypoint parameters for trajectory 'A' or 'B'.
+    Retrieves currently synchronized waypoint parameters for 'A', 'B' or 'CUSTOM'.
     """
     cached_data = ros2_waypoint_param_client.get_cached_waypoints_param(trajectory=trajectory)
     return {
@@ -114,7 +114,7 @@ async def get_ros_waypoints(trajectory: str = "A"):
 
 
 @router.post("/waypoints/sync")
-async def sync_waypoints_to_ros(trajectory: str = "A", radius: Optional[float] = None):
+async def sync_waypoints_to_ros(trajectory: str = "CUSTOM", radius: Optional[float] = None):
     """
     Manually triggers resynchronization of currently loaded mission waypoints
     to the ROS 2 YAML config and the live /gps_navigation parameters.

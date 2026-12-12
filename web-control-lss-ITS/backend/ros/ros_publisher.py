@@ -48,7 +48,8 @@ class ROSPublisher:
             from std_msgs.msg import Bool, String
 
             self._publishers["cmd_vel"] = node.create_publisher(Twist, "/cmd_vel", 10)
-            self._publishers["mode"] = node.create_publisher(String, "/robot/mode", 10)
+            self._publishers["setmode"] = node.create_publisher(String, "/robot/setmode", 10)
+            self._publishers["trajectory"] = node.create_publisher(String, "/robot/trajectory", 10)
             self._publishers["reset_mission"] = node.create_publisher(Bool, "/mission/reset", 10)
             self._publishers["control_gps"] = node.create_publisher(Bool, "/robot/control/gps", 10)
             self._publishers["control_compass"] = node.create_publisher(Bool, "/robot/control/compass", 10)
@@ -121,18 +122,41 @@ class ROSPublisher:
         return True
 
     def publish_mode(self, mode: str) -> bool:
-        """Sets vehicle operating mode (e.g. MANUAL, AUTO_WAYPOINT, DOCKING, HOLD)."""
-        ros_subscriber.update_telemetry_field("", "mode", mode)
-        pub = self._publishers.get("mode")
+        """Commands the FCU mode. UI modes are mapped to ArduPilot Rover modes."""
+        ui_mode = str(mode).upper()
+        fcu_mode = {
+            "AUTO_WAYPOINT": "GUIDED",
+            "DOCKING": "GUIDED",
+            "GUIDED": "GUIDED",
+            "MANUAL": "MANUAL",
+            "HOLD": "HOLD",
+        }.get(ui_mode, ui_mode)
+        ros_subscriber.update_telemetry_field("", "mode", ui_mode)
+        pub = self._publishers.get("setmode")
         if pub and RCLPY_AVAILABLE:
             try:
                 from std_msgs.msg import String
                 msg = String()
-                msg.data = str(mode)
+                msg.data = fcu_mode
                 pub.publish(msg)
                 return True
             except Exception as e:
-                logger.error(f"Error publishing mode: {e}")
+                logger.error(f"Error publishing setmode: {e}")
+                return False
+        return True
+
+    def publish_trajectory(self, trajectory: str) -> bool:
+        """Selects the active GPS trajectory slot (e.g. A, B, CUSTOM)."""
+        pub = self._publishers.get("trajectory")
+        if pub and RCLPY_AVAILABLE:
+            try:
+                from std_msgs.msg import String
+                msg = String()
+                msg.data = str(trajectory).upper().strip()
+                pub.publish(msg)
+                return True
+            except Exception as e:
+                logger.error(f"Error publishing trajectory: {e}")
                 return False
         return True
 
