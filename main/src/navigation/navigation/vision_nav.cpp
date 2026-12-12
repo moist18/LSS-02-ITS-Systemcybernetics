@@ -202,7 +202,7 @@ private:
     }
 
     int calculate_rc_value(double pid_output) {
-        int mission_index = (this->mission == "Floating Ball") ? 0 : 1;
+        int mission_index = (this->mission == "Floating Ball" || this->mission == "Vision Correction") ? 0 : 1;
         int rc_value = this->mid_rc_value + pid_output * (this->max_rc_value[mission_index] - this->mid_rc_value) + this->steering_bias[mission_index];
         return static_cast<int>(std::max(this->min_rc_value[mission_index], std::min(this->max_rc_value[mission_index], rc_value)));
     }
@@ -222,7 +222,7 @@ private:
 
         int rc_yaw = this->mid_rc_value;
         int rc_throttle = 1500;
-        int mission_index = (this->mission == "Floating Ball") ? 0 : 1;
+        int mission_index = (this->mission == "Floating Ball" || this->mission == "Vision Correction") ? 0 : 1;
         bool proximity_trigger = this->USE_LIDAR ? this->lidar : this->snapshot;
 
         if (this->objects_detected) {

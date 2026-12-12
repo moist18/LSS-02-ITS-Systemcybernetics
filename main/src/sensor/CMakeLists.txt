@@ -62,6 +62,7 @@ endforeach()
 
 # C++ executables
 add_executable(remote ${PROJECT_NAME}/remote.cpp)
+target_include_directories(remote PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 ament_target_dependencies(remote
   rclcpp
   std_msgs
@@ -85,12 +86,25 @@ if(NOT SERIAL_LIB)
 endif()
 target_link_libraries(remote ${SERIAL_LIB})
 
+find_library(LIVOX_LIDAR_SDK_LIBRARY
+  NAMES livox_lidar_sdk_static livox_lidar_sdk_shared
+  PATHS /usr/local/lib
+  REQUIRED
+)
+find_path(LIVOX_LIDAR_SDK_INCLUDE_DIR
+  NAMES "livox_lidar_api.h" "livox_lidar_def.h"
+  PATHS /usr/local/include
+  REQUIRED
+)
+
 add_executable(livox ${PROJECT_NAME}/livox.cpp)
+target_include_directories(livox PRIVATE ${LIVOX_LIDAR_SDK_INCLUDE_DIR})
 ament_target_dependencies(livox
   rclcpp
   std_msgs
   sensor_msgs
 )
+target_link_libraries(livox ${LIVOX_LIDAR_SDK_LIBRARY} pthread)
 
 add_executable(state ${PROJECT_NAME}/state.cpp)
 ament_target_dependencies(state

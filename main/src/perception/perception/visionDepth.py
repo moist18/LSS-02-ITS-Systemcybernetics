@@ -67,7 +67,7 @@ class VisionNode(Node):
         self.declare_parameter('realsense.trigger_distance', 2.0)  # meters - obstacle alert
         
         # Detection Parameter Declaration
-        self.declare_parameter('vision.detection.image_size', 416)  
+        self.declare_parameter('vision.detection.image_size', 640)  
         self.declare_parameter('vision.detection.confidence', 0.5)
         self.declare_parameter('vision.detection.iou_threshold', 0.5)
         self.declare_parameter('vision.detection.agnostic_nms', False)
@@ -599,9 +599,9 @@ class VisionNode(Node):
                     result.boxes.cls.tolist(),
                     orig_w,
                     orig_h,
-                    self.min_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze") else 1],
+                    self.min_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze", "Vision Correction") else 1],
                     self.mid_rc_value,
-                    self.max_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze") else 1],
+                    self.max_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze", "Vision Correction") else 1],
                     self.min_buoy_area,
                     track_ids,
                     velocities,
@@ -630,9 +630,9 @@ class VisionNode(Node):
                     [],
                     display_frame.shape[1],
                     display_frame.shape[0],
-                    self.min_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze") else 1],
+                    self.min_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze", "Vision Correction") else 1],
                     self.mid_rc_value,
-                    self.max_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze") else 1],
+                    self.max_rc_value[0 if self.mission in ("Floating Ball", "Kamikaze", "Vision Correction") else 1],
                     self.min_buoy_area,
                     [],     # No track IDs
                     {},     # No velocities
@@ -744,3 +744,6 @@ def main(args=None):
 
 if __name__ == "__main__":
     main()
+
+
+

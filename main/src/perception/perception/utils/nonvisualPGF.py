@@ -493,7 +493,7 @@ class BBoxVisualization():
             midpoint = (int((x1 + x2) / 2), int((y1 + y2) / 2))
             area = (x2 - x1) * (y2 - y1)
 
-            if mission == "Floating Ball" or mission == "Kamikaze":
+            if mission == "Floating Ball" or mission == "Kamikaze" or mission == "Vision Correction":
                 if cls_name in ['green_buoy','red_buoy','black_buoy','yellow_buoy','orange_buoy']:
                     buoy_detections_pgf.append({'cls_name': cls_name,
                                                 'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2,
@@ -513,7 +513,7 @@ class BBoxVisualization():
                                   int((midpoints[left_buoy][1] + midpoints[right_buoy][1]) / 2))
 
         # Mission handlers
-        if mission == "Floating Ball":
+        if mission == "Floating Ball" or mission == "Vision Correction":
             if buoy_detections_pgf:
                 pgf_yaw, pgf_status, pgf_debug = self.get_safe_heading(
                     buoy_detections_pgf, width, batas_tengah, batas_bawah, batas_atas,

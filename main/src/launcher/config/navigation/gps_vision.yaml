@@ -2,6 +2,19 @@
   ros__parameters:
     navigation:
       radius: 2.5
+      rc:
+        throttle: 1650
+        min_value: 1100
+        mid_value: 1500
+        max_value: 1900
+        steering_bias: 0
+      pid:
+        yaw:
+          kp: 2.0
+          ki: 0.0
+          kd: 0.2
+          min_output: -1.0
+          max_output: 1.0
       waypoints_A:
         count: 4
         waypoint_0:

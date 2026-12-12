@@ -25,6 +25,13 @@ def generate_launch_description():
                         'gps_vision.yaml'
                     )
 
+    custom_param = os.path.join(
+                        get_package_share_directory('launcher'),
+                        'config',
+                        'navigation',
+                        'custom_path_planning.yaml'
+                    )
+
     perception_param = os.path.join(
                         get_package_share_directory('launcher'),
                         'config',
@@ -43,7 +50,7 @@ def generate_launch_description():
         
         Node(
             package='mission',
-            executable='gps_vision_planner',
+            executable='path_planning',
             name='planner_node',
             output='screen',
             emulate_tty=True,
@@ -91,7 +98,7 @@ def generate_launch_description():
             name='gps_navigation',
             output='screen',
             emulate_tty=True,
-            parameters=[navigation_param]
+            parameters=[navigation_param, custom_param]
         ),
         Node(
             package='navigation',
@@ -115,7 +122,7 @@ def generate_launch_description():
         ),
         Node(
             package='perception',
-            executable='vision.py',
+            executable='visionDepth.py',
             name='vision_node',
             output='screen',
             emulate_tty=True,

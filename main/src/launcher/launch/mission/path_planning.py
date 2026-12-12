@@ -9,7 +9,7 @@ def generate_launch_description():
                         get_package_share_directory('launcher'),
                         'config',
                         'mission',
-                        'gps_compass.yaml'
+                        'gps_vision.yaml'
                     )
 
     monitoring_param = os.path.join(
@@ -22,7 +22,7 @@ def generate_launch_description():
                         get_package_share_directory('launcher'),
                         'config',
                         'navigation',
-                        'gps_compass4.yaml'
+                        'custom_path_planning.yaml'
                     )
 
     perception_param = os.path.join(
@@ -43,7 +43,7 @@ def generate_launch_description():
 
         Node(
             package='mission',
-            executable='gps_compass4_planner',
+            executable='path_planning',
             name='planner_node',
             output='screen',
             emulate_tty=True,
@@ -115,15 +115,7 @@ def generate_launch_description():
 
         Node(
             package='perception',
-            executable='underwater',
-            name='underwater_node',
-            output='screen',
-            emulate_tty=True,
-            parameters=[perception_param]
-        ),
-        Node(
-            package='perception',
-            executable='vision.py',
+            executable='visionDepth.py',
             name='vision_node',
             output='screen',
             emulate_tty=True,
@@ -144,6 +136,7 @@ def generate_launch_description():
         Node(
             package='sensor',
             executable='state',
+            name='state_node',
             output='screen',
             emulate_tty=True,
             parameters=[sensor_param]

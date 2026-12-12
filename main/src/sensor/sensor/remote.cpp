@@ -1,12 +1,13 @@
-#include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <geographic_msgs/msg/geo_path.hpp>
 #include <iomanip>
-#include <map>
 #include <mavros_msgs/msg/override_rc_in.hpp>
 #include <mutex>
+#include <optional>
 #include <rclcpp/qos.hpp>
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/nav_sat_fix.hpp>
@@ -14,10 +15,13 @@
 #include <sstream>
 #include <std_msgs/msg/bool.hpp>
 #include <std_msgs/msg/string.hpp>
-#include <thread>
+#include <utility>
 #include <vector>
 
+#include "sensor/remote_protocol.hpp"
+
 using namespace std::chrono_literals;
+using remote_protocol::Mode;
 
 class RemoteNode : public rclcpp::Node {
 public:
@@ -26,24 +30,36 @@ public:
         , buffer("") {
 
         // Parameter Declaration
-        this->declare_parameter<std::string>("arduino.port", "/dev/ttyACM1");
-        this->declare_parameter<int>("arduino.baudrate", 9600);
+        this->declare_parameter<std::string>("arduino.port", "/dev/ttyUSB0");
+        this->declare_parameter<int>("arduino.baudrate", 115200);  // must equal BAUD in scripts/remote/remote.ino
+        this->declare_parameter<double>("arduino.timeout_sec", 1.0);
+        this->declare_parameter<double>("autopilot_timeout_sec", 0.5);
+        this->declare_parameter<std::string>("waypoint.directory", "~/lss02_waypoints");
+        this->declare_parameter<double>("waypoint.cooldown_sec", 3.0);
+        this->declare_parameter<double>("waypoint.max_gps_age_sec", 2.0);
 
         // Parameter Setup
         load_parameter();
 
-        // Initialize waypoint file system
-        this->waypoints_file_path = initialize_waypoints_file();
-
-        // Serial Configuration
-        if (!connect_to_arduino()) {
-            RCLCPP_ERROR(this->get_logger(), "Failed to connect to Arduino");
-            rclcpp::shutdown();
-            return;
-        }
+        // Serial Configuration. A missing Arduino is retried every second in read_and_publish,
+        // so the node stays up (and keeps reporting the mode) until it is plugged in.
+        connect_to_arduino();
 
         // Subscriber Initialization
         this->global_pos_sub = this->create_subscription<sensor_msgs::msg::NavSatFix>("/mavros/global_position/global", rclcpp::SensorDataQoS(), std::bind(&RemoteNode::global_pos_callback, this, std::placeholders::_1));
+        // In Auto, anything on rc/override comes from path_follower (we ignore our own messages).
+        rclcpp::SubscriptionOptions others_only;
+        others_only.ignore_local_publications = true;
+        this->autopilot_sub = this->create_subscription<mavros_msgs::msg::OverrideRCIn>(
+            "/mavros/rc/override", rclcpp::ServicesQoS(),
+            [this](const mavros_msgs::msg::OverrideRCIn::SharedPtr) { this->autopilot_time = this->now(); },
+            others_only);
+        // GPS navigation drives the FCU in GUIDED via position setpoints instead
+        // of /mavros/rc/override, so use this flag to avoid fighting it.
+        this->gps_control_sub = this->create_subscription<std_msgs::msg::Bool>(
+            "/robot/control/gps", rclcpp::ServicesQoS(),
+            [this](const std_msgs::msg::Bool::SharedPtr msg) { this->gps_control_active = msg->data; },
+            others_only);
 
         // Publisher Initialization
         this->rc_override_pub = this->create_publisher<mavros_msgs::msg::OverrideRCIn>("/mavros/rc/override", rclcpp::ServicesQoS());
@@ -51,16 +67,13 @@ public:
         this->arming_pub = this->create_publisher<std_msgs::msg::Bool>("/robot/arming", rclcpp::ServicesQoS());
         this->mode_pub = this->create_publisher<std_msgs::msg::Bool>("/robot/mode", rclcpp::ServicesQoS());
         this->setmode_pub = this->create_publisher<std_msgs::msg::String>("/robot/setmode", rclcpp::ServicesQoS());
-
-        this->trajectory_pub = this->create_publisher<std_msgs::msg::String>("/robot/trajectory", rclcpp::ServicesQoS());
-        this->docking_pub = this->create_publisher<std_msgs::msg::String>("/detect/docking", rclcpp::ServicesQoS());
-        this->left_buoy_pub = this->create_publisher<std_msgs::msg::String>("/detect/left_buoy", rclcpp::ServicesQoS());
-        this->right_buoy_pub = this->create_publisher<std_msgs::msg::String>("/detect/right_buoy", rclcpp::ServicesQoS());
-
-        // Waypoint update publisher for Web GCS
-        this->waypoint_update_pub = this->create_publisher<std_msgs::msg::String>("/robot/waypoints/update", rclcpp::ServicesQoS());
+        this->mode_name_pub = this->create_publisher<std_msgs::msg::String>("/robot/mode_name", rclcpp::ServicesQoS());
+        // Latched, so a web page that connects later still gets the recorded points.
+        this->recorded_pub = this->create_publisher<geographic_msgs::msg::GeoPath>("/robot/waypoints/recorded", rclcpp::QoS(1).reliable().transient_local());
 
         // Rate Timer Initialization
+        this->last_frame_time = this->now();
+        this->waypoint_fetch_time = this->now();
         this->loop_timer = this->create_wall_timer(20ms, std::bind(&RemoteNode::read_and_publish, this));
         RCLCPP_INFO(this->get_logger(), "REMOTE → node started");
     }
@@ -69,19 +82,28 @@ private:
     void load_parameter() {
         this->port = this->get_parameter("arduino.port").as_string();
         this->baudrate = this->get_parameter("arduino.baudrate").as_int();
-    }
+this->link_timeout = this->get_parameter("arduino.timeout_sec").as_double();
+        this->autopilot_timeout = this->get_parameter("autopilot_timeout_sec").as_double();
+        this->waypoint_cooldown = this->get_parameter("waypoint.cooldown_sec").as_double();
+        this->max_gps_age = this->get_parameter("waypoint.max_gps_age_sec").as_double();
 
-    void param_callback() {
-        load_parameter();
-        RCLCPP_INFO_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "REMOTE → Parameters Reloaded!");
+        this->waypoints_dir = this->get_parameter("waypoint.directory").as_string();
+        const char* home = std::getenv("HOME");
+        if (!this->waypoints_dir.empty() && this->waypoints_dir[0] == '~' && home != nullptr) {
+            this->waypoints_dir = std::string(home) + this->waypoints_dir.substr(1);
+        }
     }
 
     void global_pos_callback(const sensor_msgs::msg::NavSatFix::SharedPtr msg) {
         std::lock_guard<std::mutex> lock(this->mutex);
         this->current_position = *msg;
+        this->position_time = this->now();
     }
 
     bool connect_to_arduino() {
+        this->connect_time = this->now();
+        this->buffer.clear();
+        this->synced = false;
         try {
             this->ser.setPort(this->port);
             this->ser.setBaudrate(this->baudrate);
@@ -92,280 +114,175 @@ private:
             if (this->ser.isOpen()) {
                 RCLCPP_INFO(this->get_logger(), "REMOTE → Arduino connected: %s @ %d", this->port.c_str(), this->baudrate);
                 return true;
-            } else {
-                RCLCPP_ERROR(this->get_logger(), "REMOTE → Serial port open failed");
-                return false;
             }
-        } catch (const serial::IOException& e) {
-            RCLCPP_ERROR(this->get_logger(), "REMOTE → Serial error: %s", e.what());
+            RCLCPP_ERROR_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "REMOTE → Serial port open failed: %s (retrying)", this->port.c_str());
+            return false;
+        } catch (const std::exception& e) {
+            RCLCPP_ERROR_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "REMOTE → Cannot open %s: %s (retrying)", this->port.c_str(), e.what());
             return false;
         }
     }
 
-    std::string initialize_waypoints_file() {
-        // Create waypoint directory in sensor package
-        std::filesystem::path waypoints_dir = std::filesystem::path(__FILE__).parent_path() / "waypoint";
-        try {
-            if (!std::filesystem::exists(waypoints_dir)) {
-                std::filesystem::create_directories(waypoints_dir);
-                RCLCPP_INFO(this->get_logger(), "Created waypoints directory: %s", waypoints_dir.c_str());
-            }
-        } catch (const std::filesystem::filesystem_error& e) {
-            RCLCPP_ERROR(this->get_logger(), "Failed to create waypoints directory: %s", e.what());
-            return "";
-        }
-
-        // Generate timestamped filename
-        auto now = std::chrono::system_clock::now();
-        auto time_t = std::chrono::system_clock::to_time_t(now);
-        std::stringstream timestamp_stream;
-        timestamp_stream << std::put_time(std::localtime(&time_t), "%Y%m%d_%H%M%S");
-
-        std::string filename = "waypoints_" + timestamp_stream.str() + ".txt";
-        std::filesystem::path filepath = waypoints_dir / filename;
-
-        // Initialize waypoint file with YAML structure
-        try {
-            std::ofstream file(filepath);
-            if (file.is_open()) {
-                file << "/gps_navigation:\n";
-                file << "  ros__parameters: \n";
-                file << "    navigation:\n";
-                file << "      waypoints_X:\n";
-                file.close();
-                RCLCPP_INFO(this->get_logger(), "Initialized waypoints file: %s", filepath.c_str());
-            } else {
-                RCLCPP_ERROR(this->get_logger(), "Failed to create waypoints file: %s", filepath.c_str());
-                return "";
-            }
-        } catch (const std::exception& e) {
-            RCLCPP_ERROR(this->get_logger(), "Error creating waypoints file: %s", e.what());
-            return "";
-        }
-
-        return filepath.string();
-    }
-
-    void write_waypoint_to_file(const std::map<std::string, double>& waypoint) {
-        try {
-            std::ofstream file(this->waypoints_file_path, std::ios::app);
-            if (file.is_open()) {
-                file << "        waypoint_" << this->waypoint_counter << ":\n";
-                file << "          latitude: " << std::fixed << std::setprecision(8) << waypoint.at("latitude") << "\n";
-                file << "          longitude: " << std::fixed << std::setprecision(8) << waypoint.at("longitude") << "\n";
-                file << "          altitude: " << std::fixed << std::setprecision(2) << waypoint.at("altitude") << "\n";
-                file.close();
-            } else {
-                RCLCPP_ERROR(this->get_logger(), "Failed to open waypoints file for writing: %s", this->waypoints_file_path.c_str());
-            }
-        } catch (const std::exception& e) {
-            RCLCPP_ERROR(this->get_logger(), "Error writing waypoint to file: %s", e.what());
-        }
-    }
-
-    void publish_waypoint_update() {
-        try {
-            // Build JSON message with all waypoints
-            std::stringstream json_msg;
-            json_msg << "{\n";
-            json_msg << "  \"session_id\": \"" << std::filesystem::path(this->waypoints_file_path).stem().string() << "\",\n";
-            json_msg << "  \"timestamp\": \"" << get_current_timestamp() << "\",\n";
-            json_msg << "  \"waypoints\": [\n";
-
-            for (size_t i = 0; i < this->waypoints_list.size(); ++i) {
-                const auto& wp = this->waypoints_list[i];
-                json_msg << "    {\n";
-                json_msg << "      \"id\": " << i << ",\n";
-                json_msg << "      \"latitude\": " << std::fixed << std::setprecision(8) << wp.at("latitude") << ",\n";
-                json_msg << "      \"longitude\": " << std::fixed << std::setprecision(8) << wp.at("longitude") << ",\n";
-                json_msg << "      \"altitude\": " << std::fixed << std::setprecision(2) << wp.at("altitude") << "\n";
-                json_msg << "    }";
-                if (i < this->waypoints_list.size() - 1) {
-                    json_msg << ",";
-                }
-                json_msg << "\n";
-            }
-
-            json_msg << "  ]\n";
-            json_msg << "}";
-
-            auto msg = std_msgs::msg::String();
-            msg.data = json_msg.str();
-            this->waypoint_update_pub->publish(msg);
-
-            RCLCPP_DEBUG(this->get_logger(), "Published waypoint update to /robot/waypoints/update");
-        } catch (const std::exception& e) {
-            RCLCPP_ERROR(this->get_logger(), "Error publishing waypoint update: %s", e.what());
-        }
-    }
-
-    std::string get_current_timestamp() {
-        auto now = std::chrono::system_clock::now();
-        auto time_t_now = std::chrono::system_clock::to_time_t(now);
-        auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(now.time_since_epoch()) % 1000;
-
-        std::stringstream ss;
-        ss << std::put_time(std::gmtime(&time_t_now), "%Y-%m-%dT%H:%M:%S");
-        ss << '.' << std::setfill('0') << std::setw(3) << ms.count() << 'Z';
-        return ss.str();
-    }
-
     bool is_valid_gps_position() {
-        double lat = this->current_position.latitude;
-        double lon = this->current_position.longitude;
+        const double lat = this->current_position.latitude;
+        const double lon = this->current_position.longitude;
 
-        if (lat != 0.0 && lon != 0.0) {
-            if (lat < -90.0 || lat > 90.0 || lon < -180.0 || lon > 180.0) {
-                return false;
-            }
+        if (this->current_position.status.status < sensor_msgs::msg::NavSatStatus::STATUS_FIX) {
+            return false;
         }
+        // B-10: a GPS that stopped publishing would otherwise record its last, old position.
+        if ((this->now() - this->position_time).seconds() > this->max_gps_age) {
+            return false;
+        }
+        if (lat == 0.0 && lon == 0.0) {
+            return false;
+        }
+        return lat >= -90.0 && lat <= 90.0 && lon >= -180.0 && lon <= 180.0;
+    }
 
-        return true;
+    // Rewrites the whole file each time so it is always a loadable parameter file.
+    void write_waypoints_file() {
+        try {
+            if (this->waypoints_file_path.empty()) {
+                std::filesystem::create_directories(this->waypoints_dir);
+                const auto time_t_now = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+                std::stringstream name;
+                name << "waypoints_" << std::put_time(std::localtime(&time_t_now), "%Y%m%d_%H%M%S") << ".yaml";
+                this->waypoints_file_path = (std::filesystem::path(this->waypoints_dir) / name.str()).string();
+                RCLCPP_INFO(this->get_logger(), "REMOTE → Recording waypoints to: %s", this->waypoints_file_path.c_str());
+            }
+
+            // Write a temp file and rename it, so a power cut mid-write never leaves a truncated route.
+            const std::string tmp_path = this->waypoints_file_path + ".tmp";
+            {
+                std::ofstream file(tmp_path, std::ios::trunc);
+                if (!file.is_open()) {
+                    RCLCPP_ERROR(this->get_logger(), "REMOTE → Failed to open waypoints file: %s", tmp_path.c_str());
+                    return;
+}
+                file << remote_protocol::format_waypoints_yaml(this->waypoints_list);
+                file.flush();
+                if (!file) {
+                    RCLCPP_ERROR(this->get_logger(), "REMOTE → Failed to write waypoints file: %s", tmp_path.c_str());
+                    return;
+                }
+            }
+            std::filesystem::rename(tmp_path, this->waypoints_file_path);
+        } catch (const std::exception& e) {
+            RCLCPP_ERROR(this->get_logger(), "REMOTE → Error writing waypoints file: %s", e.what());
+        }
+    }
+
+    void publish_recorded() {
+        auto msg = geographic_msgs::msg::GeoPath();
+        msg.header.stamp = this->now();
+        msg.header.frame_id = "wgs84";
+        for (const auto& wp : this->waypoints_list) {
+            auto pose = geographic_msgs::msg::GeoPoseStamped();
+            pose.header = msg.header;
+            pose.pose.position.latitude = wp.first;
+            pose.pose.position.longitude = wp.second;
+            msg.poses.push_back(pose);
+        }
+        this->recorded_pub->publish(msg);
     }
 
     void waypoint_fetcher(int part) {
         std::lock_guard<std::mutex> lock(this->mutex);
 
-        auto current_time = this->now();
         if (part <= 1500) {
-            // Reset waypoint fetch timing when remote control is in low position
-            this->waypoint_fetch_time = rclcpp::Time(0);
-            RCLCPP_DEBUG_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "Waypoint fetcher disabled (RC value: %d)", part);
-        } else if (part > 1500) {
-            if (!is_valid_gps_position()) {
-                RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "Cannot fetch waypoint: Invalid GPS position (lat: %.8f, lon: %.8f)", this->current_position.latitude, this->current_position.longitude);
-                return;
-            }
-
-            if (this->waypoint_fetch_time.nanoseconds() == 0 || (current_time - this->waypoint_fetch_time).seconds() >= 3) {
-
-                std::map<std::string, double> new_waypoint;
-                new_waypoint["latitude"] = this->current_position.latitude;
-                new_waypoint["longitude"] = this->current_position.longitude;
-                new_waypoint["altitude"] = 0.0;
-
-                this->waypoints_list.push_back(new_waypoint);
-                this->waypoint_fetch_time = current_time;
-
-                if (!this->waypoints_file_path.empty()) {
-                    write_waypoint_to_file(new_waypoint);
-                }
-
-                // Publish waypoint update to ROS topic for Web GCS
-                publish_waypoint_update();
-
-                // Log different message if GPS coordinates are zero
-                if (this->current_position.latitude == 0.0 && this->current_position.longitude == 0.0) {
-                    RCLCPP_INFO(this->get_logger(), "Fetched waypoint_%zu: (0.0, 0.0) - GPS not available", this->waypoint_counter);
-                } else {
-                    RCLCPP_INFO(this->get_logger(), "Fetched waypoint_%zu: (%.8f, %.8f)", this->waypoint_counter, new_waypoint["latitude"], new_waypoint["longitude"]);
-                }
-                RCLCPP_INFO_THROTTLE(this->get_logger(), *this->get_clock(), 3000, "Total Waypoints: %zu", this->waypoints_list.size());
-
-                this->waypoint_counter++;
-            } else {
-                double time_remaining = 3.0 - (current_time - this->waypoint_fetch_time).seconds();
-                RCLCPP_DEBUG_THROTTLE(this->get_logger(), *this->get_clock(), 1000, "Waypoint fetch cooldown: %.1fs remaining", time_remaining);
-            }
+            // Switch low: arm the edge trigger so the next low->high transition records one point.
+            this->waypoint_armed = true;
+            return;
         }
-    }
 
-    void trajectory_switcher(int part) {
-        auto msg_str = std_msgs::msg::String();
-
-        if (part <= 1500 && this->prev_values["trajectory"] != "A") {
-            msg_str.data = "A";
-            this->trajectory_pub->publish(msg_str);
-
-            msg_str.data = "red_buoy";
-            this->left_buoy_pub->publish(msg_str);
-            msg_str.data = "green_buoy";
-            this->right_buoy_pub->publish(msg_str);
-            msg_str.data = "red_dock";
-            this->docking_pub->publish(msg_str);
-
-            this->prev_values["trajectory"] = "A";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Attempting to set 'A' Trajectory...");
-
-        } else if (part > 1500 && this->prev_values["trajectory"] != "B") {
-            msg_str.data = "B";
-            this->trajectory_pub->publish(msg_str);
-
-            msg_str.data = "green_buoy";
-            this->left_buoy_pub->publish(msg_str);
-            msg_str.data = "red_buoy";
-            this->right_buoy_pub->publish(msg_str);
-            msg_str.data = "green_dock";
-            this->docking_pub->publish(msg_str);
-
-            this->prev_values["trajectory"] = "B";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Attempting to set 'B' Trajectory...");
+        if (!this->waypoint_armed) {
+            // Already recorded on this press (or switch started high); return switch low first.
+            return;
         }
+
+        if (!is_valid_gps_position()) {
+            RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "REMOTE → Cannot fetch waypoint: no valid GPS position");
+            return;
+        }
+
+        const auto current_time = this->now();
+        if ((current_time - this->waypoint_fetch_time).seconds() < this->waypoint_cooldown) {
+            return;
+        }
+
+        this->waypoints_list.emplace_back(this->current_position.latitude, this->current_position.longitude);
+        this->waypoint_fetch_time = current_time;
+        this->waypoint_armed = false;
+        write_waypoints_file();
+        publish_recorded();
+
+        RCLCPP_INFO(this->get_logger(), "REMOTE → Fetched waypoint_%zu: (%.8f, %.8f)", this->waypoints_list.size() - 1, this->current_position.latitude, this->current_position.longitude);
     }
 
     void mode_switcher(int part) {
+        const Mode mode = remote_protocol::mode_from_pwm(part);
+
+        // After start or a lost link, Auto only counts once the switch has left Auto,
+        // so the boat never drives off on a stale switch position.
+        if (mode != Mode::Auto) {
+            this->auto_allowed = true;
+        } else if (!this->auto_allowed) {
+            RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000, "REMOTE → AUTO ignored: move the mode switch out of Auto first");
+            return;
+        }
+
+        if (this->current_mode.has_value() && *this->current_mode == mode) {
+            return;
+        }
+
         auto msg_str = std_msgs::msg::String();
         auto msg_bool = std_msgs::msg::Bool();
 
-        if (part <= 1400 && this->prev_values["mode"] != "Manual") {
+        // Manual/Neutral are stick/override modes. In Auto the planner chooses the
+        // FCU mode (GUIDED for waypoints, MANUAL for vision), so do not force
+        // MANUAL here or it fights the planner's GUIDED request.
+        if (mode != Mode::Auto) {
             msg_str.data = "MANUAL";
             this->setmode_pub->publish(msg_str);
-
-            msg_bool.data = true;
-            this->reset_mission_pub->publish(msg_bool);
-
-            msg_bool.data = false;
-            this->mode_pub->publish(msg_bool);
-
-            this->remote_controlled = true;
-            this->prev_values["mode"] = "Manual";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Attempting to set RC MANUAL mode...");
-
-        } else if (1400 < part && part < 1600 && this->prev_values["mode"] != "Neutral") {
-            msg_str.data = "MANUAL";
-            this->setmode_pub->publish(msg_str);
-
-            msg_bool.data = true;
-            this->reset_mission_pub->publish(msg_bool);
-
-            msg_bool.data = false;
-            this->mode_pub->publish(msg_bool);
-
-            this->remote_controlled = true;
-            this->prev_values["mode"] = "Neutral";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Attempting to set RC NEUTRAL mode...");
-
-        } else if (part >= 1600 && this->prev_values["mode"] != "Auto") {
-            msg_str.data = "GUIDED";
-            this->setmode_pub->publish(msg_str);
-
-            msg_bool.data = false;
-            this->reset_mission_pub->publish(msg_bool);
-
-            msg_bool.data = true;
-            this->mode_pub->publish(msg_bool);
-
-            this->remote_controlled = false;
-            this->prev_values["mode"] = "Auto";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Attempting to set RC AUTO mode...");
         }
+
+        if (mode == Mode::Neutral) {
+            msg_bool.data = true;
+            this->reset_mission_pub->publish(msg_bool);
+        }
+
+        msg_bool.data = (mode == Mode::Auto);
+        this->mode_pub->publish(msg_bool);
+        if (mode == Mode::Auto) {
+            this->autopilot_time = this->now(); // give path_follower its timeout to start driving
+        }
+
+        this->current_mode = mode;
+        publish_mode_name();
+        RCLCPP_INFO(this->get_logger(), "REMOTE → Mode switch: %s", mode == Mode::Manual ? "MANUAL" : (mode == Mode::Neutral ? "NEUTRAL (mission reset)" : "AUTO"));
     }
 
     void arming_switcher(int part) {
-        auto msg_bool = std_msgs::msg::Bool();
-
-        if (part <= 1500 && this->prev_values["arming"] != "Disarm") {
-            msg_bool.data = false;
-            this->arming_pub->publish(msg_bool);
-            this->prev_values["arming"] = "Disarm";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Requesting DISARMING command...");
-
-        } else if (part > 1500 && this->prev_values["arming"] != "Arm") {
-            msg_bool.data = true;
-            this->arming_pub->publish(msg_bool);
-            this->prev_values["arming"] = "Arm";
-            RCLCPP_INFO(this->get_logger(), "REMOTE → Requesting ARMING command...");
+        const bool arm = part > 1500;
+// Same rule as Auto: after start or a lost link, arming only counts once the
+        // switch has been seen at disarm, so a reboot never arms the boat by itself.
+        if (!arm) {
+            this->arm_allowed = true;
+        } else if (!this->arm_allowed) {
+            RCLCPP_WARN_THROTTLE(this->get_logger(), *this->get_clock(), 2000, "REMOTE → ARM ignored: move the arm switch to disarm first");
+            return;
         }
+
+        if (this->current_arming.has_value() && *this->current_arming == arm) {
+            return;
+        }
+
+        auto msg_bool = std_msgs::msg::Bool();
+        msg_bool.data = arm;
+        this->arming_pub->publish(msg_bool);
+        this->current_arming = arm;
+        RCLCPP_INFO(this->get_logger(), "REMOTE → Requesting %s command...", arm ? "ARMING" : "DISARMING");
     }
 
     void remote_control(int yaw, int pitch, int throttle, int lateral) {
@@ -377,58 +294,133 @@ private:
         this->rc_override_pub->publish(this->rc_override);
     }
 
-    void process_arduino_data(const std::string& line) {
-        std::istringstream iss(line);
-        std::vector<int> data_parts;
-        int value;
-        while (iss >> value) {
-            data_parts.push_back(value);
+    // The frame is CH1..CH10 of the transmitter in order (scripts/remote/README.md):
+    // CH5 mode (2-position switch: Manual/Auto), CH6 waypoint record, CH8 arm;
+    // CH1/CH2/CH3/CH4 = steering, pitch, throttle, lateral.
+    void process_frame(const remote_protocol::Frame& frame) {
+        mode_switcher(frame[4]);
+        arming_switcher(frame[7]);
+
+        if (this->current_mode.has_value() && *this->current_mode != Mode::Auto) {
+            waypoint_fetcher(frame[5]);
+        } else {
+            // Never record waypoints while in Auto (or before mode is known), and require
+            // CH6 to be seen low again before recording so mode switching cannot trigger it.
+            std::lock_guard<std::mutex> lock(this->mutex);
+            this->waypoint_armed = false;
         }
 
-        if (data_parts.size() == 10) {
-            RCLCPP_INFO_THROTTLE(this->get_logger(), *this->get_clock(), 5000, "REMOTE → Received data: %s", line.c_str());
-
-            try {
-                int part_0 = data_parts[0]; // Yaw
-                int part_1 = data_parts[1]; // Pitch
-                int part_2 = data_parts[2]; // Throttle
-                int part_3 = data_parts[3]; // Lateral
-                int part_4 = data_parts[4]; // Waypoint Fetcher
-                int part_5 = data_parts[5]; // Trajectory A - B
-                int part_6 = data_parts[6]; // RC Auto - RC Neutral+Reset - RC Manual+Reset
-                int part_7 = data_parts[7]; // Arming - Disarming
-
-                waypoint_fetcher(part_4);
-                trajectory_switcher(part_5);
-                mode_switcher(part_6);
-                arming_switcher(part_7);
-
-                if (this->remote_controlled) {
-                    if (this->prev_values["mode"] == "Neutral") {
-                        remote_control(1500, 1500, 1500, 1500);
-                    } else if (this->prev_values["mode"] == "Manual") {
-                        remote_control(part_0, part_1, part_2, part_3);
-                    }
-                }
-            } catch (const std::exception& e) {
-                RCLCPP_ERROR(this->get_logger(), "REMOTE → Error processing Arduino data: %s", e.what());
-            }
+        if (!this->current_mode.has_value()) {
+            return;
         }
+        if (*this->current_mode == Mode::Manual) {
+            remote_control(frame[0], frame[1], frame[2], frame[3]);
+        } else if (*this->current_mode == Mode::Neutral) {
+            remote_control(1500, 1500, 1500, 1500);
+        } else if (this->gps_control_active) {
+            // GPS navigation drives the FCU in GUIDED via setpoints, not rc
+            // override. Stay silent so we don't fight the guided target.
+        } else if ((this->now() - this->autopilot_time).seconds() > this->autopilot_timeout) {
+            // Auto, but the override source has gone quiet (crashed?): its last
+            // command would stay on the FCU. Hold neutral until it is back or the
+            // switch moves.
+            remote_control(1500, 1500, 1500, 1500);
+            RCLCPP_ERROR_THROTTLE(this->get_logger(), *this->get_clock(), 2000, "REMOTE → No override from path_follower in Auto: holding neutral");
+        }
+        // Otherwise Auto: silent, the navigation node owns /mavros/rc/override.
+    }
+
+    // No valid frame for a while: the operator can no longer take over, so leave Auto.
+    void check_link() {
+        if (!this->link_ok || (this->now() - this->last_frame_time).seconds() <= this->link_timeout) {
+            return;
+        }
+        this->link_ok = false;
+        this->auto_allowed = false;
+        this->arm_allowed = false;
+        {
+            std::lock_guard<std::mutex> lock(this->mutex);
+            this->waypoint_armed = false;
+        }
+        this->current_mode.reset();
+
+        // Nobody publishes override while the link is down, so the last stick values
+        // would stay on the FCU until RC_OVERRIDE_TIME runs out. Stop the boat instead.
+        remote_control(1500, 1500, 1500, 1500);
+
+        auto msg_bool = std_msgs::msg::Bool();
+        msg_bool.data = false;
+        this->mode_pub->publish(msg_bool);
+        publish_mode_name();
+        RCLCPP_ERROR(this->get_logger(), "REMOTE → No data from Arduino for %.1f s: Auto disabled", this->link_timeout);
+    }
+// For the web page: /robot/mode is only a bool, which cannot tell Manual from Neutral.
+    void publish_mode_name() {
+        auto msg = std_msgs::msg::String();
+        if (!this->current_mode.has_value()) {
+            msg.data = "unknown";
+        } else {
+            msg.data = *this->current_mode == Mode::Manual ? "manual" : (*this->current_mode == Mode::Neutral ? "neutral" : "auto");
+        }
+        this->mode_name_pub->publish(msg);
+    }
+
+    // /robot/mode is volatile: repeat it so a node that starts later still learns the mode.
+    void publish_mode_heartbeat() {
+        if (++this->heartbeat_ticks < 50) {
+            return;
+        }
+        this->heartbeat_ticks = 0;
+
+        auto msg_bool = std_msgs::msg::Bool();
+        msg_bool.data = this->current_mode.has_value() && *this->current_mode == Mode::Auto;
+        this->mode_pub->publish(msg_bool);
+        publish_mode_name();
     }
 
     void read_and_publish() {
-        try {
-            if (this->ser.available() > 0) {
-                this->buffer += this->ser.read(this->ser.available());
-                if (this->buffer.find('\n') != std::string::npos) {
-                    std::string line = this->buffer.substr(0, this->buffer.find('\n'));
-                    this->buffer = this->buffer.substr(this->buffer.find('\n') + 1);
-                    process_arduino_data(line);
+        publish_mode_heartbeat();
+
+        if (!this->ser.isOpen()) {
+            if ((this->now() - this->connect_time).seconds() >= 1.0) {
+                connect_to_arduino();
+            }
+        } else {
+            try {
+                const size_t available = this->ser.available();
+                if (available > 0) {
+                    this->buffer += this->ser.read(available);
+                }
+            } catch (const std::exception& e) {
+                // Usually the USB cable came out. Close and reopen; check_link() below
+                // handles the missing frames (Auto off, neutral) in the meantime.
+                RCLCPP_ERROR(this->get_logger(), "REMOTE → Serial port lost: %s (reconnecting)", e.what());
+                try {
+                    this->ser.close();
+                } catch (const std::exception&) {
                 }
             }
-        } catch (const serial::IOException& e) {
-            RCLCPP_ERROR(this->get_logger(), "REMOTE → Error reading from serial port: %s", e.what());
         }
+
+        std::optional<remote_protocol::Frame> frame;
+        const auto line = remote_protocol::take_latest_line(this->buffer);
+        if (line.has_value()) {
+            if (!this->synced) {
+                // The first line after connecting may have started mid-frame.
+                this->synced = true;
+            } else {
+                frame = remote_protocol::parse_frame(*line);
+            }
+        }
+
+        if (!frame.has_value()) {
+            check_link();
+            return;
+        }
+
+        this->last_frame_time = this->now();
+        this->link_ok = true;
+        process_frame(*frame);
     }
 
     // Publisher Declaration
@@ -437,18 +429,16 @@ private:
     rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr arming_pub;
     rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr mode_pub;
     rclcpp::Publisher<std_msgs::msg::String>::SharedPtr setmode_pub;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr trajectory_pub;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr docking_pub;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr left_buoy_pub;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr right_buoy_pub;
-    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr waypoint_update_pub;
+    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr mode_name_pub;
+    rclcpp::Publisher<geographic_msgs::msg::GeoPath>::SharedPtr recorded_pub;
 
     // Subscriber Declaration
     rclcpp::Subscription<sensor_msgs::msg::NavSatFix>::SharedPtr global_pos_sub;
+    rclcpp::Subscription<mavros_msgs::msg::OverrideRCIn>::SharedPtr autopilot_sub;
+    rclcpp::Subscription<std_msgs::msg::Bool>::SharedPtr gps_control_sub;
 
     // Rate Timer Declaration
     rclcpp::TimerBase::SharedPtr loop_timer;
-    rclcpp::TimerBase::SharedPtr param_timer;
 
     // Mutex Declaration
     std::mutex mutex;
@@ -461,15 +451,29 @@ private:
 
     // Variable Declarations
     sensor_msgs::msg::NavSatFix current_position;
+    rclcpp::Time position_time{0, 0, RCL_ROS_TIME}; // time 0: no fix seen yet, so it reads as stale
+    double max_gps_age;
     mavros_msgs::msg::OverrideRCIn rc_override;
-    std::vector<std::map<std::string, double>> waypoints_list;
+    std::vector<std::pair<double, double>> waypoints_list;
+    std::string waypoints_dir;
     std::string waypoints_file_path;
     rclcpp::Time waypoint_fetch_time;
-
-    // Variable Initialization
-    std::map<std::string, std::string> prev_values { { "arming", "" }, { "mode", "" }, { "trajectory", "" } };
-    size_t waypoint_counter = 0;
-    bool remote_controlled = true;
+    rclcpp::Time last_frame_time;
+    rclcpp::Time connect_time { 0, 0, RCL_ROS_TIME };
+    rclcpp::Time autopilot_time { 0, 0, RCL_ROS_TIME };
+    double link_timeout;
+    double autopilot_timeout;
+    double waypoint_cooldown;
+// Variable Initialization
+    std::optional<Mode> current_mode;
+    std::optional<bool> current_arming;
+    bool synced = false;
+    bool link_ok = false;
+    bool auto_allowed = false;
+    bool arm_allowed = false;
+    bool waypoint_armed = false;
+    bool gps_control_active = false;
+    int heartbeat_ticks = 0;
 };
 
 int main(int argc, char** argv) {

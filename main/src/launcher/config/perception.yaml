@@ -1,64 +1,52 @@
-# 1. use_distance_based
-#   - true: enable distance-based measurement
-#   - false: disable distance-based measurement
-# 2. use_lidar
-#   - true: enable lidar sensing measurement
-#   - false: disable lidar sensing measurement
-# 3. none of them
-#   - enable pixel-based measurement
+# Configuration for perception/visionDepth.py — Intel RealSense D455 stereo depth camera
+# Object distance is measured directly from the D455 depth stream (depth_frame.get_distance()),
+# not from pixel/geometry estimation, so no `vision.distance.*` block is needed here.
 
 /vision_node:
   ros__parameters:
-    model_path: '/home/ubuntu/ASV-2025/main/src/perception/perception/models/LESGOv8s_v2_x640_rknn_model'
+    # Default in visionDepth.py is f'{ROOT}/models/teknov8s-new.engine' (resolves automatically
+    # inside install/perception/lib/perception/models/). Uncomment only to override with an
+    # absolute path on the target machine:
+    # model_path: '/home/orin/LSS_02/main/install/perception/lib/perception/models/teknov8s-new.engine'
 
     config:
-      camera_device: 0              # Camera device ID (0=/dev/video0, 2=/dev/video2)
-      width: 640                    # Camera resolution width
-      height: 480                   # Camera resolution height
-      fps: 20                       # Camera frame rate
-      debug: false                  # Enable debug window (cv2.imshow)
+      camera_device: 0              # Unused by D455 (opened via pyrealsense2, not /dev/videoN); kept for parameter parity
+      width: 640                    # RealSense color+depth stream width (must be a resolution supported by D455)
+      height: 480                   # RealSense color+depth stream height
+      fps: 30                       # RealSense color+depth stream frame rate
+      debug: false                  # Enable debug window (cv2.imshow of D455 Vision)
+      debug_error: false            # Enable worker error logging (set true to debug inference errors)
       use_lidar: false              # Enable lidar sensing
+
+    # RealSense D455 depth sensing parameters
+    realsense:
+      depth_min: 0.1                # Minimum valid depth reading (meters) — D455 min range ~0.6m nominal, 0.1 as safety floor
+      depth_max: 20.0               # Maximum valid depth reading (meters) — beyond D455's reliable outdoor range, clamp as invalid
+      trigger_distance: 2.0         # Obstacle warning distance threshold (meters)
 
     vision:
+      course: 2                     # Active course: 1=orange-gate centerline, 2=PGF gap-finder, 3=Kamikaze single-color ram
+
+      # PGF gap-scoring tuning (Course 2 Floating Ball). Raise unbounded_gap_penalty
+      # if PGF still steers toward open/unmarked water instead of a real buoy-to-buoy
+      # gate; raise heading_bias_weight to bias harder toward straight-ahead gaps.
+      pgf:
+        unbounded_gap_penalty: 400.0   # score units subtracted per gap-side with no flanking buoy
+        heading_bias_weight: 2.0       # score units subtracted per degree off straight-ahead
+
       detection:
-        image_size: 640             # Input image size for YOLO model
-        confidence: 0.4             # Detection confidence threshold (0.0-1.0)
-        iou_threshold: 0.4          # IoU threshold for NMS (0.0-1.0)
-        agnostic_nms: true          # Disable class-specific NMS
+        image_size: 640             # MUST equal the .engine file's baked-in static input shape (visionDepth.py fallback default is 416)
+        confidence: 0.5             # Detection confidence threshold (0.0-1.0)
+        iou_threshold: 0.5          # IoU threshold for NMS (0.0-1.0)
+        agnostic_nms: false         # Disable class-specific NMS
         half: false                 # Use half precision for inference
         verbose: false              # Enable verbose output
-        min_buoy_area: 416          # Minimum bounding box area (pixels²) to filter distant objects
-        min_box_area: 4800          # Minimum bounding box area (pixels²) to filter distant objects
-
-      distance:
-        use_distance_based: true    # Enable distance-based measurement, use pixel-based if false
-        camera_height: 0.60         # Camera height above water surface (meters)
-        camera_tilt_deg: 45.0       # Camera tilt angle downward (degrees)
-        focal_length_y: 320.0       # Focal length fy from camera calibration (width/2)
-        principal_point_y: 240.0    # Principal point cy from camera calibration (height/2)
-        trigger_distance: 0.50      # Distance threshold for surface imaging (meters)
+        min_buoy_area: 380          # Minimum bbox area to filter distant objects. Measured in ORIGINAL frame pixels²
+        class_names: ['black_buoy', 'green_buoy', 'orange_buoy', 'red_buoy', 'yellow_buoy']
 
       rc:
-        min_value: [1000, 1300]
+        # Must match vision_navigation's vision.rc.* in custom_path_planning.yaml / path_planning.yaml —
+        # vision_nav.cpp normalizes raw_yaw against ITS OWN min/mid/max to build yaw_error.
+        min_value: [1000, 1100]
         mid_value: 1500
-        max_value: [2000, 1700]
-
-/underwater_node:
-  ros__parameters:
-    config:
-      camera_device: 2              # Camera device ID (0=/dev/video0, 2=/dev/video2)
-      width: 640                    # Camera resolution width
-      height: 480                   # Camera resolution height
-      fps: 20                       # Camera frame rate
-      debug: false                  # Enable debug window (cv2.imshow)
-      use_lidar: false              # Enable lidar sensing
-
-/recorder_node:
-  ros__parameters:
-    video_dir: '/home/ubuntu/ASV-2025/recordings'   # Directory for recorded videos
-
-    config:
-      camera_device: 0                              # Camera device ID (0=/dev/video0, 2=/dev/video2)
-      resolution: [640, 480]                        # Camera resolution [width, height]
-      fps: 20                                       # Camera frame rate
-      codec: 'MJPG'                                 # Video codec (MJPG, XVID, mp4v)
+        max_value: [2000, 1900]

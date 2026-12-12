@@ -38,11 +38,11 @@ def generate_launch_description():
                     output='screen'
                 ),
                 ExecuteProcess(
-                    cmd=['ros2', 'param', 'set', '/mavros/param', 'WP_SPEED', '7'],
+                    cmd=['ros2', 'param', 'set', '/mavros/param', 'WP_SPEED', '2'], # speed wp
                     output='screen'
                 ),
                 ExecuteProcess(
-                    cmd=['ros2', 'param', 'set', '/mavros/param', 'WP_ACCEL', '7'],
+                    cmd=['ros2', 'param', 'set', '/mavros/param', 'WP_ACCEL', '2'], # speed wp
                     output='screen'
                 )
             ]

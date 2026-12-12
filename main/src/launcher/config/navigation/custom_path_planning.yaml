@@ -1,0 +1,88 @@
+/gps_navigation:
+  ros__parameters:
+    navigation:
+      radius: 2.5
+      rc:
+        throttle: 1800
+        min_value: 1100
+        mid_value: 1500
+        max_value: 1900
+        steering_bias: 0
+      pid:
+        yaw:
+          kp: 2.0
+          ki: 0.0
+          kd: 0.2
+          min_output: -1.0
+          max_output: 1.0
+      waypoints_custom:
+        count: 7
+        waypoint_0:
+          latitude: -7.287172
+          longitude: 112.796009
+          altitude: 0.0
+        waypoint_1:
+          latitude: -7.287168
+          longitude: 112.796237
+          altitude: 0.0
+        waypoint_2:
+          latitude: -7.28698
+          longitude: 112.796114
+          altitude: 0.0
+        waypoint_3:
+          latitude: -7.286707
+          longitude: 112.796019
+          altitude: 0.0
+        waypoint_4:
+          latitude: -7.286374
+          longitude: 112.795887
+          altitude: 0.0
+        waypoint_5:
+          latitude: -7.286318
+          longitude: 112.796105
+          altitude: 0.0
+        waypoint_6:
+          latitude: -7.286653
+          longitude: 112.796067
+          altitude: 0.0
+/compass_navigation:
+  ros__parameters:
+    compass:
+      heading:
+        count: 3
+        '1': 160.0
+        '2': 85.0
+        '3': 85.0
+      rc:
+        min_value: 1200
+        mid_value: 1500
+        max_value: 1800
+      tolerance: 20.0
+/vision_navigation:
+  ros__parameters:
+    config:
+      use_lidar: false
+    vision:
+      rc:
+        throttle:
+        - 2000
+        - 1700
+        min_value:
+        - 1000
+        - 1100
+        mid_value: 1500
+        max_value:
+        - 2000
+        - 1900
+        steering_bias:
+        - -70
+        - -45
+      pid:
+        yaw:
+          kp: 1.0
+          ki: 0.1
+          kd: 1.0e-05
+          min_output: -1.0
+          max_output: 1.0
+      timer:
+        docking: 3.0
