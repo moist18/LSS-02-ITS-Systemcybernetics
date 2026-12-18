@@ -69,7 +69,7 @@ LSS-02 is a comprehensive ROS 2 autonomous surface vehicle (ASV) system designed
 ### Struktur Folder Project (Project Folder Structure)
 
 ```
-ASV-2025/
+LSS02/
 ├── docsdev/                         # Dokumentasi & riset pengembangan (Vision, LIDAR, Algoritma, perbandingan)
 │   ├── algoritm.md
 │   ├── comparison.md
@@ -93,7 +93,7 @@ ASV-2025/
 │       │   └── legacy/              # Skrip pendukung/arsip terdahulu
 │       ├── mission/                 # Master Mission Control
 │       │   └── mission/
-│       │       └── gps_compass4_planner.cpp  # Planner state-machine navigasi utama
+│       │       └── path_planning.cpp  # Planner state-machine navigasi utama
 │       ├── navigation/              # Pengendali Navigasi (Global & Local)
 │       │   └── navigation/
 │       │       ├── compass_nav.cpp  # Navigasi kompas/heading lokal
